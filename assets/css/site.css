@@ -1,0 +1,685 @@
+/* Aktivt Uteliv Uppsala
+   Tokens först. Palett och rytm efter Scandinavian Outdoor, typsnitt Archivo (smal bredd)
+   som fri ersättare för Freigeist Condensed. */
+
+:root {
+  /* Palett: Scandinavian Outdoor (standard). Övriga paletter längre ner. */
+  --c-head: #71002e;
+  --c-top: #b4521f;
+  --c-top-text: #ffeaca;
+  --c-accent: #71002e;
+  --c-action: #125476;
+  --c-action-soft: #dde7ec;
+  --c-panel: #125476;
+  --c-light: #ffeaca;
+  --c-foot: #171615;
+  --ink: #171615;
+  --gray: #44413e;
+  --gray-500: #8c8a88;
+  --line: #e5e5e5;
+  --soft: #f2f2f2;
+  --paper: #ffffff;
+
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --stretch: 87.5%;
+
+  --fs-xs: .8125rem;
+  --fs-s: .9375rem;
+  --fs-m: 1.0625rem;
+  --fs-l: 1.25rem;
+  --fs-h3: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.125rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
+  --fs-display: clamp(2.75rem, 1rem + 7.4vw, 6.5rem);
+  --fs-tile: clamp(1.25rem, .5rem + 2.6vw, 3rem);
+
+  --gutter: 16px;
+  --max: 1400px;
+  --radius: 4px;
+  --radius-l: 8px;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 40px;
+  --sp-5: 64px;
+  --sp-6: 96px;
+  --sp-7: 128px;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (max-width: 767px) { :root { --sp-6: 72px; --sp-7: 96px; } }
+@media (min-width: 768px) { :root { --gutter: 32px; } }
+@media (min-width: 1200px) { :root { --gutter: 40px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-stretch: var(--stretch);
+  font-size: var(--fs-m);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-action); outline-offset: 3px; }
+.on-dark :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--c-light); }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--c-light); color: var(--ink); padding: 10px 14px; border-radius: var(--radius); font-weight: 700; }
+.skip:focus { top: 8px; }
+
+/* ---------- Knappar ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px;
+  border: 0; border-radius: var(--radius);
+  font-weight: 700; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s, color .15s, transform .15s;
+}
+.btn--cream { background: var(--c-light); color: var(--ink); }
+.btn--cream:hover { background: #fff; }
+.btn--white { background: #fff; color: var(--ink); }
+.btn--white:hover { background: var(--c-light); }
+.btn--blue { background: var(--c-action); color: #fff; }
+.btn--blue:hover { background: var(--ink); }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--line:hover { background: var(--ink); color: #fff; }
+.link {
+  color: var(--c-action); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+}
+.link:hover { color: var(--c-accent); }
+
+/* ---------- Toppband ---------- */
+.topbar { background: var(--c-top); color: var(--c-top-text); font-size: var(--fs-xs); text-align: center; }
+.topbar p { padding: 7px var(--gutter); }
+.topbar .tb-x { display: none; }
+@media (min-width: 700px) { .topbar .tb-x { display: inline; } }
+.topbar a { color: inherit; text-underline-offset: 3px; }
+
+/* ---------- Sidhuvud ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--c-head); color: #fff; }
+.hdr-main {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-2);
+  min-height: 64px;
+}
+.hdr-left, .hdr-right { display: flex; align-items: center; gap: 6px; }
+.hdr-right { justify-content: flex-end; }
+.logo { display: block; }
+.logo img { width: 104px; height: auto; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 8px;
+  background: none; border: 0; color: #fff; text-decoration: none; cursor: pointer; border-radius: var(--radius);
+  font-size: var(--fs-s); font-weight: 500;
+}
+.icon-btn:hover { background: rgba(255,255,255,.08); }
+.icon-btn svg { width: 22px; height: 22px; flex: none; }
+.icon-btn .lbl { display: none; }
+
+.search {
+  position: relative; display: flex; align-items: center;
+  width: 100%; max-width: 300px; height: 44px;
+  background: rgba(255,255,255,.14); border-radius: 22px;
+}
+.search input {
+  width: 100%; height: 100%; padding: 0 44px 0 18px; border: 0; background: none; color: #fff; border-radius: 22px;
+}
+.search input::placeholder { color: rgba(255,255,255,.72); }
+.search button { position: absolute; right: 2px; top: 0; width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; }
+.search button svg { width: 18px; height: 18px; }
+.hdr-search-mobile { padding-bottom: 12px; display: flex; justify-content: center; }
+.hdr-search-mobile .search { max-width: 520px; }
+.hdr-left .search { display: none; }
+
+.nav-service, .nav-cats { display: none; }
+
+@media (min-width: 1024px) {
+  .logo img { width: 128px; }
+  .hdr-main { min-height: 84px; }
+  .hdr-left .search { display: flex; }
+  .hdr-left .menu-toggle, .hdr-search-mobile { display: none; }
+  .icon-btn .lbl { display: inline; }
+  .nav-service { display: flex; justify-content: center; gap: 28px; font-size: var(--fs-s); padding-bottom: 6px; }
+  .nav-service a { color: rgba(255,255,255,.86); text-decoration: none; padding: 6px 0; }
+  .nav-service a:hover, .nav-service a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+  .nav-cats { display: flex; justify-content: center; gap: 30px; border-top: 1px solid rgba(255,255,255,.14); }
+  .nav-cats a {
+    color: var(--c-light); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: var(--fs-m);
+    padding: 12px 0; letter-spacing: .01em; border-bottom: 3px solid transparent;
+  }
+  .nav-cats a:hover, .nav-cats a[aria-current] { border-bottom-color: var(--c-light); }
+}
+
+/* Mobilmeny */
+.drawer { position: fixed; inset: 0; z-index: 80; visibility: hidden; }
+.drawer.is-open { visibility: visible; }
+.drawer__scrim { position: absolute; inset: 0; background: rgba(23,22,21,.5); opacity: 0; transition: opacity .3s; }
+.drawer.is-open .drawer__scrim { opacity: 1; }
+.drawer__panel {
+  position: absolute; inset: 0 auto 0 0; width: min(420px, 100%); background: #fff; color: var(--ink);
+  transform: translateX(-100%); transition: transform .35s var(--ease); overflow-y: auto; display: flex; flex-direction: column;
+}
+.drawer.is-open .drawer__panel { transform: none; }
+.drawer__top { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gutter); background: var(--c-head); color: #fff; }
+.drawer__top img { width: 96px; }
+.drawer nav { padding: 8px var(--gutter) 0; }
+.drawer .cats a {
+  display: flex; justify-content: space-between; align-items: center; min-height: 56px;
+  font-size: 1.375rem; font-weight: 800; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line);
+}
+.drawer .cats a::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-right: 6px; }
+.drawer .svc { display: grid; padding: 20px 0; }
+.drawer .svc a { min-height: 44px; display: flex; align-items: center; text-decoration: none; font-size: var(--fs-l); font-weight: 500; }
+.drawer__contact { margin-top: auto; padding: 24px var(--gutter) 32px; background: var(--soft); font-size: var(--fs-s); display: grid; gap: 6px; }
+.drawer__contact a { font-weight: 700; font-size: var(--fs-l); text-decoration: none; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: grid; align-items: end; min-height: clamp(440px, 68vh, 680px); overflow: hidden; color: #fff; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,22,21,0) 35%, rgba(23,22,21,.62) 100%); }
+.hero__inner { position: relative; z-index: 1; padding-block: var(--sp-6) var(--sp-5); display: grid; justify-items: start; gap: var(--sp-3); }
+.hero .kicker { color: #fff; }
+.hero .kicker::before { background: var(--c-light); }
+.hero__title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -.045em; line-height: .9; max-width: 11ch; }
+
+/* ---------- Intro: text, bild med öppettider, USP-rad ---------- */
+.intro { padding-block: var(--sp-6) var(--sp-5); position: relative; }
+.intro__grid { display: grid; gap: var(--sp-5); align-items: center; }
+.kicker { display: flex; align-items: center; gap: 12px; margin-bottom: var(--sp-3); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--gray); }
+.kicker::before { content: ""; width: 28px; height: 2px; background: var(--c-accent); flex: none; }
+.intro h1 { font-size: var(--fs-h1); letter-spacing: -.045em; line-height: .95; max-width: 14ch; }
+.intro h1 .hl { color: var(--c-top); white-space: nowrap; }
+.intro__text { margin-top: var(--sp-3); max-width: 52ch; color: var(--gray); font-size: var(--fs-m); line-height: 1.7; }
+.intro__cta { margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: 12px; }
+.intro__media { position: relative; margin: 0 0 56px; }
+.intro__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.hours-card { position: absolute; left: 16px; right: 16px; bottom: -56px; background: var(--c-head); color: #fff; padding: 20px 22px; font-size: var(--fs-s); }
+.hours-card__kicker { display: block; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; opacity: .75; margin-bottom: 10px; }
+.hours-card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; margin: 0 0 12px; }
+.hours-card dt { opacity: .85; }
+.hours-card dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.hours-card a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.usp-strip { display: grid; gap: 0; margin-top: var(--sp-6); border-top: 2px solid var(--ink); }
+.usp-strip li { list-style: none; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.usp-strip .n { grid-row: span 2; font-family: var(--font-head, var(--font)); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: .85; color: var(--c-top); letter-spacing: -.04em; }
+.usp-strip strong { font-size: var(--fs-m); font-weight: 700; line-height: 1.2; }
+.usp-strip span:not(.n) { color: var(--gray); font-size: var(--fs-s); margin-top: 4px; }
+@media (min-width: 760px) {
+  .usp-strip { grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .usp-strip li { border-bottom: 0; padding: 26px 24px 26px 0; }
+  .usp-strip li + li { border-left: 1px solid var(--line); padding-left: 24px; }
+}
+@media (min-width: 960px) {
+  .intro__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-6); }
+  .intro__media { margin: 0; }
+  .hours-card { left: -48px; right: auto; bottom: 32px; width: 310px; }
+}
+
+
+/* Lekpanel (bara i testläge) */
+.lek { position: fixed; z-index: 90; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: end; gap: 10px; max-width: calc(100vw - 24px);
+  background: #fff; color: #171615; border: 1px solid #171615; padding: 12px 40px 12px 14px; font: 500 13px/1.3 Arial, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
+.lek b { width: 100%; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.lek label { display: grid; gap: 4px; }
+.lek select { font: inherit; padding: 6px 8px; border: 1px solid #b9b7b2; background: #fff; color: inherit; min-width: 150px; }
+.lek button { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: inherit; }
+
+/* ---------- Sektionsrubriker ---------- */
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: var(--sp-3); }
+.sec-head h2 { font-size: var(--fs-h2); letter-spacing: -.03em; }
+.sec-head .link { font-size: var(--fs-s); }
+
+/* ---------- Kategoribilder (fyra stående) ---------- */
+.cats { padding-block: var(--sp-4) var(--sp-6); }
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cat {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 0; background: var(--soft); text-decoration: none; color: #fff;
+}
+.cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.cat::after { content: ""; position: absolute; inset: 0; background: rgba(23,22,21,.36); transition: background .3s; }
+.cat span {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
+  font-size: var(--fs-tile); font-weight: 800; text-transform: uppercase; letter-spacing: -.005em; text-shadow: none;
+}
+.cat:hover img { transform: scale(1.04); }
+.cat:hover::after { background: rgba(23,22,21,.42); }
+@media (min-width: 900px) { .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+/* ---------- Produktrad ---------- */
+.products { padding-block: var(--sp-5) var(--sp-6); }
+.rail-wrap { position: relative; }
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 2); gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+}
+.rail::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .rail { grid-auto-columns: calc((100% - 3 * 16px) / 4); gap: 16px; } }
+@media (min-width: 1200px) { .rail { grid-auto-columns: calc((100% - 4 * 18px) / 5); gap: 18px; } }
+.card { scroll-snap-align: start; text-decoration: none; color: var(--ink); display: grid; gap: 10px; align-content: start; }
+.card__img { position: relative; aspect-ratio: 1 / 1; background: var(--soft); border-radius: var(--radius); display: grid; place-items: center; overflow: hidden; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.card:hover .card__img img { transform: scale(1.04); }
+.card__tag { position: absolute; top: 8px; right: 8px; background: var(--c-accent); color: #fff; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.card__meta { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 0 4px; font-size: var(--fs-s); line-height: 1.25; }
+.card__brand { font-weight: 700; text-transform: uppercase; }
+.card__name { grid-column: 1; }
+.card__price { grid-column: 2; grid-row: 1 / span 2; color: var(--c-accent); font-weight: 700; font-size: var(--fs-m); white-space: nowrap; }
+.card__price small { display: block; font-size: var(--fs-xs); color: var(--gray); font-weight: 500; text-align: right; }
+.rail-btn {
+  display: none; position: absolute; top: 38%; width: 40px; height: 64px; border: 1px solid var(--line); background: #fff; border-radius: var(--radius);
+  cursor: pointer; z-index: 2; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.rail-btn svg { width: 16px; height: 16px; }
+.rail-btn--prev { left: -12px; }
+.rail-btn--next { right: -12px; }
+.rail-btn[disabled] { opacity: 0; pointer-events: none; }
+@media (min-width: 1024px) { .rail-btn { display: grid; place-items: center; } }
+
+/* ---------- Kampanj (bred bild + smal panel) ---------- */
+.promo { padding-block: var(--sp-5) var(--sp-7); }
+.promo__grid { display: grid; gap: 16px; }
+.promo-tile { position: relative; min-height: clamp(360px, 40vw, 520px); display: grid; align-items: end; overflow: hidden; color: #fff; padding: var(--sp-4) clamp(20px, 3vw, 44px); }
+.promo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.promo-tile--img img { object-position: 50% 80%; }
+.promo-tile--img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,22,21,.05) 15%, rgba(23,22,21,.78) 100%); }
+.promo-tile--blue { background: var(--c-panel); align-items: stretch; }
+.promo-tile__inner { position: relative; z-index: 1; display: grid; justify-items: start; gap: 16px; max-width: 520px; }
+.promo-tile--blue .promo-tile__inner { align-content: space-between; max-width: none; }
+.promo-tile h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+.promo-tile p { max-width: 40ch; font-size: var(--fs-m); color: rgba(255,255,255,.9); }
+.panel-links { list-style: none; width: 100%; border-top: 1px solid rgba(255,255,255,.35); }
+.panel-links a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; border-bottom: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; font-weight: 700; font-size: var(--fs-l); }
+.panel-links a::after { content: "→"; font-weight: 400; transition: transform .15s; }
+.panel-links a:hover::after { transform: translateX(4px); }
+@media (min-width: 900px) { .promo__grid { grid-template-columns: 7fr 4fr; gap: 18px; } }
+
+/* ---------- Händelser ---------- */
+.events { padding-block: 0 var(--sp-6); }
+.event-list { border-top: 1px solid var(--ink); }
+.event {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink);
+}
+.event__date { display: grid; justify-items: start; line-height: 1; }
+.event__date b { font-size: 2.125rem; font-weight: 800; letter-spacing: -.03em; }
+.event__date span { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; color: var(--c-accent); margin-top: 4px; }
+.event__kicker { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--gray); }
+.event__title { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.event__place { font-size: var(--fs-s); color: var(--gray); }
+.event__go { font-weight: 700; font-size: var(--fs-s); text-transform: uppercase; color: var(--c-action); display: none; }
+.event:hover .event__title { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) { .event__go { display: inline; } }
+.note { margin-top: 14px; font-size: var(--fs-xs); color: var(--gray); }
+
+/* ---------- Mosaik ---------- */
+.mosaic { padding-block: var(--sp-5) var(--sp-6); }
+.mosaic__grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.tile { position: relative; display: block; overflow: hidden; min-height: 200px; color: #fff; text-decoration: none; background: var(--ink); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,22,21,0) 30%, rgba(23,22,21,.75) 100%); }
+.tile span { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; font-size: var(--fs-m); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.tile:hover img { transform: scale(1.04); }
+.tile--a { grid-column: 1 / -1; min-height: 260px; }
+.tile--f { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .mosaic__grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: 230px 70px 230px; gap: 14px; }
+  .tile { min-height: 0; }
+  .tile--a { grid-column: 1 / 3; grid-row: 1 / 2; }
+  .tile--b { grid-column: 3 / 4; grid-row: 1 / 3; }
+  .tile--c { grid-column: 4 / 5; grid-row: 1 / 3; }
+  .tile--d { grid-column: 1 / 2; grid-row: 2 / 4; }
+  .tile--e { grid-column: 2 / 3; grid-row: 2 / 4; }
+  .tile--f { grid-column: 3 / 5; grid-row: 3 / 4; }
+  .tile span { font-size: 1.375rem; left: 20px; bottom: 18px; }
+}
+
+/* ---------- Vanliga frågor ---------- */
+.faq { padding-block: var(--sp-6) var(--sp-7); background: var(--soft); }
+.faq__grid { display: grid; gap: var(--sp-4); }
+.faq h2 { font-size: var(--fs-h2); letter-spacing: -.03em; }
+.faq__aside p { margin-top: 12px; color: var(--gray); max-width: 36ch; }
+.faq__aside .link { display: inline-block; margin-top: 16px; }
+.qa { border-top: 1px solid var(--ink); }
+.qa details { border-bottom: 1px solid #d6d4d1; }
+.qa summary {
+  display: flex; justify-content: space-between; gap: 24px; align-items: center; min-height: 64px; padding: 16px 0;
+  cursor: pointer; list-style: none; font-weight: 700; font-size: var(--fs-l); letter-spacing: -.01em; line-height: 1.3;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; font-size: 1.75rem; font-weight: 400; line-height: 1; flex: none; transition: transform .2s; }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa .ans { padding: 0 0 22px; max-width: 64ch; color: var(--gray); }
+@media (min-width: 960px) { .faq__grid { grid-template-columns: 4fr 7fr; gap: var(--sp-6); } }
+
+/* ---------- Sidfot ---------- */
+.site-footer { background: var(--c-foot); color: #fff; padding-block: var(--sp-6) var(--sp-4); }
+.foot-grid { display: grid; gap: var(--sp-4) var(--sp-3); grid-template-columns: 1fr; }
+.foot-grid h2 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: 14px; }
+.foot-grid ul { list-style: none; display: grid; gap: 4px; }
+.foot-grid a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; min-height: 32px; align-items: center; gap: 8px; }
+.foot-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-grid .muted, .foot-grid dd, .foot-grid dt { color: rgba(255,255,255,.7); font-size: var(--fs-s); }
+.foot-grid dl { margin: 6px 0 0; display: grid; grid-template-columns: auto auto; gap: 2px 16px; justify-content: start; }
+.foot-grid dd { margin: 0; color: #fff; }
+.foot-logo img { width: 150px; margin-bottom: 18px; }
+.foot-bottom { margin-top: var(--sp-5); padding-top: var(--sp-3); border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: var(--fs-xs); color: rgba(255,255,255,.6); }
+.foot-bottom a { color: inherit; }
+@media (min-width: 640px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+
+/* ---------- Undersidor ---------- */
+.crumbs { padding-top: var(--sp-3); font-size: var(--fs-xs); color: var(--gray); }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--gray-500); }
+.crumbs a { color: inherit; }
+.page-head { padding-block: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-4); }
+.page-head h1 { font-size: var(--fs-h1); letter-spacing: -.045em; line-height: .95; max-width: 15ch; }
+.page-head .lead { margin-top: var(--sp-3); font-size: var(--fs-l); color: var(--gray); max-width: 46ch; line-height: 1.5; }
+.page-head .intro__cta { margin-top: var(--sp-4); }
+.page-head__img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--soft); }
+.page-head__img img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 960px) {
+  .page-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--sp-6); }
+  .page-head__img { aspect-ratio: 4 / 3; }
+}
+
+.band { padding-block: var(--sp-5); border-top: 1px solid var(--line); }
+.band--tight { padding-block: var(--sp-4); }
+.band--loose { padding-block: var(--sp-6); }
+.band--soft { background: var(--soft); border-top: 0; }
+.split { display: grid; gap: var(--sp-3); }
+.split h2 { font-size: var(--fs-h2); letter-spacing: -.03em; max-width: 16ch; }
+.split .body { display: grid; gap: 16px; max-width: 64ch; color: var(--gray); }
+.split .body strong { color: var(--ink); }
+@media (min-width: 960px) { .split { grid-template-columns: 5fr 7fr; gap: var(--sp-6); } }
+
+.rows { list-style: none; border-top: 1px solid var(--ink); }
+.rows li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--gray); }
+.rows li b { color: var(--ink); font-size: var(--fs-l); letter-spacing: -.01em; }
+@media (min-width: 700px) { .rows li { grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; } }
+
+.steps { list-style: none; counter-reset: s; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--gray); }
+.steps li::before { content: counter(s, decimal-leading-zero); font-weight: 800; font-size: 1.5rem; color: var(--c-accent); line-height: 1.1; letter-spacing: -.02em; }
+.steps li b { display: block; color: var(--ink); font-size: var(--fs-l); margin-bottom: 2px; }
+
+.timeline { list-style: none; border-left: 2px solid var(--ink); padding-left: 24px; display: grid; gap: var(--sp-4); }
+.timeline li { position: relative; color: var(--gray); }
+.timeline li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; background: var(--c-accent); border-radius: 50%; }
+.timeline b { display: block; color: var(--ink); font-size: var(--fs-h3); letter-spacing: -.02em; margin-bottom: 6px; line-height: 1.2; }
+.timeline .when { display: block; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--c-accent); margin-bottom: 4px; }
+
+.price { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+.price caption { text-align: left; font-weight: 700; font-size: var(--fs-h3); letter-spacing: -.02em; padding-bottom: 12px; }
+.price th, .price td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price thead th { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--gray); border-bottom: 1px solid var(--ink); padding-block: 8px; }
+.price tbody th { font-weight: 700; color: var(--ink); }
+.price tbody th small { display: block; font-weight: 400; color: var(--gray); margin-top: 2px; font-size: var(--fs-s); }
+.price td.p { color: var(--c-accent); font-weight: 700; white-space: nowrap; }
+.price td.p small { display: block; color: var(--gray); font-weight: 400; }
+.price td.t { color: var(--gray); white-space: nowrap; }
+@media (max-width: 640px) {
+  .price thead { display: none; }
+  .price tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .price th, .price td { border: 0; padding: 0; }
+  .price tbody th { grid-column: 1 / -1; margin-bottom: 6px; }
+  .price td.t { text-align: right; }
+}
+
+.links-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.links-grid a {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; color: #fff; text-decoration: none; background: var(--ink);
+}
+.links-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.links-grid a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,22,21,0) 40%, rgba(23,22,21,.6)); }
+.links-grid span { position: absolute; left: 18px; bottom: 16px; z-index: 1; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: -.01em; }
+.links-grid a:hover img { transform: scale(1.04); }
+@media (min-width: 640px) { .links-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .links-grid.four { grid-template-columns: repeat(4, 1fr); } .links-grid.four a { aspect-ratio: 4 / 5; } }
+
+.cta-band { background: var(--c-panel); color: #fff; padding-block: var(--sp-5); }
+.cta-band .wrap { display: grid; gap: var(--sp-3); align-items: center; }
+.cta-band h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); font-weight: 900; text-transform: uppercase; line-height: .95; }
+.cta-band p { color: rgba(255,255,255,.88); max-width: 50ch; margin-top: 10px; }
+.cta-band .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 900px) { .cta-band .wrap { grid-template-columns: 1fr auto; gap: var(--sp-5); } }
+
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0; }
+.hours dt { color: var(--gray); }
+.hours dd { margin: 0; font-weight: 700; color: var(--ink); }
+
+.contact-big { display: grid; gap: 6px; }
+.contact-big a { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; text-decoration: none; color: var(--ink); line-height: 1.15; overflow-wrap: anywhere; }
+.contact-big a:hover { color: var(--c-accent); }
+
+.form { display: grid; gap: 16px; max-width: 640px; }
+.form .row2 { display: grid; gap: 16px; }
+@media (min-width: 640px) { .form .row2 { grid-template-columns: 1fr 1fr; } }
+.form label { display: grid; gap: 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.form input, .form select, .form textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #c9c7c4; border-radius: var(--radius); background: #fff;
+  font-size: 1rem; text-transform: none; letter-spacing: 0; font-weight: 400;
+}
+.form textarea { min-height: 140px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--c-action); outline-offset: 0; border-color: var(--c-action); }
+.form .check { display: flex; gap: 10px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: var(--fs-s); color: var(--gray); }
+.form .check input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--c-action); }
+.form .btn { justify-self: start; }
+
+.prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+@media (min-width: 768px) { .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 32px 16px; } }
+@media (min-width: 1200px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.notice { border-left: 3px solid var(--c-action); background: var(--c-action-soft); padding: 16px 18px; color: var(--ink); font-size: var(--fs-s); max-width: 64ch; }
+
+/* ---------- Inträde ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ================================================================
+   Säsonger: <html data-sasong="vinter|sommar">, väljs i sidhuvudet
+   ================================================================ */
+/* Vinter = Glaciär */
+[data-sasong="vinter"] {
+  --c-head: #1d2a30; --c-top: #2f6f96; --c-top-text: #ffffff; --c-accent: #1d2a30;
+  --c-action: #2f6f96; --c-action-soft: #dcebf3; --c-panel: #2f6f96; --c-light: #bfdcea;
+  --c-foot: #141b1f; --ink: #141b1f; --gray: #4a575e; --line: #e1e8ec; --soft: #eef3f6; --paper: #ffffff;
+}
+/* Sommar = granskog blandad med Aktivt Utelivs gröna, orange i stället för lingon */
+[data-sasong="sommar"] {
+  --c-head: #1d3d30; --c-top: #a44512; --c-top-text: #fbf6ec; --c-accent: #a44512;
+  --c-action: #1d3d30; --c-action-soft: #e2ebe4; --c-panel: #a44512; --c-light: #f7efe1;
+  --c-foot: #142019; --ink: #142019; --gray: #4a554e; --line: #e3e2da; --soft: #eeede5; --paper: #faf8f2;
+}
+[data-sasong="vinter"] .only-sommar, [data-sasong="sommar"] .only-vinter { display: none !important; }
+html:not([data-sasong="sommar"]) .only-sommar { display: none !important; }
+
+.season { display: inline-flex; padding: 3px; border-radius: 22px; background: rgba(255,255,255,.14); flex: none; }
+.season button {
+  min-height: 38px; min-width: 64px; padding: 0 14px; border: 0; border-radius: 19px; background: transparent; color: rgba(255,255,255,.85);
+  font-size: var(--fs-s); font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s;
+}
+.season button[aria-pressed="true"] { background: #fff; color: var(--c-head); }
+.season button:hover:not([aria-pressed="true"]) { color: #fff; background: rgba(255,255,255,.1); }
+.hdr-search-mobile { gap: 8px; align-items: center; }
+.hdr-search-mobile .search { flex: 1; }
+.hdr-right .season { display: none; margin-right: 6px; }
+@media (min-width: 1024px) { .hdr-right .season { display: inline-flex; } }
+@media (max-width: 420px) { .season button { min-width: 0; padding: 0 11px; } }
+
+/* Rubriktypsnitt kan skilja sig från brödtexten */
+:is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .card__brand, .ia4__text) {
+  font-family: var(--font-head, var(--font));
+}
+
+/* ================================================================
+   Paletter att testa: <html data-palett="...">  (?palett= i adressen)
+   ================================================================ */
+/* 0. Scandinavian Outdoor (första versionen) */
+[data-palett="so"] {
+  --c-head: #71002e; --c-top: #b4521f; --c-top-text: #ffeaca; --c-accent: #71002e;
+  --c-action: #125476; --c-action-soft: #dde7ec; --c-panel: #125476; --c-light: #ffeaca;
+  --c-foot: #171615; --ink: #171615; --gray: #44413e; --line: #e5e5e5; --soft: #f2f2f2; --paper: #ffffff;
+}
+/* 1. Aktivt Utelivs egen: skogsgrönt och orange från nuvarande sajt */
+[data-palett="au"] {
+  --c-head: #174737; --c-top: #a44512; --c-top-text: #fcfaf4; --c-accent: #a44512;
+  --c-action: #a44512; --c-action-soft: #f6e6da; --c-panel: #355744; --c-light: #fcfaf4;
+  --c-foot: #17251f; --ink: #17251f; --gray: #4a5a50; --line: #e3e1d8; --soft: #f3f1e9; --paper: #fcfaf4;
+}
+/* 2. Granskog och lingon */
+[data-palett="granskog"] {
+  --c-head: #20372c; --c-top: #a6243a; --c-top-text: #f6efe2; --c-accent: #a6243a;
+  --c-action: #20372c; --c-action-soft: #e3ebe5; --c-panel: #a6243a; --c-light: #f6efe2;
+  --c-foot: #151a17; --ink: #151a17; --gray: #4b524d; --line: #e4e2db; --soft: #efede6; --paper: #faf8f3;
+}
+/* 3. Fjällnatt och ockra */
+[data-palett="fjallnatt"] {
+  --c-head: #13243b; --c-top: #e3a948; --c-top-text: #13243b; --c-accent: #a3511a;
+  --c-action: #13243b; --c-action-soft: #e2e8ef; --c-panel: #2a4a6b; --c-light: #f2c46d;
+  --c-foot: #0f1722; --ink: #0f1722; --gray: #475262; --line: #e1e5ea; --soft: #eef1f4; --paper: #ffffff;
+}
+/* 4. Tjära och falurött */
+[data-palett="tjara"] {
+  --c-head: #2b211c; --c-top: #8c2a1c; --c-top-text: #efe3cf; --c-accent: #8c2a1c;
+  --c-action: #8c2a1c; --c-action-soft: #f3e4dc; --c-panel: #8c2a1c; --c-light: #efe3cf;
+  --c-foot: #1e1815; --ink: #1e1815; --gray: #5a4f47; --line: #e7dfd3; --soft: #f1ebe1; --paper: #fbf8f2;
+}
+/* 5. Mossa och senap */
+[data-palett="mossa"] {
+  --c-head: #3b4429; --c-top: #d9a53f; --c-top-text: #22261a; --c-accent: #7d5310;
+  --c-action: #3b4429; --c-action-soft: #e8ead9; --c-panel: #5b6b3a; --c-light: #f3e7c4;
+  --c-foot: #1b1e15; --ink: #1b1e15; --gray: #50553f; --line: #e3e2d6; --soft: #f0eee5; --paper: #fbfaf5;
+}
+/* 6. Glaciär */
+[data-palett="glaciar"] {
+  --c-head: #1d2a30; --c-top: #2f6f96; --c-top-text: #ffffff; --c-accent: #1d2a30;
+  --c-action: #2f6f96; --c-action-soft: #dcebf3; --c-panel: #2f6f96; --c-light: #bfdcea;
+  --c-foot: #141b1f; --ink: #141b1f; --gray: #4a575e; --line: #e1e8ec; --soft: #eef3f6; --paper: #ffffff;
+}
+
+/* ================================================================
+   Typsnitt att testa: <html data-font="...">  (?font= i adressen)
+   Rubriktypsnitt + brödtext. Standard är Archivo smal i båda.
+   ================================================================ */
+/* 1. Big Shoulders Display: mycket smal, skyltkänsla. Brödtext Barlow. */
+[data-font="bigshoulders"] { --font: "Barlow", Arial, sans-serif; --font-head: "Big Shoulders Display", "Arial Narrow", sans-serif; --stretch: 100%;
+  --fs-h1: clamp(3rem, 1.6rem + 5.6vw, 6rem); --fs-display: clamp(3.5rem, 1.4rem + 8.6vw, 8rem); --fs-h2: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); --fs-tile: clamp(1.6rem, .8rem + 3.2vw, 3.75rem); }
+[data-font="bigshoulders"] :is(h1, h2, .hero__title, .page-head h1, .intro h1) { letter-spacing: -.01em; font-weight: 800; }
+/* 2. Fraunces: mjuk serif med värme. */
+[data-font="fraunces"] { --font-head: "Fraunces", Georgia, serif; }
+[data-font="fraunces"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.025em; font-weight: 600; }
+/* 3. Zilla Slab: robust slabserif, friluftsutrustning. */
+[data-font="zilla"] { --font-head: "Zilla Slab", Georgia, serif; }
+[data-font="zilla"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.02em; font-weight: 700; }
+/* 4. Unbounded: bred och rundad, lekfull. */
+[data-font="unbounded"] { --font-head: "Unbounded", Arial, sans-serif;
+  --fs-h1: clamp(1.75rem, 1rem + 3.2vw, 3.5rem); --fs-display: clamp(2rem, .8rem + 5vw, 5rem); --fs-h2: clamp(1.3rem, 1.05rem + 1vw, 1.75rem); --fs-tile: clamp(1rem, .5rem + 1.8vw, 2.1rem); --fs-h3: clamp(1.05rem, 1rem + .4vw, 1.25rem); }
+[data-font="unbounded"] :is(h1, h2, h3, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .cat span, .cta-band h2) { letter-spacing: -.02em; font-weight: 700; line-height: 1.08; }
+/* 5. Instrument Serif: tunn, redaktionell magasinsserif. */
+[data-font="instrumentserif"] { --font-head: "Instrument Serif", Georgia, serif;
+  --fs-h1: clamp(2.9rem, 1.6rem + 5.4vw, 5.75rem); --fs-display: clamp(3.25rem, 1.3rem + 8.4vw, 7.75rem); --fs-h2: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); }
+[data-font="instrumentserif"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong) { font-weight: 400; letter-spacing: -.01em; }
+[data-font="instrumentserif"] :is(.cat span, .links-grid span, .cta-band h2) { text-transform: none; }
+
+/* 6. Oswald: klassisk smal grotesk, tydlig affischkänsla. */
+[data-font="oswald"] { --font-head: "Oswald", "Arial Narrow", sans-serif; }
+[data-font="oswald"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.01em; font-weight: 600; line-height: 1; }
+/* 7. Bebas Neue: versaler rakt igenom, en vikt. */
+[data-font="bebas"] { --font-head: "Bebas Neue", "Arial Narrow", sans-serif; }
+[data-font="bebas"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n, .card__brand) { font-weight: 400; letter-spacing: .01em; line-height: .95; }
+[data-font="bebas"] :is(.hero__title, .intro h1) { font-size: calc(var(--fs-display) * 1.1); }
+[data-font="bebas"] .intro h1 { font-size: calc(var(--fs-h1) * 1.15); }
+/* 8. DM Serif Display med DM Sans: varm kontrast, magasin. */
+[data-font="dmserif"] { --font: "DM Sans", Arial, sans-serif; --font-head: "DM Serif Display", Georgia, serif; --stretch: 100%; }
+[data-font="dmserif"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n) { font-weight: 400; letter-spacing: -.015em; }
+[data-font="dmserif"] :is(.cat span, .links-grid span, .cta-band h2) { text-transform: none; }
+/* 9. Syne: bred och egensinnig, konstnärlig. */
+[data-font="syne"] { --font-head: "Syne", Arial, sans-serif; }
+[data-font="syne"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.035em; font-weight: 800; line-height: 1; }
+/* 10. Space Grotesk: teknisk, lite egen i detaljerna. */
+[data-font="spacegrotesk"] { --font-head: "Space Grotesk", Arial, sans-serif; }
+[data-font="spacegrotesk"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.04em; font-weight: 700; line-height: 1; }
+/* 11. Young Serif med Inter Tight: mjuk, gammaldags skylt. */
+[data-font="youngserif"] { --font: "Inter Tight", Arial, sans-serif; --font-head: "Young Serif", Georgia, serif; --stretch: 100%; }
+[data-font="youngserif"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n) { font-weight: 400; letter-spacing: -.02em; }
+[data-font="youngserif"] :is(.cat span, .links-grid span, .cta-band h2) { text-transform: none; }
+/* 12. Sora: geometrisk och rund, modern. */
+[data-font="sora"] { --font-head: "Sora", Arial, sans-serif; }
+[data-font="sora"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.045em; font-weight: 700; line-height: 1; }
+/* 13. Chivo: kraftig grotesk med lite tyngd i svarta vikten. */
+[data-font="chivo"] { --font-head: "Chivo", Arial, sans-serif; }
+[data-font="chivo"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2) { letter-spacing: -.04em; font-weight: 900; line-height: .95; }
+
+/* ---------- 15 typsnitt till ---------- */
+/* 14. Anton: tung och smal, affischkänsla. En vikt. */
+[data-font="anton"] { --font-head: "Anton", "Arial Narrow", sans-serif; }
+[data-font="anton"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n, .card__brand, .ia-stats dt, .ia5__n, .ia5__body b, .ia3__list b, .ia7__steps b, .ia6__big, .ia4__text) { font-weight: 400; letter-spacing: -.005em; }
+[data-font="anton"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .ia-h) { line-height: 1; }
+/* 15. Familjen Grotesk: svensk grotesk med lite egen karaktär. */
+[data-font="familjen"] { --font-head: "Familjen Grotesk", Arial, sans-serif; }
+[data-font="familjen"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
+/* 16. Playfair Display: hög kontrast, klassiskt magasin. */
+[data-font="playfair"] { --font-head: "Playfair Display", Georgia, serif; }
+[data-font="playfair"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.02em; line-height: 1.02; }
+/* 17. Cormorant Garamond: lätt och elegant, kräver stor storlek. */
+[data-font="cormorant"] { --font-head: "Cormorant Garamond", Georgia, serif; }
+[data-font="cormorant"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.015em; line-height: 1; }
+/* 18. Bitter: robust slab, tryck och tradition. */
+[data-font="bitter"] { --font-head: "Bitter", Georgia, serif; }
+[data-font="bitter"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.025em; line-height: 1.02; }
+/* 19. Josefin Sans: geometrisk med vintageklang. */
+[data-font="josefin"] { --font-head: "Josefin Sans", Arial, sans-serif; }
+[data-font="josefin"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.02em; line-height: 1.02; }
+/* 20. Barlow Condensed: smal och teknisk, skyltar. */
+[data-font="barlowcond"] { --font-head: "Barlow Condensed", "Arial Narrow", sans-serif; }
+[data-font="barlowcond"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.015em; line-height: .95; }
+/* 21. Rubik: lätt rundade hörn, vänlig. */
+[data-font="rubik"] { --font-head: "Rubik", Arial, sans-serif; }
+[data-font="rubik"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+/* 22. Manrope: modern och ren, lite teknisk. */
+[data-font="manrope"] { --font-head: "Manrope", Arial, sans-serif; }
+[data-font="manrope"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+/* 23. Epilogue: kraftig redaktionell grotesk. */
+[data-font="epilogue"] { --font-head: "Epilogue", Arial, sans-serif; }
+[data-font="epilogue"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 800; letter-spacing: -.045em; line-height: .98; }
+/* 24. Bricolage Grotesque: lekfull, säregna detaljer. */
+[data-font="bricolage"] { --font-head: "Bricolage Grotesque", Arial, sans-serif; }
+[data-font="bricolage"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 800; letter-spacing: -.045em; line-height: .96; }
+/* 25. Fjalla One: smal rubrikgrotesk. En vikt. */
+[data-font="fjalla"] { --font-head: "Fjalla One", "Arial Narrow", sans-serif; }
+[data-font="fjalla"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n, .card__brand, .ia-stats dt, .ia5__n, .ia5__body b, .ia3__list b, .ia7__steps b, .ia6__big, .ia4__text) { font-weight: 400; letter-spacing: -.005em; }
+[data-font="fjalla"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .ia-h) { line-height: 1.02; }
+/* 26. Alfa Slab One: mycket tung slab, westernkänsla. En vikt. */
+[data-font="alfaslab"] { --font-head: "Alfa Slab One", Georgia, serif; }
+[data-font="alfaslab"] :is(h1, h2, h3, h4, .hero__title, .cat span, .promo-tile h2, .cta-band h2, .links-grid span, .contact-big a, .event__date b, .tile span, .event__title, .timeline b, .steps li b, .rows li b, .usp strong, .usp-strip strong, .usp-strip .n, .card__brand, .ia-stats dt, .ia5__n, .ia5__body b, .ia3__list b, .ia7__steps b, .ia6__big, .ia4__text) { font-weight: 400; letter-spacing: -.02em; }
+[data-font="alfaslab"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .ia-h) { line-height: 1.02; }
+/* 27. Newsreader: tidningsserif, lugn och läsbar. */
+[data-font="newsreader"] { --font-head: "Newsreader", Georgia, serif; }
+[data-font="newsreader"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 600; letter-spacing: -.025em; line-height: 1; }
+/* 28. Outfit: geometrisk och mjuk, modern. */
+[data-font="outfit"] { --font-head: "Outfit", Arial, sans-serif; }
+[data-font="outfit"] :is(h1, h2, .hero__title, .page-head h1, .intro h1, .promo-tile h2, .ia-h, .ia4__text) { font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+[data-font="cormorant"] :is(.hero__title, .intro h1, .ia-h, .ia4__text) { font-size: calc(var(--fs-h1) * 1.15); }
+[data-font="cormorant"] .hero__title { font-size: calc(var(--fs-display) * 1.12); }
+[data-font="cormorant"] :is(.cat span, .links-grid span, .cta-band h2), [data-font="playfair"] :is(.cat span, .links-grid span, .cta-band h2), [data-font="newsreader"] :is(.cat span, .links-grid span, .cta-band h2) { text-transform: none; }
+.cat { container-type: inline-size; }
+.cat span { font-size: min(var(--fs-tile), 12.5cqi); padding-inline: 6px; text-align: center; }
