@@ -18,6 +18,10 @@ def write(path, html):
     out.write_text(html, encoding="utf-8")
 
 
+FONTS = {"sb": "family=Big+Shoulders+Display:wght@700;800;900&amp;family=Instrument+Sans:wght@400..700",
+         "as": "family=Unbounded:wght@500..800&amp;family=Figtree:wght@400..800"}
+
+
 def doc(brand, r, title, desc, body, header, footer, theme):
     return f'''<!doctype html>
 <html lang="sv" data-brand="{brand}">
@@ -29,7 +33,7 @@ def doc(brand, r, title, desc, body, header, footer, theme):
 <meta name="theme-color" content="{theme}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?{FONTS[brand]}&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/mini.css">
 </head>
 <body>
