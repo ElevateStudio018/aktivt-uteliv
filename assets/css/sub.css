@@ -1,0 +1,100 @@
+/* Delsajter i Aktivt Utelivs designpaket. Bara det som site.css saknar. */
+
+/* Sidhuvud: ordmärke i stället för logga */
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: var(--font-head, var(--font)); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: 1.25rem; line-height: 1; white-space: nowrap; }
+.wordmark img { width: 34px; height: 34px; }
+.wordmark--sm { font-size: 1.05rem; }
+.sub-by { display: none; color: rgba(255,255,255,.8); font-size: var(--fs-s); text-decoration: none; }
+.sub-by:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.btn--hdr { min-height: 40px; padding: 8px 14px; }
+.hdr-right .btn--hdr { display: none; }
+.drawer__top .wordmark { color: #fff; }
+@media (min-width: 1024px) {
+  .wordmark { font-size: 1.75rem; }
+  .wordmark img { width: 44px; height: 44px; }
+  .sub-by { display: inline; }
+  .hdr-right .btn--hdr { display: inline-flex; }
+  .nav-cats { gap: 34px; }
+}
+
+/* Hero över hela skärmen under sidhuvudet */
+.hero--full { min-height: calc(100svh - 95px); }
+@media (min-width: 1024px) { .hero--full { min-height: calc(100svh - 172px); } }
+.hero--full .hero__title { font-size: clamp(2.4rem, 9.6vw, 10rem); max-width: none; overflow-wrap: anywhere; }
+.hero--full .hero__inner { padding-block: var(--sp-6) var(--sp-6); }
+
+/* Introrubrik i samma skala som huvudsajtens intro */
+.intro-h { font-size: var(--fs-h1); letter-spacing: -.045em; line-height: .95; max-width: 14ch; }
+.intro-h .hl { color: var(--c-top); }
+.intro__media { margin-block: 0 56px; }
+@media (min-width: 960px) { .intro__media { margin: 0; } }
+
+/* Läget i backen: händelserader som statusrader */
+.status-row { cursor: default; }
+.status-row:hover .event__title { text-decoration: none; }
+.pill-st { justify-self: end; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-s); font-weight: 700; text-align: right; }
+.pill-st::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); flex: none; }
+.pill-st--off::before { background: #c0392b; }
+.pill-st--ok::before { background: #2e9a5b; }
+@media (max-width: 560px) { .status-row { grid-template-columns: 56px 1fr; } .pill-st { grid-column: 2; justify-self: start; } }
+
+/* Text under rubriken i en split */
+.split-note { margin-top: 14px; color: var(--gray); max-width: 40ch; }
+.split .intro__cta { margin-top: var(--sp-3); }
+
+/* Kurser i backen */
+.offer { list-style: none; border-top: 1px solid var(--ink); }
+.offer li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.offer__who { grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gray); }
+.offer b { font-family: var(--font-head, var(--font)); font-size: var(--fs-h3); letter-spacing: -.02em; line-height: 1.15; color: var(--ink); }
+.offer__price { color: var(--c-accent); font-weight: 800; font-size: var(--fs-l); white-space: nowrap; align-self: start; }
+.offer p { grid-column: 1 / -1; margin-top: 6px; }
+.offer .link { grid-column: 1 / -1; justify-self: start; margin-top: 8px; font-size: var(--fs-s); }
+
+/* Kampanjrutor: pris, omvänd ordning, ljus ruta */
+.promo-price { font-family: var(--font-head, var(--font)); font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 14px; color: #fff; }
+.promo-price small { display: block; font-family: var(--font); font-size: var(--fs-s); font-weight: 500; letter-spacing: 0; opacity: .8; margin-top: 4px; }
+.small-note { font-size: var(--fs-s); color: rgba(255,255,255,.82) !important; }
+.small-note a { color: #fff; }
+.promo-tile--paper { background: var(--soft); color: var(--ink); align-items: start; }
+.promo-tile--paper h2 { margin-bottom: var(--sp-3); }
+.promo-tile--paper .timeline { margin-top: 4px; }
+@media (min-width: 900px) { .promo--rev .promo__grid { grid-template-columns: 4fr 7fr; } }
+
+/* Kontakt i stor stil */
+.contact-big .note { margin-top: 8px; }
+
+/* Banguide: stegen */
+.ladder { padding-bottom: var(--sp-5); }
+.ladder ol { list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.ladder a { display: grid; gap: 2px; padding: 14px 14px 16px; border-top: 6px solid var(--c); background: var(--soft); text-decoration: none; color: var(--ink); height: 100%; }
+.ladder a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.ladder__no { font-size: var(--fs-xs); font-weight: 700; color: var(--gray); }
+.ladder b { font-family: var(--font-head, var(--font)); font-size: var(--fs-h3); letter-spacing: -.02em; line-height: 1.1; }
+.ladder span:last-child { font-size: var(--fs-xs); color: var(--gray); }
+
+/* Banguide: en sektion per bana */
+.course-sec { border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.course-sec__head { display: flex; align-items: center; gap: 18px; margin-bottom: var(--sp-4); }
+.course-sec__head .kicker { margin-bottom: 6px; }
+.course-sec__head h2 { font-size: var(--fs-h1); letter-spacing: -.045em; line-height: .95; }
+.course-sec__no { display: grid; place-items: center; width: 64px; height: 64px; flex: none; background: var(--c); color: #fff; font-weight: 800; font-size: 1.5rem; border-radius: var(--radius); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.course-sec__grid { display: grid; gap: var(--sp-4); }
+.course-sec__map { display: block; align-self: start; border: 1px solid var(--line); background: #fff; }
+.course-sec__map img { width: 100%; }
+.course-sec__body { display: grid; gap: 16px; align-content: start; color: var(--gray); }
+.lead-s { font-size: var(--fs-l); color: var(--ink); font-weight: 600; line-height: 1.35; }
+.moments { font-size: var(--fs-s); }
+.course-sec__pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.course-sec__pics figure { margin: 0; }
+.course-sec__pics img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.course-sec__pics figcaption { font-size: var(--fs-xs); margin-top: 6px; }
+@media (min-width: 960px) { .course-sec__grid { grid-template-columns: 7fr 5fr; gap: var(--sp-5); } }
+
+/* Bankort i raden */
+.course-card .card__tag { background: var(--c); left: 8px; right: auto; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.course-card .card__price { color: var(--ink); font-size: var(--fs-s); font-weight: 600; }
+
+/* Bred pristabell */
+.price--wide td.t { white-space: normal; }
+.price--wide tr:target { background: var(--c-action-soft); }

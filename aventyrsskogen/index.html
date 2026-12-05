@@ -1,126 +1,145 @@
 <!doctype html>
-<html lang="sv" data-brand="as">
+<html lang="sv" data-sasong="sommar" data-font="bricolage">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Höghöjdsbana och zipline i Uppsala | Äventyrsskogen</title>
-<meta name="description" content="Klättra höghöjdsbanor och åk zipline på Sunnerstaåsen i Uppsala. Sju banor för barn, familjer, grupper och företag. Planerad premiär 2027.">
-<meta name="theme-color" content="#183326">
+<meta name="description" content="Sju banor med hinder och zipline på Sunnerstaåsen i Uppsala. Smygpremiär planeras 2027. Se banor, preliminära priser och gruppupplägg.">
+<meta name="theme-color" content="#1d3d30">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&amp;family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/mini.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/sub.css">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
-<header class="hd">
-  <div class="hd__in">
-    <a class="logo" href=""><img src="../assets/img/aventyrsskogen-rund.svg" alt="" width="36" height="36">Äventyrsskogen</a>
-    <nav class="nav" aria-label="Huvudmeny"><a href="banor/">Banor</a><a href="priser/">Priser</a><a href="grupper/">Grupper</a><a href="planera-besoket/">Planera besöket</a><a href="oppettider/">Öppettider</a></nav>
-    <a class="btn btn--primary btn--sm hd__cta" href="boka/">Få förtur</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="asnav" data-menu>Meny</button>
+<div class="topbar"><p>Smygpremiär planeras 2027 · föranmälan till biljettsläppet är öppen</p></div>
+<header class="site-header">
+  <div class="wrap hdr-main">
+    <div class="hdr-left"><button class="icon-btn menu-toggle" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="drawer" data-open-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="sub-by" href="https://uppsala.aktivtuteliv.se/">En del av Sunnersta</a></div>
+    <a class="wordmark" href="./"><img src="../assets/img/aventyrsskogen-rund.svg" alt="" width="40" height="40">Äventyrsskogen</a>
+    <div class="hdr-right"><a class="btn btn--cream btn--hdr" href="https://www.aventyrsskogen.se/boka/" rel="noopener">Få förtur</a></div>
   </div>
-  <nav class="nav-m" id="asnav" hidden aria-label="Meny"><a href="banor/">Banor</a><a href="priser/">Priser</a><a href="grupper/">Grupper</a><a href="planera-besoket/">Planera besöket</a><a href="oppettider/">Öppettider</a><a href="boka/">Få förtur</a></nav>
+  <nav class="nav-cats" aria-label="Sidans delar"><a href="./" aria-current=page>Start</a><a href="banor/">Banguide</a><a href="grupper/">Grupper och priser</a><a href="besok/">Besöket</a></nav>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-close-menu></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Meny">
+    <div class="drawer__top"><span class="wordmark wordmark--sm"><img src="../assets/img/aventyrsskogen-rund.svg" alt="" width="40" height="40">Äventyrsskogen</span><button class="icon-btn" type="button" aria-label="Stäng menyn" data-close-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <nav aria-label="Huvudmeny"><div class="cats"><a href="./">Start</a><a href="banor/">Banguide</a><a href="grupper/">Grupper och priser</a><a href="besok/">Besöket</a></div></nav>
+    <div class="drawer__contact"><span>Föranmälan och biljettförtur</span><a href="https://www.aventyrsskogen.se/boka/" rel="noopener">Öppna föranmälan</a></div>
+  </div>
+</div>
 <main id="main">
 
-<section class="hero hero--as">
-  <img class="hero__img" src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/media/slowmo-climber-poster.webp" alt="Klättrare i sele på en hinderbana högt upp bland tallarna" fetchpriority="high">
-  <div class="hero__in">
-    <p class="eyebrow">Sunnerstaåsen · Uppsala · Smygpremiär planeras 2027</p>
-    <h1>Klättra och flyg genom skogen.</h1>
-    <p class="lead">Äventyrsskogen öppnar på Sunnerstaåsen i Uppsala 2027. Börja på en lätt bana nära marken och fortsätt mot mer höjd, fart och zipline.</p>
-    <div class="cta"><a class="btn btn--primary" href="boka/">Få förtur till smygpremiären</a><a class="btn btn--ghost" href="banor/">Upptäck banorna</a></div>
-  </div>
-</section>
-<div class="facts" role="list">
-  <div role="listitem"><b>7</b><span>banor totalt</span></div>
-  <div role="listitem"><b>≈ 80</b><span>planerade hinder</span></div>
-  <div role="listitem"><b>&gt; 850 m</b><span>planerad zipline</span></div>
-  <div role="listitem"><b>≈ 300 m</b><span>avslutande zipline</span></div>
-</div>
-<p class="facts__note">Parken är under uppbyggnad. Uppgifterna kan justeras före öppningen.</p>
-
-<section class="sec" aria-labelledby="banor-h">
-  <div class="sec__head"><p class="eyebrow">Välj ditt äventyr</p><h2 id="banor-h">Sju banor för olika nivåer.</h2>
-    <p>Fem hinderbanor och två ziplinebanor. Börja lugnt nära marken eller välj mer höjd, fart och pirr.</p></div>
-  <div class="courses"><a class="course" href="banor/gul/" style="--c:#f2c230">
-  <span class="course__no">01</span><span class="course__kind">Hinderbana</span>
-  <span class="course__name">Gul</span><span class="course__txt">En lätt och lekfull första bana nära marken.</span>
-  <span class="course__meta"><span>Teknik: Lätt</span><span>Höjd: Nära marken</span></span></a><a class="course" href="banor/lila/" style="--c:#8a5bc4">
-  <span class="course__no">02</span><span class="course__kind">Hinderbana</span>
-  <span class="course__name">Lila</span><span class="course__txt">Lite mer höjd, fler balansmoment och två ziplines.</span>
-  <span class="course__meta"><span>Teknik: Lätt</span><span>Höjd: Lite höjd</span></span></a><a class="course" href="banor/orange/" style="--c:#ec7a26">
-  <span class="course__no">03</span><span class="course__kind">Hinderbana</span>
-  <span class="course__name">Orange</span><span class="course__txt">Mer variation och lite mer höjd, utan att vara en svår bana.</span>
-  <span class="course__meta"><span>Teknik: Lätt till medel</span><span>Höjd: Lite höjd</span></span></a><a class="course" href="banor/vit/" style="--c:#e9e4d8">
-  <span class="course__no">04</span><span class="course__kind">Hinderbana</span>
-  <span class="course__name">Vit</span><span class="course__txt">En högre bana som kräver lite mer mod och teknik.</span>
-  <span class="course__meta"><span>Teknik: Medel</span><span>Höjd: Högt</span></span></a><a class="course" href="banor/rod/" style="--c:#d23c2f">
-  <span class="course__no">05</span><span class="course__kind">Hinderbana</span>
-  <span class="course__name">Röd</span><span class="course__txt">Parkens högsta och mest krävande hinderbana.</span>
-  <span class="course__meta"><span>Teknik: Utmanande</span><span>Höjd: Mycket högt</span></span></a><a class="course" href="banor/gron-zipline/" style="--c:#4f9a4a">
-  <span class="course__no">06</span><span class="course__kind">Ziplinebana</span>
-  <span class="course__name">Grön Zipline</span><span class="course__txt">Fem ziplines genom skogen, med en hängbro som enda hinder.</span>
-  <span class="course__meta"><span>Teknik: Lätt</span><span>Höjd: Högt</span></span></a><a class="course" href="banor/stora-zipline/" style="--c:#1f6b46">
-  <span class="course__no">07</span><span class="course__kind">Ziplinebana</span>
-  <span class="course__name">Stora Zipline</span><span class="course__txt">Elva ziplines genom området och över Sunnerstaåsen.</span>
-  <span class="course__meta"><span>Teknik: Lätt</span><span>Höjd: Maximalt pirr</span></span></a></div>
-</section>
-
-<section class="sec sec--dark" aria-labelledby="zip-h">
-  <div class="split split--img">
-    <div><p class="eyebrow">Parkens längsta ziplinebana</p><h2 id="zip-h">300 meter zipline.</h2>
-      <p>Själva banan är inte tekniskt svår, men höjden och längden ger rejält med pirr. Stora Zipline avslutas ner mot Sunnerstastugan.</p>
-      <p><b>Trygghet genom hela äventyret.</b> Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan.</p>
-      <div class="cta"><a class="btn btn--primary" href="banor/stora-zipline/">Om Stora Zipline</a></div></div>
-    <img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/media/zipline-rider-300m-640.webp" alt="Ziplineåkare som vinkar mot kameran högt över trädtopparna" loading="lazy" class="img-tall">
+<section class="hero hero--full">
+  <img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/media/slowmo-climber-poster.webp" sizes="100vw" width="1280" height="720" alt="Klättrare i sele på en hinderbana högt upp bland tallarna" fetchpriority="high">
+  <div class="wrap hero__inner">
+    <p class="kicker">Sunnerstaåsen · Uppsala · 2027</p>
+    <h1 class="hero__title">Äventyrsskogen.</h1>
+    <a class="btn btn--cream" href="banor/">Se alla sju banor</a>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="vem-h">
-  <div class="sec__head"><p class="eyebrow">En park för fler</p><h2 id="vem-h">Vem tar du med?</h2></div>
-  <div class="chips"><a class="chip" href="grupper/">Familjen</a><a class="chip" href="grupper/">Företaget</a><a class="chip" href="grupper/">Skolan</a><a class="chip" href="grupper/">Föreningen</a><a class="chip" href="grupper/">Barnkalaset</a><a class="chip" href="grupper/">Möhippan och svensexan</a></div>
-</section>
-
-<section class="sec sec--tint" aria-labelledby="pris-h">
-  <div class="sec__head"><p class="eyebrow">Preliminär prisbild 2027</p><h2 id="pris-h">Tre timmar. Ett stort äventyr.</h2>
-    <p>Priserna kan ändras innan bokningen öppnar. Enligt nuvarande plan ingår sele, hjälm och säkerhetsgenomgång. Besökare som inte klättrar går in gratis.</p></div>
-  <div class="pcards"><div class="pcard"><span class="pcard__age">4–5 år</span><span class="pcard__name">Mini</span><span class="pcard__price">195 kr</span>
-      <span class="pcard__dur">3 timmar · preliminärt</span></div><div class="pcard"><span class="pcard__age">6–8 år</span><span class="pcard__name">Barn</span><span class="pcard__price">315 kr</span>
-      <span class="pcard__dur">3 timmar · preliminärt</span></div><div class="pcard"><span class="pcard__age">9–14 år</span><span class="pcard__name">Junior</span><span class="pcard__price">395 kr</span>
-      <span class="pcard__dur">3 timmar · preliminärt</span></div><div class="pcard"><span class="pcard__age">15–64 år</span><span class="pcard__name">Vuxen</span><span class="pcard__price">445 kr</span>
-      <span class="pcard__dur">3 timmar · preliminärt</span></div><div class="pcard"><span class="pcard__age">65+</span><span class="pcard__name">Senior</span><span class="pcard__price">375 kr</span>
-      <span class="pcard__dur">3 timmar · preliminärt</span></div></div>
-  <div class="cta"><a class="btn btn--ghost" href="priser/">Se hela prisbilden</a></div>
-</section>
-
-<section class="sec" aria-labelledby="namn-h">
-  <div class="split split--img">
-    <img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-plans/stora-zipline.webp" srcset="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-plans/stora-zipline.webp 900w, https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-plans/stora-zipline.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Banillustration för Stora Zipline med alla moment och sträckning" loading="lazy">
-    <div><p class="eyebrow">Omröstningen är öppen</p><h2 id="namn-h">Vad ska banorna heta?</h2>
-      <p>Hjälp till att döpa alla sju banor. Välj ett förslag eller skicka in ett eget, och dela gärna omröstningen så att fler kan vara med och bestämma.</p>
-      <a class="btn btn--primary" href="https://www.aventyrsskogen.se/banor/" target="_blank" rel="noopener">Rösta på banornas namn <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+<section class="intro">
+  <div class="wrap">
+    <div class="intro__grid">
+      <div>
+        <p class="kicker">Höghöjdsbana och zipline</p>
+        <h2 class="intro-h">Från marken till <span class="hl">trädtopparna.</span></h2>
+        <p class="intro__text">Fem hinderbanor och två ziplinebanor byggs på Sunnerstaåsen, vid Sunnerstastugan. Börja på en lätt bana nära marken och arbeta dig uppåt mot mer höjd, fart och en avslutande zipline på cirka 300 meter ner mot stugan.</p>
+        <div class="intro__cta"><a class="btn btn--blue" href="https://www.aventyrsskogen.se/boka/" rel="noopener">Få förtur till biljetterna</a><a class="btn btn--line" href="grupper/">Planera för en grupp</a></div>
+      </div>
+      <figure class="intro__media">
+        <img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/media/zipline-rider-300m-640.webp" sizes="(min-width: 960px) 40vw, 100vw" width="400" height="600" alt="Ziplineåkare som vinkar mot kameran högt över trädtopparna" loading="lazy" decoding="async">
+        <div class="hours-card">
+          <span class="hours-card__kicker">Status december 2026</span>
+          <dl><dt>Smygpremiär</dt><dd>2027</dd><dt>Datum</dt><dd>Meddelas senare</dd><dt>Föranmälan</dt><dd>Öppen</dd></dl>
+          <a href="https://www.aventyrsskogen.se/boka/" rel="noopener">Anmäl dig till biljettförtur</a>
+        </div>
+      </figure>
+    </div>
+    <ul class="usp-strip">
+      <li><span class="n">7</span><strong>banor</strong><span>Fem hinderbanor och två ziplinebanor</span></li>
+      <li><span class="n">80</span><strong>planerade hinder</strong><span>Cirka, från balans nära marken till nätpyramider</span></li>
+      <li><span class="n">850</span><strong>meter zipline</strong><span>Mer än så totalt i parken, enligt planen</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="sec sec--tint" aria-labelledby="dag-h">
-  <div class="sec__head"><p class="eyebrow">Klättringen är bara början</p><h2 id="dag-h">En hel dag i Sunnersta.</h2>
-    <p>Fortsätt äventyret med mat, paddling, MTB, bastu och café vid Sunnerstastugan.</p></div>
-  <div class="cta"><a class="btn btn--ghost" href="https://uppsala.aktivtuteliv.se/">Aktiviteter och utrustning</a><a class="btn btn--ghost" href="https://uppsala.aktivtuteliv.se/cafe-sunnerstastugan/">Mat, bastu och Sunnerstastugan</a></div>
+<section class="products" aria-labelledby="ban-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ban-h">Sju banor, lättast först</h2><a class="link" href="banor/">Till banguiden</a></div>
+    <div class="rail-wrap">
+      <button class="rail-btn rail-btn--prev" type="button" aria-label="Föregående"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="rail" tabindex="0" aria-label="Banor"><a class="card course-card" href="banor/#gul" style="--c:#f2c230">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/gul-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: krypgången" loading="lazy" decoding="async"><span class="card__tag">01</span></div>
+  <div class="card__meta"><span class="card__brand">Gul</span><span class="card__price">Lätt</span><span class="card__name">En lätt och lekfull första bana nära marken.</span></div></a><a class="card course-card" href="banor/#lila" style="--c:#8a5bc4">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/lila-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: släden" loading="lazy" decoding="async"><span class="card__tag">02</span></div>
+  <div class="card__meta"><span class="card__brand">Lila</span><span class="card__price">Lätt</span><span class="card__name">Lite mer höjd, fler balansmoment och två ziplines.</span></div></a><a class="card course-card" href="banor/#orange" style="--c:#ec7a26">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/orange-svampar-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: svamparna" loading="lazy" decoding="async"><span class="card__tag">03</span></div>
+  <div class="card__meta"><span class="card__brand">Orange</span><span class="card__price">Lätt till medel</span><span class="card__name">Mer variation och lite mer höjd, utan att vara en svår bana.</span></div></a><a class="card course-card" href="banor/#vit" style="--c:#d9d3c4">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/vit-vagggang-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: väggången" loading="lazy" decoding="async"><span class="card__tag">04</span></div>
+  <div class="card__meta"><span class="card__brand">Vit</span><span class="card__price">Medel</span><span class="card__name">En högre bana som kräver lite mer mod och teknik.</span></div></a><a class="card course-card" href="banor/#rod" style="--c:#d23c2f">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/rod-pyramider-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: pyramiderna" loading="lazy" decoding="async"><span class="card__tag">05</span></div>
+  <div class="card__meta"><span class="card__brand">Röd</span><span class="card__price">Utmanande</span><span class="card__name">Parkens högsta och mest krävande hinderbana.</span></div></a><a class="card course-card" href="banor/#gron-zipline" style="--c:#4f9a4a">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/gron-zipline-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Zipline mellan träden" loading="lazy" decoding="async"><span class="card__tag">06</span></div>
+  <div class="card__meta"><span class="card__brand">Grön Zipline</span><span class="card__price">Lätt</span><span class="card__name">Fem ziplines genom skogen, med en hängbro som enda hinder.</span></div></a><a class="card course-card" href="banor/#stora-zipline" style="--c:#1f6b46">
+  <div class="card__img"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/stora-zipline-640.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: skorstenen" loading="lazy" decoding="async"><span class="card__tag">07</span></div>
+  <div class="card__meta"><span class="card__brand">Stora Zipline</span><span class="card__price">Lätt</span><span class="card__name">Elva ziplines genom området och över Sunnerstaåsen.</span></div></a></div>
+      <button class="rail-btn rail-btn--next" type="button" aria-label="Fler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <p class="note">Teknisk nivå visas på varje kort. Höjd och pirr anges separat i banguiden.</p>
+  </div>
 </section>
-<section class="sec sec--dark band-cta"><div class="band-cta__in"><div><p class="eyebrow">Få besked först</p>
-  <h2>Biljetterna släpps senare.</h2><p>Anmäl dig till premiärlistan så berättar vi när priser, villkor och de första tiderna är klara.</p></div>
-  <a class="btn btn--primary" href="boka/">Få förtur till smygpremiären</a></div></section>
+
+<section class="promo" aria-label="Grupper och säkerhet">
+  <div class="wrap promo__grid">
+    <div class="promo-tile promo-tile--img">
+      <img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/rod-pyramider-640.webp" sizes="(min-width: 900px) 60vw, 100vw" width="600" height="600" alt="Höga nätpyramider mellan träden på den röda banan" loading="lazy" decoding="async">
+      <div class="promo-tile__inner"><h2>Kopplad hela vägen</h2><p>Alla får en säkerhetsgenomgång före klättringen. Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan.</p><a class="btn btn--cream" href="besok/">Inför besöket</a></div>
+    </div>
+    <div class="promo-tile promo-tile--blue on-dark">
+      <div class="promo-tile__inner"><div><h2>Ta med gruppen</h2><p style="margin-top:14px">Företag, skolor och föreningar kan anmäla intresse redan innan parken öppnar.</p></div>
+        <ul class="panel-links"><li><a href="grupper/#foretag">Företagsdag</a></li><li><a href="grupper/#skola">Skola och förening</a></li><li><a href="grupper/#kalas">Barnkalas och möhippa</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--loose" aria-labelledby="pris-h">
+  <div class="wrap split">
+    <div><h2 id="pris-h">Preliminär prisbild 2027</h2><p class="split-note">Priserna kan ändras innan bokningen öppnar. Sele, hjälm och säkerhetsgenomgång planeras ingå. Den som inte klättrar går in gratis.</p>
+      <div class="intro__cta"><a class="btn btn--line" href="grupper/">Gruppriser och rabatter</a></div></div>
+    <div class="body"><table class="price"><caption class="sr-only">Preliminära entrépriser 2027</caption><thead><tr><th scope="col">Biljett</th><th scope="col">Pris</th></tr></thead><tbody><tr><th scope="row">Mini<small>4–5 år</small></th><td class="p">195 kr<small>3 timmar</small></td></tr><tr><th scope="row">Barn<small>6–8 år</small></th><td class="p">315 kr<small>3 timmar</small></td></tr><tr><th scope="row">Junior<small>9–14 år</small></th><td class="p">395 kr<small>3 timmar</small></td></tr><tr><th scope="row">Vuxen<small>15–64 år</small></th><td class="p">445 kr<small>3 timmar</small></td></tr><tr><th scope="row">Senior<small>65+</small></th><td class="p">375 kr<small>3 timmar</small></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="mosaic" aria-labelledby="mos-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="mos-h">Planerade moment</h2><a class="link" href="https://www.aventyrsskogen.se/banor/" rel="noopener">Rösta på banornas namn</a></div>
+    <div class="mosaic__grid"><a class="tile tile--a reveal" href="banor/#rod"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/rod-stockar-640.webp" sizes="(min-width: 900px) 50vw, 100vw" width="600" height="600" alt="Stockgång med rep mellan höga tallar" loading="lazy" decoding="async"><span>Röd: parkens högsta hinderbana</span></a><a class="tile tile--b reveal" href="banor/#orange"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/orange-tunnor-640.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Tunnor att klättra igenom högt upp i träden" loading="lazy" decoding="async"><span>Tunnorna på Orange</span></a><a class="tile tile--c reveal" href="banor/#vit"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/vit-rektanglar-640.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Hängande rektanglar mellan träden" loading="lazy" decoding="async"><span>Rektanglarna på Vit</span></a><a class="tile tile--d reveal" href="banor/#lila"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/lila-640.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Släden, första momentet på den lila banan" loading="lazy" decoding="async"><span>Släden på Lila</span></a><a class="tile tile--e reveal" href="banor/#gul"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/gul-640.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Krypgång nära marken på den gula banan" loading="lazy" decoding="async"><span>Krypgången på Gul</span></a><a class="tile tile--f reveal" href="banor/#stora-zipline"><img src="https://www.aventyrsskogen.se/wp-content/themes/aventyrsskogen-native/assets/course-photos/stora-zipline-640.webp" sizes="(min-width: 900px) 50vw, 100vw" width="600" height="600" alt="Skorsten av nät högt upp mellan tallarna" loading="lazy" decoding="async"><span>Skorstenarna på Stora Zipline</span></a></div>
+    <p class="note">Bilderna visar exempel på moment som planeras. Det färdiga utförandet kan ändras under bygget.</p>
+  </div>
+</section>
+
+<section class="faq" id="fragor" aria-labelledby="faq-h">
+  <div class="wrap faq__grid">
+    <div class="faq__aside"><h2 id="faq-h">Innan du kommer.</h2><p>Det vi vet i dag. Slutliga regler publiceras före öppningen.</p><a class="link" href="besok/">Mer om besöket</a></div>
+    <div class="qa"><details open><summary>När öppnar Äventyrsskogen?</summary><div class="ans"><p>En smygpremiär planeras 2027. Datumet är ännu inte bestämt och meddelas när allt är klart.</p></div></details><details><summary>Är föranmälan en biljett?</summary><div class="ans"><p>Nej. Du visar bara att du vill få information och förtur när bokningen öppnar. Ingen plats reserveras och ingen betalning görs.</p></div></details><details><summary>Hur lång tid tar ett besök?</summary><div class="ans"><p>Entrén gäller tre timmars klättring enligt den preliminära prisbilden.</p></div></details><details><summary>Ingår utrustningen?</summary><div class="ans"><p>Enligt nuvarande plan ingår sele, hjälm och säkerhetsgenomgång i entrén.</p></div></details><details><summary>Måste alla i sällskapet klättra?</summary><div class="ans"><p>Nej. Besökare som inte klättrar går in gratis enligt den preliminära prisbilden.</p></div></details><details><summary>Hur säkert är det?</summary><div class="ans"><p>Alla deltagare får en säkerhetsgenomgång före klättringen. Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan.</p></div></details><details><summary>Vilken bana passar ett barn som klättrar första gången?</summary><div class="ans"><p>Gul ligger nära marken och har enkla balansmoment och en avslutande zipline. Ålders- och längdgränser per bana publiceras före öppningen.</p></div></details></div>
+  </div>
+</section>
+<section class="cta-band on-dark"><div class="wrap"><div><h2>Först i kön.</h2><p>Föranmälan är gratis och tar mindre än en minut. Du får besked när biljetterna till smygpremiären släpps.</p></div><div class="btns"><a class="btn btn--white" href="https://www.aventyrsskogen.se/boka/" rel="noopener">Öppna föranmälan</a></div></div></section>
+
 </main>
-<footer class="ft">
-  <div class="ft__in">
-    <div><p class="ft__brand">Äventyrsskogen</p><p>Vid Sunnerstastugan på Sunnerstaåsen, cirka 8 km söder om centrala Uppsala.</p><p>Smygpremiär planeras 2027.</p></div>
-    <div><p class="ft__h">Parken</p><p><a href="banor/">Banor</a><br><a href="priser/">Priser</a><br><a href="grupper/">Grupper</a><br><a href="planera-besoket/">Planera besöket</a><br><a href="oppettider/">Öppettider</a></p></div>
-    <div><p class="ft__h">En hel dag i Sunnersta</p><p><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv: paddling, MTB och mer</a><br><a href="https://uppsala.aktivtuteliv.se/cafe-sunnerstastugan/">Café i Sunnerstastugan</a><br><a href="../sunnerstabacken/">Sunnerstabacken</a></p></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid"><div><h2>Äventyrsskogen</h2><ul><li><span class="muted">Vid Sunnerstastugan på Sunnerstaåsen, cirka 8 km söder om centrala Uppsala.</span></li><li><span class="muted">Smygpremiär planeras 2027.</span></li></ul></div><div><h2>Parken</h2><ul><li><a href="banor/">Banguide</a></li><li><a href="grupper/">Grupper och priser</a></li><li><a href="besok/">Besöket</a></li><li><a href="https://www.aventyrsskogen.se/boka/" rel="noopener">Föranmälan</a></li></ul></div><div><h2>Banorna</h2><ul><li><a href="banor/#gul">Gul</a></li><li><a href="banor/#lila">Lila</a></li><li><a href="banor/#orange">Orange</a></li><li><a href="banor/#vit">Vit</a></li><li><a href="banor/#rod">Röd</a></li></ul></div><div><h2>Mer i Sunnersta</h2><ul><li><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv: paddling, MTB och mer</a></li><li><a href="https://uppsala.aktivtuteliv.se/cafe-sunnerstastugan/">Café i Sunnerstastugan</a></li><li><a href="../sunnerstabacken/">Sunnerstabacken</a></li></ul></div></div>
+    <div class="foot-bottom"><span>Parken är under uppbyggnad. Priser, regler, banbehörighet och tider är preliminära och kan ändras före öppningen.</span></div>
   </div>
-  <p class="ft__note">Parken är under uppbyggnad. Priser, regler, banbehörighet och tider är preliminära och kan ändras före öppningen.</p>
 </footer>
-<script src="../assets/js/mini.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>
