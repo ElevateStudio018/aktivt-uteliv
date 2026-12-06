@@ -1,6 +1,7 @@
-"""Bygger två delsajter i Aktivt Utelivs designpaket (assets/css/site.css):
+"""Bygger tre delsajter i Aktivt Utelivs designpaket (assets/css/site.css):
   /sunnerstabacken/  – besöksguide till Sunnerstabacken (källa: sunnerstabacken.se, hämtad 5 dec 2026)
   /aventyrsskogen/   – höghöjdsbana och zipline (källa: aventyrsskogen.se, hämtad 5 dec 2026)
+  /sunnerstastugan/  – café, bastu och lokal (källa: sunnerstastugan.se, hämtad 6 dec 2026)
 Fakta kommer från respektive originalsajt. Upplägg och sektioner är egna.
 """
 from pathlib import Path
@@ -177,7 +178,7 @@ def sunnerstabacken():
         ("Kontakt", [f'<a href="tel:{TEL}">{TEL_TXT}</a>', '<a href="mailto:info@sunnerstabacken.se">info@sunnerstabacken.se</a>',
                      '<a href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Facebook: Sunnerstabacken UAC</a>',
                      '<a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Instagram: Uppsala Crew</a>']),
-        ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv</a>', f'<a href="{AU}/cafe-sunnerstastugan/">Café i Sunnerstastugan</a>', '<a href="../aventyrsskogen/">Äventyrsskogen</a>']),
+        ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv</a>', '<a href="../sunnerstastugan/">Sunnerstastugan: café och bastu</a>', '<a href="../aventyrsskogen/">Äventyrsskogen</a>']),
     ], '<span>En oberoende guide av Aktivt Uteliv Uppsala. Uppsala kommun äger anläggningen och Uppsala Slalomklubb säljer liftkort.</span>')
 
     slopes = [("1", "Barnbacken", "Knapplift · lätt nedfart", "Stängd, väntar på mer snö", "off"),
@@ -398,7 +399,7 @@ def as_foot(r):
         ("Äventyrsskogen", ['<span class="muted">Vid Sunnerstastugan på Sunnerstaåsen, cirka 8 km söder om centrala Uppsala.</span>', '<span class="muted">Smygpremiär planeras 2027.</span>']),
         ("Parken", [f'<a href="{r}{u}">{t}</a>' for t, u in AS_PAGES] + [f'<a href="{AS_ORIG}/boka/" rel="noopener">Föranmälan</a>']),
         ("Banorna", [f'<a href="{r}banor/#{c[0]}">{c[1]}</a>' for c in COURSES[:5]]),
-        ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv: paddling, MTB och mer</a>', f'<a href="{AU}/cafe-sunnerstastugan/">Café i Sunnerstastugan</a>', f'<a href="{r}../sunnerstabacken/">Sunnerstabacken</a>']),
+        ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv: paddling, MTB och mer</a>', f'<a href="{r}../sunnerstastugan/">Sunnerstastugan: café och bastu</a>', f'<a href="{r}../sunnerstabacken/">Sunnerstabacken</a>']),
     ], "<span>Parken är under uppbyggnad. Priser, regler, banbehörighet och tider är preliminära och kan ändras före öppningen.</span>")
 
 
@@ -651,11 +652,215 @@ def as_redirects():
         redirect(f"aventyrsskogen/banor/{c[0]}", f"{base}banor/#{c[0]}")
 
 
+# ================================================================ Sunnerstastugan
+SS_ORIG = "https://sunnerstastugan.se"
+SS_IMG = SS_ORIG + "/wp-content/themes/sunnerstastugan/assets/images/"
+AS_MEDIA = AS_ORIG + "/wp-content/themes/aventyrsskogen-native/assets/media/"
+SS_MAIL = "uppsala@aktivtuteliv.se"
+SS_MAPS = "https://www.google.com/maps/dir/?api=1&amp;destination=Sunnerstastugan%2C%20Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala"
+SS_NAV = [("Bastu", "#bastu"), ("Café", "#cafe"), ("På gång", "#pa-gang"), ("Hyra stugan", "#lokal"),
+          ("Utanför dörren", "#asen"), ("Hitta hit", "#hitta-hit"), ("Frågor", "#fragor")]
+SS_FAQ = [
+    ("Hur många ryms i bastun?", "Bekvämt 4–6 personer och högst 8 personer per bastu. Det finns två bastur, båda med dusch och omklädning i anslutning."),
+    ("Ingår dusch och ombyte i bastutiden?", "Ja. Hela besöket, inklusive dusch och ombyte, ska rymmas inom de två bokade timmarna. Bokning över natten går inte."),
+    ("Hur avbokar jag bastun?", "Avbokningsvillkoren visas i Booqable när du bokar. Kontrollera totalsumman där innan du betalar och hör av dig om den avviker från prisöversikten."),
+    ("När har ni våffelbuffé?", "Alla helger och lov, under caféets öppettider. På vardagar är caféutbudet enklare."),
+    ("Har ni vegetariskt och allergianpassat?", "Fråga inför besöket om dagens alternativ och ingredienser, så hjälper personalen dig att kontrollera vad som finns."),
+    ("Serverar ni öl och vin?", "Ja. Sunnerstastugan har fullständiga rättigheter och serverar alkoholfria alternativ, öl och vin till mat och arrangemang."),
+    ("Kan en grupp förboka fika eller mat?", "Ja. Skicka datum, ungefärligt antal och önskemål, så återkommer stugan med ett upplägg."),
+    ("När kommer grillkvällarna tillbaka?", "Sommarsäsongen 2026 är avslutad. En större satsning planeras sommaren 2027 och datum, tider och meny publiceras när de är bekräftade."),
+]
+
+
+def sunnerstastugan():
+    r = "../"
+    nav = [(t, u, False) for t, u in SS_NAV]
+    header = head(r, "#top", "Sunnerstastugan", nav,
+                  "Café, bastu och lokal vid Sunnerstaåsen · Dag Hammarskjölds väg 270, Uppsala",
+                  f'<a class="icon-btn" href="tel:{TEL}" aria-label="Ring {TEL_TXT}">{ICON["phone"]}<span class="lbl">{TEL_TXT}</span></a>',
+                  f'<span>Café, bastu och lokal</span><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{SS_MAIL}">{SS_MAIL}</a>')
+    footer = foot([
+        ("Sunnerstastugan", ['<span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span>', f'<a href="{SS_MAPS}" rel="noopener">Vägbeskrivning</a>']),
+        ("I stugan", ['<a href="#bastu">Bastu och omklädning</a>', '<a href="#cafe">Café och våffelbuffé</a>', '<a href="#lokal">Hyra stugan</a>', '<a href="#grupper">Grupper</a>']),
+        ("Kontakt", [f'<a href="tel:{TEL}">{TEL_TXT}</a>', f'<a href="mailto:{SS_MAIL}">{SS_MAIL}</a>', f'<a href="{SS_ORIG}/kontakt/" rel="noopener">Skicka en fråga</a>']),
+        ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv Uppsala</a>', '<a href="../sunnerstabacken/">Sunnerstabacken</a>', '<a href="../aventyrsskogen/">Äventyrsskogen</a>', '<a href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Aktivitetskalender</a>']),
+    ], '<span>Sunnerstastugan drivs av Aktivt Uteliv Uppsala. Öppettider och priser enligt sunnerstastugan.se 6 december 2026.</span>')
+
+    bastu_pris = [("Vardag, slut senast 15.00", "Måndag–fredag", "500 kr"),
+                  ("Vardag, slut senast 19.00", "Måndag–fredag, passet fortsätter efter 15.00", "600 kr"),
+                  ("Fredagskväll, slut senast 22.00", "Fredag, passet fortsätter efter 19.00", "900 kr"),
+                  ("Helg, slut senast 15.00", "Lördag–söndag", "600 kr"),
+                  ("Helgkväll, slut senast 22.00", "Lördag–söndag, passet fortsätter efter 15.00", "900 kr")]
+    bastu_rows = "".join(f'<tr><th scope="row">{a}<small>{b}</small></th><td class="p">{c}<small>2 timmar</small></td></tr>' for a, b, c in bastu_pris)
+    events = [("12", "dec", "Lördag i Sunnersta", "Melodikrysset", "Sunnerstastugan · 09.30", "https://www.tickettailor.com/events/aktivtuteliv/2329948"),
+              ("02", "jan", "Skidskola", "Skidskola för barn 6–12 år", "Sunnerstabacken · 10.15", "https://www.tickettailor.com/events/aktivtuteliv/852867")]
+    ev = "".join(f'''<a class="event" href="{u}" rel="noopener"><span class="event__date"><b>{d}</b><span>{m}</span></span>
+  <span><span class="event__kicker">{k}</span><br><span class="event__title">{t}</span><br><span class="event__place">{pl}</span></span>
+  <span class="event__go">Boka</span></a>''' for d, m, k, t, pl, u in events)
+    mos = "".join(f'<a class="tile tile--{k} reveal" href="{u}"{x}>{au(r, n, w, a, s)}<span>{t}</span></a>' for k, n, w, a, t, u, x, s in [
+        ("a", "lopning", [480, 800], "Löpare på en skogsstig", "Elljusspåret 3,4 km och natur- och kulturstigen 3 km", f"{SS_ORIG}/sunnerstaasen/", ' rel="noopener"', "(min-width: 900px) 50vw, 100vw"),
+        ("b", "mtb", [640, 1024], "Mountainbikecyklist på en stig i skogen", "Markerad MTB-bana, cirka 3,5–4 km", f"{AU}/mtb/", "", "(min-width: 900px) 25vw, 50vw"),
+        ("c", "kajak", [640, 1024], "Kajak på blankt vatten", "Paddla på Fyrisån och Ekoln", f"{AU}/paddling/hyra/", "", "(min-width: 900px) 25vw, 50vw"),
+        ("d", "sunnerstagropen", [640, 1200], "Morgondimma över Sunnerstagropen", "Pulkabacken i Sunnerstagropen", f"{SS_ORIG}/sunnerstaasen/", ' rel="noopener"', "(min-width: 900px) 25vw, 50vw"),
+        ("e", "alpint-barn", [640, 1200], "Barn som åker skidor i en liten backe", "Sunnerstabacken", "../sunnerstabacken/", "", "(min-width: 900px) 25vw, 50vw"),
+        ("f", "langd-motion", [640, 1200], "Längdskidåkare i vinterlandskap", "Längdspår när snön tillåter", f"{AU}/langd/", "", "(min-width: 900px) 50vw, 100vw")])
+
+    body = f'''
+<section class="hero hero--full hero--video" id="top">
+  <img src="{AS_MEDIA}slowmo-climber-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
+  <video autoplay muted loop playsinline preload="metadata" poster="{AS_MEDIA}slowmo-climber-poster.webp" aria-hidden="true">
+    <source src="{AS_MEDIA}slowmo-climber-hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero__inner">
+    <p class="kicker">Sunnerstaåsen · Uppsala</p>
+    <h1 class="hero__title">Sunnerstastugan.</h1>
+    <a class="btn btn--cream" href="#bastu">Boka bastu</a>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="intro__grid">
+      <div>
+        {kicker("Café, bastu och lokal i friluftsområdet")}
+        <h2 class="intro-h">Börja turen här. <span class="hl">Sluta i värmen.</span></h2>
+        <p class="intro__text">Stugan ligger där spåren, backen, skogen och vattnet möts, på Dag Hammarskjölds väg 270. Hit kommer man med leriga skor och barnvagn för en kaffe, efter löprundan för bastu, och med hela föreningen för en kväll i lokalen.</p>
+        <div class="intro__cta">{btn("#bastu", "Bastupriser och tider", "blue")}{btn("#lokal", "Hyr stugan", "line")}</div>
+      </div>
+      <figure class="intro__media">
+        {au(r, "stugan-sommar", [480, 768], "Gäster vid borden framför Sunnerstastugan på sommaren", "(min-width: 960px) 40vw, 100vw", w=768, h=768)}
+        <div class="hours-card">
+          <span class="hours-card__kicker">Caféets tider i december</span>
+          <dl><dt>Måndag–fredag</dt><dd>15.00–18.00</dd><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></dl>
+          <a href="{SS_ORIG}/cafe/" rel="noopener">Avvikelser vid helgdagar och lov</a>
+        </div>
+      </figure>
+    </div>
+    <ul class="usp-strip">
+      <li><span class="n">2</span><strong>bastur</strong><span>Med dusch och omklädning i anslutning</span></li>
+      <li><span class="n">60</span><strong>gäster</strong><span>Sitter bekvämt i lokalen, upp till 80 med tätare möblering</span></li>
+      <li><span class="n">3,4</span><strong>km elljusspår</strong><span>Börjar utanför dörren</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--loose" id="bastu" aria-labelledby="bastu-h">
+  <div class="wrap split">
+    <div><h2 id="bastu-h">Bastu i två timmar</h2><p class="split-note">Priset gäller hela sällskapet, inklusive moms. Passerar passet en prisgräns får hela passet det högre priset: måndag 14–16 kostar 600 kr, lördag 14–16 kostar 900 kr.</p>
+      <div class="intro__cta">{btn(f"{SS_ORIG}/bastu-och-omklad/", "Boka i Booqable", "blue", True)}</div></div>
+    <div class="body">
+      <table class="price"><caption class="sr-only">Bastuns priser för två timmar</caption>
+        <thead><tr><th scope="col">Pass</th><th scope="col">Pris</th></tr></thead>
+        <tbody>{bastu_rows}</tbody></table>
+      <p class="note">I 900 kr ingår kvällstillägget på 300 kr. Kontrollera totalsumman i Booqable innan du betalar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--soft" aria-labelledby="bastutid-h">
+  <div class="wrap split">
+    <h2 id="bastutid-h">Innan du väljer tid</h2>
+    <div class="body">{rows([
+        ("Bokningsbara tider", "Måndag–torsdag 10.00–19.00. Fredag–söndag 10.00–22.00. Bokningssystemet kan visa andra tider, men bara dessa gäller."),
+        ("Nyckel", "Ankomst och nyckelöverlämning senast 18.00 på vardagar och 17.00 på helger. Senare start ordnas med stugan i förväg."),
+        ("Storlek", "Bekvämt för 4–6 personer, högst 8 per bastu."),
+        ("Dusch och ombyte", "Ingår i de två timmarna. Bastuns tider gäller separat från caféets.")])}
+      <p class="note">Frågor om bokningen: <a href="tel:{TEL}">{TEL_TXT}</a> eller <a href="mailto:{SS_MAIL}">{SS_MAIL}</a>.</p></div>
+  </div>
+</section>
+
+<section class="promo" id="cafe" aria-label="Café och våffelbuffé">
+  <div class="wrap promo__grid">
+    <div class="promo-tile promo-tile--img">
+      {pic(f"{SS_IMG}cafe-1400.webp", "Fika och bakverk i cafédisken på Sunnerstastugan", "(min-width: 900px) 60vw, 100vw", f"{SS_IMG}cafe-480.webp 480w, {SS_IMG}cafe-960.webp 960w, {SS_IMG}cafe-1400.webp 1400w", 1400, 808)}
+      <div class="promo-tile__inner"><h2>Våffelbuffé varje helg och lov</h2><p>På vardagar finns kaffe, fika och ett enklare utbud. Helger och lov är utbudet större och våffelbuffén står framme under öppettiden.</p>{btn(f"{SS_ORIG}/cafe/", "Caféets öppettider", "cream", True)}</div>
+    </div>
+    <div class="promo-tile promo-tile--blue on-dark">
+      <div class="promo-tile__inner"><div><h2>Fullständiga rättigheter</h2><p style="margin-top:14px">Alkoholfritt, öl och vin till mat och arrangemang. Grupper kan förboka fika eller mat.</p></div>
+        <ul class="panel-links"><li><a href="{SS_ORIG}/kontakt/" rel="noopener">Fråga om dagens utbud</a></li><li><a href="#grupper">Förboka för en grupp</a></li><li><a href="#asen">Gör en utflykt av det</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="pa-gang" aria-labelledby="gang-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="gang-h">På gång</h2><a class="link" href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Hela aktivitetskalendern</a></div>
+    <div class="event-list">{ev}</div>
+    <p class="note">Kurser, gemensamma turer och evenemang med Aktivt Uteliv. Öppna aktiviteten för lediga platser och villkor.</p>
+  </div>
+</section>
+
+<section class="band band--loose" id="lokal" aria-labelledby="lokal-h">
+  <div class="wrap split">
+    <div><h2 id="lokal-h">Hyr stugan</h2><p class="split-note">Födelsedag, jubileum, föreningsträff eller möte. Ni kan ordna allt själva eller låta stugan hjälpa till med hela festen. En förfrågan reserverar inte datumet. Bokningen gäller efter bekräftelse.</p>
+      <div class="intro__cta">{btn(f"{AU}/besok-oss/hyr-sunnerstastugan/", "Lokalhyra och villkor", "blue")}</div></div>
+    <div class="body">{rows([
+        ("Plats", "Cirka 60 gäster sitter bekvämt inomhus. Upp till 80 sittande kan gå med tätare möblering."),
+        ("Utrustning", "Kök, diskmaskin, kaffebryggare, tekokare och projektor. Städutrustning och förbrukningsartiklar till toaletterna ingår. Ljud, ljus och servis stäms av separat."),
+        ("Ute", "Uteplats med tarp under säsong. Tillgång och tider bekräftas i bokningen."),
+        ("Mat och dryck", "Fråga om fika, mat och porslin. Egen servering eller alkohol behöver klaras ut i förväg.")])}</div>
+  </div>
+</section>
+
+<section class="promo promo--rev" id="grupper" aria-label="Grupper och grillkvällar">
+  <div class="wrap promo__grid">
+    <div class="promo-tile promo-tile--blue on-dark">
+      <div class="promo-tile__inner"><div><h2>Hela gruppens dag</h2><p style="margin-top:14px">Kickoff, skolbesök, möhippa eller föreningsdag. Börja med en aktivitet, samlas i stugan och avsluta i bastun.</p></div>
+        <ul class="panel-links"><li><a href="{AU}/foretag-grupper/">Gropens Mästare, paddling, BIG SUP och MTB</a></li><li><a href="{SS_ORIG}/kontakt/" rel="noopener">Skicka datum och antal</a></li></ul>
+        <p class="small-note">Pris, kapacitet och bemanning bekräftas i offerten för just er grupp.</p></div>
+    </div>
+    <div class="promo-tile promo-tile--img">
+      {au(r, "uteplats-tarp", [640, 1200], "Bord och bänkar under tarpen vid Sunnerstastugan", "(min-width: 900px) 60vw, 100vw", w=1200, h=900)}
+      <div class="promo-tile__inner"><h2>Grillkvällar sommaren 2027</h2><p>Säsongen 2026 är slut. Nästa sommar satsar stugan större, med mat från grillen, vegetariskt och plats både inne och ute. Datum publiceras när de är klara.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mosaic" id="asen" aria-labelledby="asen-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="asen-h">Utanför dörren</h2><a class="link" href="{SS_ORIG}/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
+    <div class="mosaic__grid">{mos}</div>
+    <p class="note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
+  </div>
+</section>
+
+<section class="band band--soft" aria-labelledby="ar-h">
+  <div class="wrap split">
+    <h2 id="ar-h">Året runt</h2>
+    <div class="body"><ol class="timeline">
+      <li><span class="when">Vår</span><b>Längs Fyrisån</b>Promenader, löpning och fågelliv. Vänta med MTB tills underlaget är redo.</li>
+      <li><span class="when">Sommar</span><b>Vatten och grill</b>Paddling, bad, MTB, vandring och kvällar vid stugan.</li>
+      <li><span class="when">Höst</span><b>Skog och bastu</b>Färger, skogspromenader och en varm avslutning.</li>
+      <li><span class="when">Vinter</span><b>Backe och spår</b>Sunnerstabacken, längdspår och pulka när snön tillåter.</li></ol></div>
+  </div>
+</section>
+
+<section class="band band--loose" id="hitta-hit" aria-labelledby="hitta-h">
+  <div class="wrap split">
+    <div><h2 id="hitta-h">Hitta hit</h2><p class="split-note">Dag Hammarskjölds väg 270, 756 52 Uppsala.</p>
+      <div class="intro__cta">{btn(SS_MAPS, "Vägbeskrivning", "blue", True)}{btn("https://www.ul.se/", "Planera resa med UL", "line", True)}</div></div>
+    <div class="body">{rows([
+        ("Cykel och gång", "Gång- och cykelvägen längs Fyrisån knyter ihop området med centrala Uppsala."),
+        ("Buss", "Kontrollera aktuell resa och hållplats i UL:s reseplanerare."),
+        ("Bil", "Följ skyltning och parkeringsreglerna i friluftsområdet.")])}
+      <div class="contact-big" style="margin-top:var(--sp-4)"><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{SS_MAIL}">{SS_MAIL}</a></div></div>
+  </div>
+</section>
+
+{faq(SS_FAQ, "Bra att veta.", "Om bastun, caféet och grupper.", f'<a class="link" href="{SS_ORIG}/kontakt/" rel="noopener">Skicka en fråga</a>')}
+{cta_band("Vi ses vid åsen.", "Boka bastun, ta med någon på våfflor eller samla gruppen i stugan.", btn(f"{SS_ORIG}/bastu-och-omklad/", "Boka bastu", "white", True) + btn("#lokal", "Hyr stugan", "cream"))}
+'''
+    write("sunnerstastugan", doc("sommar", r, "Sunnerstastugan | Café, bastu och lokal på Sunnerstaåsen i Uppsala",
+                                 "Bastu i tvåtimmarspass, café med våffelbuffé på helger och lov, och en lokal för cirka 60 gäster vid Sunnerstaåsen i Uppsala.",
+                                 body, header, footer, "#1d3d30"))
+
+
 if __name__ == "__main__":
     sunnerstabacken()
+    sunnerstastugan()
     as_home()
     as_banor()
     as_grupper()
     as_besok()
     as_redirects()
-    print("Byggde Sunnerstabacken (1 sida) och Äventyrsskogen (4 sidor + omdirigeringar)")
+    print("Byggde Sunnerstabacken, Sunnerstastugan (1 sida var) och Äventyrsskogen (4 sidor + omdirigeringar)")

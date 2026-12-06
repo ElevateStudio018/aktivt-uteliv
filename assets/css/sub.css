@@ -98,3 +98,7 @@
 /* Bred pristabell */
 .price--wide td.t { white-space: normal; }
 .price--wide tr:target { background: var(--c-action-soft); }
+
+/* Hero med video */
+.hero--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .hero--video video { display: none; } }
