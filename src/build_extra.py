@@ -194,12 +194,12 @@ def sunnerstabacken():
     SB_FB = "https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/"
 
     body = f'''
-<section class="hero hero--full hero--plan" id="top">
-  {au(r, "sb-backen", [768, 1672], "Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan", eager=True, w=1672, h=941)}
-  <div class="wrap hero__inner">
-    <p class="kicker">Sunnerstaåsen · Uppsala</p>
-    <h1 class="hero__title">Sunnerstabacken</h1>
-  </div>
+<section class="hero hero--full hero--video hero--bare" id="top">
+  {pic(r + "assets/media/sunnerstabacken-poster.webp", "Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan", w=1280, h=720, eager=True)}
+  <video autoplay muted loop playsinline preload="metadata" poster="{r}assets/media/sunnerstabacken-poster.webp" aria-hidden="true">
+    <source src="{r}assets/media/sunnerstabacken-hero.mp4" type="video/mp4">
+  </video>
+  <h1 class="sr-only">Sunnerstabacken</h1>
 </section>
 
 <section class="planner" id="laget" aria-label="Planera dagen i backen">
