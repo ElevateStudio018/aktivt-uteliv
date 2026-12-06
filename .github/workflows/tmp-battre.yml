@@ -1,0 +1,27 @@
+name: tmp-battre
+on:
+  push:
+    branches: [claude/friendly-goodall-mjc56e]
+    paths: ['.github/workflows/tmp-battre.yml']
+permissions:
+  contents: write
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: python tmp-fixa/deploy.py
+      - name: Checka in
+        run: |
+          git rm -rq tmp-fixa
+          git add -A
+          git status --short
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q \
+            -m "Delsajterna: egen identitet per sajt, kortare Stugan, egna typsnittsfiler, lättare mobilfilm, större tryckytor och delningsdata" \
+            -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_013ZhM72Xzw4gFkKFM8v8Nkg"
+          git push
