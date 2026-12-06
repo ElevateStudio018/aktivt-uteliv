@@ -4,8 +4,10 @@
   /sunnerstastugan/  – café, bastu och lokal (källa: sunnerstastugan.se, hämtad 6 dec 2026)
 Fakta kommer från respektive originalsajt. Upplägg och sektioner är egna.
 """
+import json
+import re
 from pathlib import Path
-from html import escape as e
+from html import escape as e, unescape
 
 ROOT = Path(__file__).resolve().parent.parent
 AS_ORIG = "https://www.aventyrsskogen.se"
@@ -27,7 +29,9 @@ def write(path, html):
     out.write_text(html, encoding="utf-8")
 
 
-def doc(season, r, title, desc, body, header, footer, theme, site=""):
+def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", ld=None):
+    extra = (f'<link rel="canonical" href="{canon}">\n' if canon else "") + "".join(
+        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     return f'''<!doctype html>
 <html lang="sv" data-sasong="{season}" data-font="bricolage"{f' data-site="{site}"' if site else ""}>
 <head>
@@ -36,7 +40,7 @@ def doc(season, r, title, desc, body, header, footer, theme, site=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="{theme}">
-<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+{extra}<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
@@ -160,8 +164,22 @@ SB_FAQ = [
     ("Var åker man pulka?", "I Gropbacken på andra sidan åsen, inte i de preparerade skidbackarna."),
     ("Vem driver den här sidan?", "Aktivt Uteliv publicerar sidan som en oberoende besöksguide. Uppsala kommun äger anläggningen och Uppsala Slalomklubb publicerar driftinformation och säljer liftkort."),
 ]
-SB_NAV = [("Läget", "#laget"), ("Liftkort", "#liftkort"), ("Hyra", "#hyra"), ("Skidskola", "#lar-dig"),
+SB_NAV = [("Läget", "#laget"), ("Liftkort", "#liftkort"), ("Pistkarta", "#pistkarta"), ("Hyra", "#hyra"), ("Skidskola", "#lar-dig"),
           ("Hitta hit", "#hitta-hit"), ("Frågor", "#fragor")]
+
+
+def sb_ld():
+    txt = lambda s: unescape(re.sub(r"<[^>]+>", "", s))
+    return [
+        {"@context": "https://schema.org", "@type": ["SkiResort", "TouristAttraction"], "name": "Sunnerstabacken",
+         "alternateName": "Uppsala Alpina Center", "description": "Skidbacke för alpin skidåkning och snowboard i Sunnersta, Uppsala.",
+         "url": "https://sunnerstabacken.se/",
+         "address": {"@type": "PostalAddress", "streetAddress": "Dag Hammarskjölds väg 270", "postalCode": "756 52",
+                     "addressLocality": "Uppsala", "addressCountry": "SE"},
+         "geo": {"@type": "GeoCoordinates", "latitude": 59.792725, "longitude": 17.660317}},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in SB_FAQ]},
+    ]
 
 
 def sunnerstabacken():
@@ -265,6 +283,16 @@ def sunnerstabacken():
   </div>
 </section>
 
+<section class="band band--loose" id="pistkarta" aria-labelledby="pist-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pist-h">Pistkarta</h2><a class="link" href="{r}assets/img/sb-pistkarta.svg">Öppna kartan i full storlek</a></div>
+    <figure class="pistmap">
+      <img src="{r}assets/img/sb-pistkarta.svg" width="1400" height="900" alt="Schematisk pistkarta över Sunnerstabacken med barnbacken A och 3A, huvudbacken C, backe B, Barnliften, Åsliften, värmestugan, Sunnerstastugan, gångvägar och två parkeringar" loading="lazy" decoding="async">
+      <figcaption>Kartan är schematisk och inte skalenlig. Följ skyltningen på plats.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="band band--loose" id="hyra" aria-labelledby="hyra-h">
   <div class="wrap media-split">
     <figure class="media-split__img">{au(r, "sb-hyra", [480, 960], "Alpinskidor, hjälmar och stavar uppställda i snön", "(min-width: 900px) 50vw, 100vw", 960, 639)}</figure>
@@ -292,6 +320,15 @@ def sunnerstabacken():
       </ul>
       <p class="note">Snowboard och kurser för äldre barn och vuxna finns hos <a href="{AU}/alpint/kurser/">Aktivt Uteliv</a>.</p>
     </div>
+  </div>
+</section>
+
+<section class="band band--loose" id="foreningar" aria-labelledby="for-h">
+  <div class="wrap split">
+    <div><h2 id="for-h">Föreningar i backen</h2><p class="split-note">Två fristående föreningar för dig som vill åka mer, träna eller tävla.</p></div>
+    <div class="body">{rows([
+        ("Uppsala Crew IF", 'Snowboard, freeski och parkåkning. Föreningen är aktiv i backen under vintern med coachning, tävlingar och evenemang. <a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Uppsala Crew på Instagram</a>'),
+        ("Uppsala Slalomklubb", 'Organiserad alpin träning och tävling för barn och ungdomar som kan åka lift och ta sig ner själva. Slalomskolan är vägen in till träningsgrupperna. <a href="https://www.uslk.se/sida/?ID=612062" rel="noopener">Träning och medlemskap hos USLK</a>')])}</div>
   </div>
 </section>
 
@@ -327,7 +364,7 @@ def sunnerstabacken():
 '''
     write("sunnerstabacken", doc("vinter", r, "Sunnerstabacken | Läget, liftkort och skidhyra i Uppsala",
                                  "Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.",
-                                 body, header, footer, "#1d2a30", "backen"))
+                                 body, header, footer, "#1d2a30", "backen", "https://sunnerstabacken.se/", sb_ld()))
 
 
 # ================================================================ Äventyrsskogen
@@ -387,7 +424,7 @@ def as_foot(r):
 
 
 def as_doc(path, r, title, desc, body, cur):
-    write(f"aventyrsskogen/{path}".rstrip("/"), doc("sommar", r + "../", title, desc, body, as_head(r, cur), as_foot(r), "#1d3d30"))
+    write(f"aventyrsskogen/{path}".rstrip("/"), doc("sommar", r + "../", title, desc, body, as_head(r, cur), as_foot(r), "#1d3d30", "skogen", "" if path else AS_ORIG + "/"))
 
 
 def price_table(full=True):
@@ -409,8 +446,11 @@ def as_home():
         ("e", "gul-krypgang", "Krypgång nära marken på den gula banan", "Krypgången på Gul", "gul", "(min-width: 900px) 25vw, 50vw"),
         ("f", "stora-skorsten", "Skorsten av nät högt upp mellan tallarna", "Skorstenarna på Stora Zipline", "stora-zipline", "(min-width: 900px) 50vw, 100vw")])
     body = f'''
-<section class="hero hero--full">
+<section class="hero hero--full hero--video">
   {pic(f"{im}hero.webp", "Klättrare i sele på en hinderbana högt upp bland tallarna", w=1280, h=720, eager=True)}
+  <video autoplay muted loop playsinline preload="metadata" poster="{im}hero.webp" aria-hidden="true">
+    <source src="{r}../assets/media/aventyrsskogen-hero.mp4" type="video/mp4">
+  </video>
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala · 2027</p>
     <h1 class="hero__title">Äventyrsskogen.</h1>
@@ -637,8 +677,6 @@ def as_redirects():
 
 # ================================================================ Sunnerstastugan
 SS_ORIG = "https://sunnerstastugan.se"
-SS_IMG = SS_ORIG + "/wp-content/themes/sunnerstastugan/assets/images/"
-AS_MEDIA = AS_ORIG + "/wp-content/themes/aventyrsskogen-native/assets/media/"
 SS_MAIL = "uppsala@aktivtuteliv.se"
 SS_MAPS = "https://www.google.com/maps/dir/?api=1&amp;destination=Sunnerstastugan%2C%20Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala"
 SS_NAV = [("Bastu", "#bastu"), ("Café", "#cafe"), ("På gång", "#pa-gang"), ("Hyra stugan", "#lokal"),
@@ -689,11 +727,8 @@ def sunnerstastugan():
         ("f", "langd-motion", [640, 1200], "Längdskidåkare i vinterlandskap", "Längdspår när snön tillåter", f"{AU}/langd/", "", "(min-width: 900px) 50vw, 100vw")])
 
     body = f'''
-<section class="hero hero--full hero--video" id="top">
-  <img src="{AS_MEDIA}slowmo-climber-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
-  <video autoplay muted loop playsinline preload="metadata" poster="{AS_MEDIA}slowmo-climber-poster.webp" aria-hidden="true">
-    <source src="{AS_MEDIA}slowmo-climber-hero.mp4" type="video/mp4">
-  </video>
+<section class="hero hero--full hero--stuga" id="top">
+  {au(r, "stugan-sommar", [480, 768, 1080], "Gäster vid borden framför Sunnerstastugan på sommaren", w=1080, h=1080, eager=True)}
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
     <h1 class="hero__title">Sunnerstastugan.</h1>
@@ -711,7 +746,7 @@ def sunnerstastugan():
         <div class="intro__cta">{btn("#bastu", "Bastupriser och tider", "blue")}{btn("#lokal", "Hyr stugan", "line")}</div>
       </div>
       <figure class="intro__media">
-        {au(r, "stugan-sommar", [480, 768], "Gäster vid borden framför Sunnerstastugan på sommaren", "(min-width: 960px) 40vw, 100vw", w=768, h=768)}
+        {au(r, "fest", [640, 1200], "Gäster samlade vid långbord inne i Sunnerstastugan", "(min-width: 960px) 40vw, 100vw", w=1200, h=900)}
         <div class="hours-card">
           <span class="hours-card__kicker">Caféets tider i december</span>
           <dl><dt>Måndag–fredag</dt><dd>15.00–18.00</dd><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></dl>
@@ -750,7 +785,7 @@ def sunnerstastugan():
 <section class="promo" id="cafe" aria-label="Café och våffelbuffé">
   <div class="wrap promo__grid">
     <div class="promo-tile promo-tile--img">
-      {pic(f"{SS_IMG}cafe-1400.webp", "Fika och bakverk i cafédisken på Sunnerstastugan", "(min-width: 900px) 60vw, 100vw", f"{SS_IMG}cafe-480.webp 480w, {SS_IMG}cafe-960.webp 960w, {SS_IMG}cafe-1400.webp 1400w", 1400, 808)}
+      {au(r, "ss-cafe", [480, 960, 1400], "Fika och bakverk i cafédisken på Sunnerstastugan", "(min-width: 900px) 60vw, 100vw", 1400, 808)}
       <div class="promo-tile__inner"><h2>Våffelbuffé varje helg och lov</h2><p>På vardagar finns kaffe, fika och ett enklare utbud. Helger och lov är utbudet större och våffelbuffén står framme under öppettiden.</p>{btn(f"{SS_ORIG}/cafe/", "Caféets öppettider", "cream", True)}</div>
     </div>
     <div class="promo-tile promo-tile--blue on-dark">
@@ -819,7 +854,7 @@ def sunnerstastugan():
 '''
     write("sunnerstastugan", doc("sommar", r, "Sunnerstastugan | Café, bastu och lokal på Sunnerstaåsen i Uppsala",
                                  "Bastu i tvåtimmarspass, café med våffelbuffé på helger och lov, och en lokal för cirka 60 gäster vid Sunnerstaåsen i Uppsala.",
-                                 body, header, footer, "#1d3d30"))
+                                 body, header, footer, "#1d3d30", "stugan", SS_ORIG + "/"))
 
 
 if __name__ == "__main__":

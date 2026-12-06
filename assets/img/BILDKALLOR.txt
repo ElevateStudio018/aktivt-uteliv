@@ -7,3 +7,7 @@ kat-sasong     https://www.pexels.com/photo/7165175/
 turfjall       https://www.pexels.com/photo/869258/
 Övriga bilder kommer från uppsala.aktivtuteliv.se.
 sb-backen, sb-hyra, sb-skidskola  sunnerstabacken.se (kundens egna bilder)
+sb-pistkarta  sunnerstabacken.se (kundens egen pistkarta)
+ss-cafe, stugan-sommar-1080  sunnerstastugan.se (kundens egna bilder)
+assets/media/aventyrsskogen-hero.mp4  aventyrsskogen.se (kundens egen film)
+assets/media/sunnerstabacken-hero.mp4  bildspel av kundens foton från sunnerstabacken.se
