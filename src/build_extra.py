@@ -27,9 +27,9 @@ def write(path, html):
     out.write_text(html, encoding="utf-8")
 
 
-def doc(season, r, title, desc, body, header, footer, theme):
+def doc(season, r, title, desc, body, header, footer, theme, site=""):
     return f'''<!doctype html>
-<html lang="sv" data-sasong="{season}" data-font="bricolage">
+<html lang="sv" data-sasong="{season}" data-font="bricolage"{f' data-site="{site}"' if site else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -290,7 +290,7 @@ def sunnerstabacken():
   </div>
 </section>
 
-<section class="band band--loose band--soft" id="hitta-hit" aria-labelledby="hitta-h">
+<section class="band band--loose" id="hitta-hit" aria-labelledby="hitta-h">
   <div class="wrap split">
     <div><h2 id="hitta-h">Hitta hit</h2><p class="split-note">Dag Hammarskjölds väg 270, 756 52 Uppsala. Från Sunnerstastugan följer du gångvägen österut till liftområdet.</p>
       <div class="intro__cta">{btn("https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala", "Vägbeskrivning", "blue", True)}</div></div>
@@ -322,7 +322,7 @@ def sunnerstabacken():
 '''
     write("sunnerstabacken", doc("vinter", r, "Sunnerstabacken | Läget, liftkort och skidhyra i Uppsala",
                                  "Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.",
-                                 body, header, footer, "#1d2a30"))
+                                 body, header, footer, "#1d2a30", "backen"))
 
 
 # ================================================================ Äventyrsskogen

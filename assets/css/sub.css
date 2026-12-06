@@ -107,36 +107,38 @@
 .hero--plan .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.03em; line-height: 1; }
 .hero--plan img { object-position: 78% 50%; }
 .hero--plan.hero--full { min-height: 58svh; }
-.hero--plan .hero__inner { padding-bottom: 56px; gap: var(--sp-2); }
+.hero--plan .hero__inner { padding-bottom: 64px; gap: var(--sp-2); }
 .hero--plan .kicker { margin-bottom: 0; }
 .planner dl, .planner dd { margin: 0; }
 .planner + .band { border-top: 0; }
-.planner { position: relative; z-index: 2; margin-top: -28px; }
-.planner__box { background: var(--paper); color: var(--ink); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-.planner__tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.planner { position: relative; z-index: 2; margin-top: -36px; }
+.planner__box { background: var(--paper); color: var(--ink); border-radius: 24px; padding: 8px; box-shadow: 0 20px 56px rgba(16, 34, 46, .16); }
+.planner__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 4px 4px 0; background: var(--soft); border-radius: 999px; }
 .planner__tabs[hidden] { display: none; }
-.planner__tabs button { min-height: 52px; border: 0; background: var(--soft); font: inherit; font-weight: 700; font-size: var(--fs-s); color: var(--gray); cursor: pointer; border-bottom: 3px solid transparent; }
-.planner__tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); border-bottom-color: var(--c-action); }
-.planner__col { padding: 24px 20px 28px; display: grid; gap: 14px; align-content: start; }
-.planner__col + .planner__col { border-top: 1px solid var(--line); }
+.planner__tabs button { min-height: 44px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 700; font-size: var(--fs-s); color: var(--gray); cursor: pointer; }
+.planner__tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px rgba(16, 34, 46, .16); }
+.planner__col { padding: 22px 18px 24px; display: grid; gap: 16px; align-content: start; }
 .planner__col h2 { font-size: var(--fs-h3); letter-spacing: -.02em; }
-.planner__slopes { list-style: none; border-top: 1px solid var(--ink); }
-.planner__slopes li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.planner__slopes { list-style: none; }
+.planner__slopes li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.planner__slopes li:first-child { padding-top: 0; }
 .planner__slopes b { display: block; font-size: var(--fs-m); color: var(--ink); line-height: 1.2; }
 .planner__slopes small { font-size: var(--fs-xs); color: var(--gray); }
-.planner__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.planner .pill-st { padding: 6px 12px; border-radius: 999px; background: var(--soft); font-size: var(--fs-xs); white-space: nowrap; }
+.planner .pill-st::before { width: 8px; height: 8px; }
+.planner__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.planner__facts div { background: var(--soft); border-radius: 14px; padding: 12px 14px 14px; }
 .planner__facts dt, .planner__hours dt, .planner__prices dt { font-size: var(--fs-xs); color: var(--gray); }
-.planner__facts dd { font-family: var(--font-head, var(--font)); font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--ink); }
-.planner__hours, .planner__prices { border-top: 1px solid var(--line); }
+.planner__facts dd { font-family: var(--font-head, var(--font)); font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); margin-top: 2px; }
 .planner__hours div, .planner__prices div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.planner__hours div:first-child, .planner__prices div:first-child { padding-top: 0; }
 .planner__hours dd { font-weight: 700; color: var(--ink); font-size: var(--fs-s); white-space: nowrap; }
 .planner__note { font-size: var(--fs-xs); color: var(--gray); }
 .planner__col .link { justify-self: start; font-size: var(--fs-s); }
-.planner__col--buy { background: var(--c-panel); color: #fff; }
+.planner__col--buy { background: var(--c-panel); color: #fff; border-radius: 18px; }
 .planner__col--buy h2 { color: #fff; }
-.planner__col--buy .planner__prices { border-top-color: rgba(255,255,255,.9); }
 .planner__col--buy .planner__prices div { border-bottom-color: rgba(255,255,255,.22); }
-.planner__col--buy dt { color: rgba(255,255,255,.86); font-size: var(--fs-s); }
+.planner__col--buy dt { color: rgba(255,255,255,.88); font-size: var(--fs-s); }
 .planner__col--buy dt small { display: block; font-size: var(--fs-xs); opacity: .8; }
 .planner__col--buy dd { font-family: var(--font-head, var(--font)); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
 .planner__col--buy .planner__note { color: rgba(255,255,255,.8); }
@@ -144,18 +146,41 @@
 .planner__col--buy .link { color: #fff; }
 .planner__col--buy .link:hover { color: var(--c-light); }
 @media (max-width: 899px) {
-  .planner__box.is-tabbed .planner__col { display: none; border-top: 0; }
+  .planner__box.is-tabbed .planner__col { display: none; }
   .planner__box.is-tabbed .planner__col.is-on { display: grid; }
+  .planner__box:not(.is-tabbed) .planner__col + .planner__col { margin-top: 8px; }
+  .planner__col--buy { margin-top: 8px; }
 }
 @media (min-width: 900px) {
   .hero--plan.hero--full { min-height: calc(100svh - 172px); }
-  .hero--plan .hero__inner { padding-bottom: 290px; }
+  .hero--plan .hero__inner { padding-bottom: 300px; }
   .planner { margin-top: -250px; }
+  .planner__box { padding: 12px; }
   .planner__tabs { display: none; }
-  .planner__cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; }
-  .planner__col { padding: 30px 32px 34px; }
-  .planner__col + .planner__col { border-top: 0; border-left: 1px solid var(--line); }
-  .planner__col--buy { border-left: 0; }
+  .planner__cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 4px; }
+  .planner__col { padding: 26px 28px 30px; }
+}
+
+/* Sunnerstabacken: rundare former och mer luft */
+[data-site="backen"] { --radius: 14px; --radius-l: 24px; }
+[data-site="backen"] .btn { border-radius: 999px; padding-inline: 24px; min-height: 48px; }
+[data-site="backen"] main .band { border-top: 0; }
+[data-site="backen"] #liftkort .body { background: var(--soft); border-radius: 24px; padding: 24px 20px; max-width: none; }
+[data-site="backen"] .price thead th { border-bottom-color: var(--line); }
+[data-site="backen"] .price tbody tr:last-child th, [data-site="backen"] .price tbody tr:last-child td { border-bottom: 0; }
+[data-site="backen"] .media-split__img img, [data-site="backen"] .split-fig img { border-radius: 24px; }
+[data-site="backen"] .offer { border-top: 0; display: grid; gap: 12px; }
+[data-site="backen"] .offer li { background: var(--soft); border: 0; border-radius: 20px; padding: 22px 22px 24px; }
+[data-site="backen"] .rows { border-top: 0; display: grid; gap: 12px; }
+[data-site="backen"] .rows li { background: var(--soft); border: 0; border-radius: 20px; padding: 20px 22px; }
+[data-site="backen"] .qa { border-top: 0; display: grid; gap: 8px; }
+[data-site="backen"] .qa details { background: var(--paper); border: 0; border-radius: 18px; padding-inline: 22px; }
+[data-site="backen"] .cta-band { background: transparent; padding-block: var(--sp-5); }
+[data-site="backen"] .cta-band .wrap { background: var(--c-panel); border-radius: 28px; padding: 40px 24px; width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) - 2 * var(--gutter)); }
+[data-site="backen"] .cta-band h2 { text-transform: none; font-weight: 800; letter-spacing: -.03em; }
+@media (min-width: 900px) {
+  [data-site="backen"] #liftkort .body { padding: 32px 40px 36px; }
+  [data-site="backen"] .cta-band .wrap { padding: 56px 64px; }
 }
 
 /* Bild och text sida vid sida */
