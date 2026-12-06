@@ -14,7 +14,7 @@ AS_ORIG = "https://www.aventyrsskogen.se"
 AU = "https://uppsala.aktivtuteliv.se"
 DEMO = "https://elevatestudio018.github.io/aktivt-uteliv/"  # där bilderna ligger i dag; byts vid lansering
 SITE_NAME = {"backen": "Sunnerstabacken", "stugan": "Sunnerstastugan", "skogen": "Äventyrsskogen"}
-HEAD_FONT = {"bricolage": "bricolage", "stuga": "fraunces", "skog": "lilita-one"}
+HEAD_FONT = {"backe": "barlow-condensed", "stuga": "josefin-sans", "skog": "lilita-one"}
 TEL, TEL_TXT = "+4618108804", "018-10 88 04"
 
 ICON = {
@@ -38,7 +38,7 @@ def faq_ld(items):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in items]}
 
 
-def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", ld=None, font="bricolage", og_img=""):
+def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", ld=None, font="backe", og_img=""):
     og = [("og:type", "website"), ("og:locale", "sv_SE"), ("og:site_name", SITE_NAME.get(site, "")),
           ("og:title", title), ("og:description", desc), ("og:url", canon), ("og:image", DEMO + og_img if og_img else "")]
     extra = (f'<link rel="canonical" href="{canon}">\n' if canon else "") + "".join(

@@ -2,8 +2,8 @@
 
 /* Typsnitten ligger som egna filer, utan anrop till Google Fonts */
 @font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Josefin Sans"; src: url("../fonts/josefin-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
 @font-face { font-family: "Lilita One"; src: url("../fonts/lilita-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* Sidhuvud: ordmärke i stället för logga */
@@ -110,7 +110,11 @@
 @media (prefers-reduced-motion: reduce) { .hero--video video { display: none; } }
 
 /* Sunnerstabacken: film i toppen, planeringsruta under */
-html[data-site="backen"] .hero--video .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.012em; line-height: 1; }
+[data-site="backen"] { --font-head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --fs-h2: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); --fs-h3: clamp(1.4rem, 1.25rem + .6vw, 1.7rem); }
+[data-site="backen"] :is(h1, h2, h3, .hero__title, .promo-tile h2, .cta-band h2, .intro-h, .wordmark, .offer b, .rows li b, .event__title, .contact-big a, .event__date b, .planner__facts dd, .planner__col--buy dd, .promo-price) { font-weight: 700; letter-spacing: 0; font-stretch: 100%; }
+html[data-site="backen"] :is(h1, h2, .hero__title, .promo-tile h2, .cta-band h2, .intro-h, .wordmark) { text-transform: uppercase; line-height: .95; letter-spacing: 0; font-weight: 700; }
+[data-site="backen"] .split h2 { max-width: 24ch; }
+html[data-site="backen"] .hero--video .hero__title { font-size: min(12.5vw, clamp(3rem, 8.5vw, 8rem)); letter-spacing: 0; line-height: .95; }
 .hero__lede { margin: 0; max-width: 34ch; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.4; color: #fff; text-wrap: balance; }
 .planner dl, .planner dd { margin: 0; }
 .planner + .band { border-top: 0; }
@@ -245,17 +249,17 @@ html[data-site="backen"] .hero--video .hero__title { font-size: clamp(2.5rem, 6v
 .rows--links b, .rows--links span { grid-column: 1; }
 .split .link { margin-top: 8px; }
 
-/* ---------- Sunnerstastugan: kundens gröna, kräm och serif ---------- */
+/* ---------- Sunnerstastugan: kundens gröna och kräm ---------- */
 [data-site="stugan"] {
-  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-head: "Josefin Sans", "Century Gothic", Arial, sans-serif;
   --c-head: #17372d; --c-top: #e7ece3; --c-top-text: #24342d; --c-accent: #214c3d;
   --c-action: #a94118; --c-action-soft: #e7ece3; --c-panel: #214c3d; --c-light: #f6f1e7;
   --c-foot: #17372d; --ink: #24342d; --gray: #4d5a52; --line: #d9d9cb; --soft: #f6f1e7; --paper: #fcfaf5;
 }
-[data-site="stugan"] :is(h1, h2, h3, .hero__title, .promo-tile h2, .cta-band h2, .intro-h) { font-weight: 600; letter-spacing: -.02em; line-height: 1.04; }
-[data-site="stugan"] :is(.rows li b, .event__title, .contact-big a, .event__date b) { font-weight: 600; letter-spacing: -.01em; }
+[data-site="stugan"] :is(h1, h2, h3, .hero__title, .promo-tile h2, .cta-band h2, .intro-h) { font-weight: 600; letter-spacing: -.02em; line-height: 1.05; font-stretch: 100%; }
+[data-site="stugan"] :is(.rows li b, .event__title, .contact-big a, .event__date b, .wordmark) { font-weight: 600; letter-spacing: -.01em; font-stretch: 100%; }
 [data-site="stugan"] .wordmark { text-transform: none; font-weight: 600; letter-spacing: -.01em; font-size: 1.375rem; }
-[data-site="stugan"] .hero--full .hero__title { font-size: clamp(2.2rem, 12vw, 8.5rem); letter-spacing: -.03em; line-height: 1; }
+[data-site="stugan"] .hero--full .hero__title { font-size: clamp(2.2rem, 10.6vw, 8.2rem); letter-spacing: -.02em; line-height: 1.05; }
 [data-site="stugan"] .intro-h .hl { color: #64775e; }
 [data-site="stugan"] .btn { text-transform: none; font-size: var(--fs-m); letter-spacing: 0; }
 [data-site="stugan"] .btn--blue:hover { background: #17372d; }
@@ -274,14 +278,19 @@ html[data-site="backen"] .hero--video .hero__title { font-size: clamp(2.5rem, 6v
 }
 [data-site="skogen"] :is(h1, h2, h3, .hero__title, .promo-tile h2, .cta-band h2, .intro-h, .card__brand, .wordmark, .ladder b, .course-sec__no, .usp-strip .n, .steps li::before) { font-family: var(--font-head); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: 1; font-stretch: 100%; }
 [data-site="skogen"] :is(.rows li b, .steps li b, .timeline b, .usp-strip strong, .event__title, .contact-big a) { font-family: var(--font); font-weight: 700; }
-[data-site="skogen"] .hero--full .hero__title { font-size: clamp(2.2rem, 10.6vw, 9rem); }
+[data-site="skogen"] { --fs-h1: clamp(2.1rem, 1.3rem + 3.5vw, 3.75rem); --fs-h2: clamp(1.45rem, 1.2rem + 1vw, 1.8rem); --fs-h3: clamp(1.15rem, 1.05rem + .45vw, 1.35rem); }
+[data-site="skogen"] .hero--full .hero__title { font-size: clamp(2rem, 8.2vw, 6.75rem); }
+[data-site="skogen"] :is(.promo-tile h2, .cta-band h2) { font-size: clamp(1.7rem, 1.1rem + 2vw, 2.6rem); }
+[data-site="skogen"] .usp-strip .n { font-size: clamp(2rem, 4vw, 2.9rem); }
+[data-site="skogen"] .wordmark { font-size: 1.1rem; }
+@media (min-width: 1024px) { [data-site="skogen"] .wordmark { font-size: 1.5rem; } }
 [data-site="skogen"] .intro-h { max-width: 16ch; }
 [data-site="skogen"] .intro-h .hl, [data-site="skogen"] .usp-strip .n { color: #d95f1a; }
 [data-site="skogen"] :is(.btn--cream, .btn--white, .btn--blue) { background: #f6b337; color: #0a281f; }
 [data-site="skogen"] :is(.btn--cream, .btn--white, .btn--blue):hover { background: #f1863f; color: #0a281f; }
 [data-site="skogen"] .link { text-decoration-color: #f1863f; }
 [data-site="skogen"] .link:hover { color: var(--ink); text-decoration-color: currentColor; }
-[data-site="skogen"] .card__brand { font-size: var(--fs-l); }
+[data-site="skogen"] .card__brand { font-size: 1.125rem; }
 [data-site="skogen"] .course-card .card__tag, [data-site="skogen"] .course-sec__no { color: var(--ct, #fff); text-shadow: none; }
 [data-site="skogen"] .course-card .card__tag { font-size: var(--fs-s); padding: 4px 10px; border-radius: 999px; }
 [data-site="skogen"] .course-sec__head h2 { color: var(--ch, var(--ink)); }
