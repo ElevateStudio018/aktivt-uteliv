@@ -104,7 +104,7 @@
 @media (prefers-reduced-motion: reduce) { .hero--video video { display: none; } }
 
 /* Sunnerstabacken: foto i toppen och planeringsruta */
-.hero--plan .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.012em; line-height: 1; }
+html[data-site="backen"] .hero--plan .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.012em; line-height: 1; }
 .hero--plan img { object-position: 78% 50%; }
 .hero--plan.hero--full { min-height: 58svh; }
 .hero--plan .hero__inner { padding-bottom: 64px; gap: var(--sp-2); }
@@ -171,6 +171,8 @@
 [data-site="backen"] .media-split__img img, [data-site="backen"] .split-fig img { border-radius: 24px; }
 [data-site="backen"] .offer { border-top: 0; display: grid; gap: 12px; }
 [data-site="backen"] .offer li { background: var(--soft); border: 0; border-radius: 20px; padding: 22px 22px 24px; }
+[data-site="backen"] .split > * { min-width: 0; }
+@media (max-width: 559px) { [data-site="backen"] .offer li { grid-template-columns: minmax(0, 1fr); } [data-site="backen"] .offer__price { white-space: normal; } }
 [data-site="backen"] .rows { border-top: 0; display: grid; gap: 12px; }
 [data-site="backen"] .rows li { background: var(--soft); border: 0; border-radius: 20px; padding: 20px 22px; }
 [data-site="backen"] .qa { border-top: 0; display: grid; gap: 8px; }
