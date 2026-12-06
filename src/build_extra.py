@@ -202,6 +202,7 @@ def sunnerstabacken():
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
     <h1 class="hero__title">Sunnerstabacken</h1>
+    <p class="hero__lede">Tre backar, två liftar, skidskola och skidhyra. 8 km från Uppsala centrum.</p>
     <a class="btn btn--cream" href="{SB_KORT}" target="_blank" rel="noopener">Köp säsongskort</a>
   </div>
 </section>
