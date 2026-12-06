@@ -12,6 +12,9 @@ from html import escape as e, unescape
 ROOT = Path(__file__).resolve().parent.parent
 AS_ORIG = "https://www.aventyrsskogen.se"
 AU = "https://uppsala.aktivtuteliv.se"
+DEMO = "https://elevatestudio018.github.io/aktivt-uteliv/"  # där bilderna ligger i dag; byts vid lansering
+SITE_NAME = {"backen": "Sunnerstabacken", "stugan": "Sunnerstastugan", "skogen": "Äventyrsskogen"}
+HEAD_FONT = {"bricolage": "bricolage", "stuga": "fraunces", "skog": "lilita-one"}
 TEL, TEL_TXT = "+4618108804", "018-10 88 04"
 
 ICON = {
@@ -29,11 +32,20 @@ def write(path, html):
     out.write_text(html, encoding="utf-8")
 
 
-def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", ld=None):
+def faq_ld(items):
+    txt = lambda t: unescape(re.sub(r"<[^>]+>", "", t))
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in items]}
+
+
+def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", ld=None, font="bricolage", og_img=""):
+    og = [("og:type", "website"), ("og:locale", "sv_SE"), ("og:site_name", SITE_NAME.get(site, "")),
+          ("og:title", title), ("og:description", desc), ("og:url", canon), ("og:image", DEMO + og_img if og_img else "")]
     extra = (f'<link rel="canonical" href="{canon}">\n' if canon else "") + "".join(
+        f'<meta property="{k}" content="{e(v)}">\n' for k, v in og if v) + '<meta name="twitter:card" content="summary_large_image">\n' + "".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
     return f'''<!doctype html>
-<html lang="sv" data-sasong="{season}" data-font="bricolage"{f' data-site="{site}"' if site else ""}>
+<html lang="sv" data-sasong="{season}" data-font="{font}"{f' data-site="{site}"' if site else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,9 +53,8 @@ def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", 
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="{theme}">
 {extra}<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="{r}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/{HEAD_FONT[font]}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <link rel="stylesheet" href="{r}assets/css/sub.css">
 </head>
@@ -54,6 +65,7 @@ def doc(season, r, title, desc, body, header, footer, theme, site="", canon="", 
 </main>
 {footer}
 <script src="{r}assets/js/site.js" defer></script>
+<script src="{r}assets/js/sub.js" defer></script>
 </body>
 </html>
 '''
@@ -145,6 +157,16 @@ def rail(cards, label):
     </div>'''
 
 
+def hero_video(src, poster):
+    """Filmen laddas av sub.js, så att den kan hoppas över vid datasparläge och minskad rörelse."""
+    return f'<video muted loop playsinline preload="none" poster="{poster}" data-src="{src}" data-src-mobil="{src[:-4]}-mobil.mp4" aria-hidden="true"></video>'
+
+
+def linkrows(items):
+    return '<ul class="rows rows--links">' + "".join(
+        f'<li><a href="{u}"{x}><b>{a}</b><span>{b}</span></a></li>' for a, b, u, x in items) + "</ul>"
+
+
 def redirect(path, to):
     write(path, f'<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Flyttad</title>'
                 f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}">'
@@ -169,7 +191,6 @@ SB_NAV = [("Läget", "#laget"), ("Liftkort", "#liftkort"), ("Pistkarta", "#pistk
 
 
 def sb_ld():
-    txt = lambda s: unescape(re.sub(r"<[^>]+>", "", s))
     return [
         {"@context": "https://schema.org", "@type": ["SkiResort", "TouristAttraction"], "name": "Sunnerstabacken",
          "alternateName": "Uppsala Alpina Center", "description": "Skidbacke för alpin skidåkning och snowboard i Sunnersta, Uppsala.",
@@ -177,8 +198,7 @@ def sb_ld():
          "address": {"@type": "PostalAddress", "streetAddress": "Dag Hammarskjölds väg 270", "postalCode": "756 52",
                      "addressLocality": "Uppsala", "addressCountry": "SE"},
          "geo": {"@type": "GeoCoordinates", "latitude": 59.792725, "longitude": 17.660317}},
-        {"@context": "https://schema.org", "@type": "FAQPage",
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": txt(a)}} for q, a in SB_FAQ]},
+        faq_ld(SB_FAQ),
     ]
 
 
@@ -207,16 +227,14 @@ def sunnerstabacken():
     lift = [("Dagkort", "240 kr", "100 kr", "Hela öppetdagen"), ("Halvdag", "160 kr", "70 kr", "13.00–16.00 på helger"),
             ("Kvällskort", "160 kr", "70 kr", "17.00–21.15"), ("Säsongskort", "1 350 kr", "900 kr", "Hela säsongen"),
             ("Säsongskort i förköp", "945 kr", "630 kr", "Till 15 december 2026")]
-    lift_rows = "".join(f'<tr><th scope="row">{a}<small>{d}</small></th><td class="p">{b}</td><td class="p">{c}</td></tr>' for a, b, c, d in lift)
+    lift_rows = "".join(f'<tr{" data-until=2026-12-15" if "förköp" in a else ""}><th scope="row">{a}<small>{d}</small></th><td class="p">{b}</td><td class="p">{c}</td></tr>' for a, b, c, d in lift)
     SB_KORT = "https://forms.gle/ArYrp7pCe2SXSxgp7"
     SB_FB = "https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/"
 
     body = f'''
 <section class="hero hero--full hero--video" id="top">
   {pic(r + "assets/media/sunnerstabacken-poster.webp", "Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan", w=1280, h=720, eager=True)}
-  <video autoplay muted loop playsinline preload="metadata" poster="{r}assets/media/sunnerstabacken-poster.webp" aria-hidden="true">
-    <source src="{r}assets/media/sunnerstabacken-hero.mp4" type="video/mp4">
-  </video>
+  {hero_video(r + "assets/media/sunnerstabacken-hero.mp4", r + "assets/media/sunnerstabacken-poster.webp")}
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
     <h1 class="hero__title">Sunnerstabacken</h1>
@@ -260,7 +278,8 @@ def sunnerstabacken():
           <dl class="planner__prices">
             <div><dt>Dagkort</dt><dd>240 kr</dd></div>
             <div><dt>Kvällskort</dt><dd>160 kr</dd></div>
-            <div><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+            <div data-until="2026-12-15"><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+            <div data-from="2026-12-16" hidden><dt>Säsongskort</dt><dd>1 350 kr</dd></div>
           </dl>
           <p class="planner__note">Vuxenpriser. Dag- och kvällskort säljs i värmestugan vid Åsliften.</p>
           <div class="planner__cta">{btn(SB_KORT, "Köp säsongskort", "cream", True)}<a class="link" href="#liftkort">Alla priser</a></div>
@@ -364,33 +383,44 @@ def sunnerstabacken():
 '''
     write("sunnerstabacken", doc("vinter", r, "Sunnerstabacken | Läget, liftkort och skidhyra i Uppsala",
                                  "Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.",
-                                 body, header, footer, "#1d2a30", "backen", "https://sunnerstabacken.se/", sb_ld()))
+                                 body, header, footer, "#1d2a30", "backen", "https://sunnerstabacken.se/", sb_ld(),
+                                 og_img="assets/media/sunnerstabacken-poster.webp"))
 
 
 # ================================================================ Äventyrsskogen
 COURSES = [
     ("gul", "Gul", "Hinderbana", "En lätt och lekfull första bana nära marken.", "Lätt", "Nära marken",
      "Här möter du enkla balansmoment, skogsfigurer och en avslutande zipline. Gul passar barn, familjer och alla som klättrar för första gången.",
-     ["Ekorren", "Ekollonet", "W-tunneln", "Djurväggen", "Larven", "Zigzag", "Zipline"], [("gul-krypgang", "Planerat moment: krypgången")], "#f2c230"),
+     ["Ekorren", "Ekollonet", "W-tunneln", "Djurväggen", "Larven", "Zigzag", "Zipline"], [("gul-krypgang", "Planerat moment: krypgången")], "#d9a900"),
     ("lila", "Lila", "Hinderbana", "Lite mer höjd, fler balansmoment och två ziplines.", "Lätt", "Lite höjd",
      "Lila passar dig som vill ha lite mer höjd och fler balansmoment. Banan börjar med släden och innehåller bland annat klätternät, stora fotsteg och två ziplines.",
-     ["Släden", "Hängande H", "Klätternät", "Klik-klak", "Big Foot", "Stegklättring", "Två ziplines"], [("lila-sladen", "Planerat moment: släden")], "#8a5bc4"),
+     ["Släden", "Hängande H", "Klätternät", "Klik-klak", "Big Foot", "Stegklättring", "Två ziplines"], [("lila-sladen", "Planerat moment: släden")], "#7c4ca5"),
     ("orange", "Orange", "Hinderbana", "Mer variation och lite mer höjd, utan att vara en svår bana.", "Lätt till medel", "Lite höjd",
      "Här väntar bland annat svampar, klättervägg, tibetansk bro, tunnor och två ziplines. Orange passar dig som vill fortsätta efter de lättaste banorna.",
-     ["Svamparna", "U-slingor", "Klättervägg", "Tibetansk bro", "Tunnorna", "White Mamba", "Två ziplines"], [("orange-svampar", "Planerat moment: svamparna"), ("orange-tunnor", "Planerat moment: tunnorna")], "#ec7a26"),
+     ["Svamparna", "U-slingor", "Klättervägg", "Tibetansk bro", "Tunnorna", "White Mamba", "Två ziplines"], [("orange-svampar", "Planerat moment: svamparna"), ("orange-tunnor", "Planerat moment: tunnorna")], "#e66b25"),
     ("vit", "Vit", "Hinderbana", "En högre bana som kräver lite mer mod och teknik.", "Medel", "Högt",
      "Slackline, nät, repfönster och hängande moment gör banan varierad och lagom utmanande. Vit är nästa steg för dig som vill klättra högre.",
-     ["Slackline", "U-nät", "Repfönster", "Klättergardiner", "Hängande vågor", "Hängande fladdermus", "Två ziplines"], [("vit-vaggang", "Planerat moment: väggången"), ("vit-rektanglar", "Planerat moment: rektanglarna")], "#d9d3c4"),
+     ["Slackline", "U-nät", "Repfönster", "Klättergardiner", "Hängande vågor", "Hängande fladdermus", "Två ziplines"], [("vit-vaggang", "Planerat moment: väggången"), ("vit-rektanglar", "Planerat moment: rektanglarna")], "#aab2ad"),
     ("rod", "Röd", "Hinderbana", "Parkens högsta och mest krävande hinderbana.", "Utmanande", "Mycket högt",
      "Här behövs mer styrka, koncentration och smidighet, men banan ska fortfarande vara rolig och möjlig att klara.",
-     ["Brädbro", "Stigbyglar", "Stairway to heaven", "Hängande X&O", "Nätpyramid", "Gångnät", "Tre ziplines"], [("rod-pyramider", "Planerat moment: pyramiderna"), ("rod-stockar", "Planerat moment: stockgången")], "#d23c2f"),
+     ["Brädbro", "Stigbyglar", "Stairway to heaven", "Hängande X&O", "Nätpyramid", "Gångnät", "Tre ziplines"], [("rod-pyramider", "Planerat moment: pyramiderna"), ("rod-stockar", "Planerat moment: stockgången")], "#bd3837"),
     ("gron-zipline", "Grön Zipline", "Ziplinebana", "Fem ziplines genom skogen, med en hängbro som enda hinder.", "Lätt", "Högt",
      "Momenten är enkla, medan höjden och farten ger rejält med pirr. Grön Zipline passar dig som framför allt vill åka zipline.",
-     ["Fem ziplines", "Hängbro", "Tät skog", "Snabba växlingar"], [("gron-zipline-foto", "Zipline mellan träden")], "#4f9a4a"),
+     ["Fem ziplines", "Hängbro", "Tät skog", "Snabba växlingar"], [("gron-zipline-foto", "Zipline mellan träden")], "#3c8b56"),
     ("stora-zipline", "Stora Zipline", "Ziplinebana", "Elva ziplines genom området och över Sunnerstaåsen.", "Lätt", "Maximalt pirr",
      "Turen avslutas med en cirka 300 meter lång zipline ner mot Sunnerstastugan. Banan är tekniskt ganska lätt, men höjden och längden ger rejält med pirr.",
-     ["Elva ziplines", "Tre hängbroar", "Två trappor", "Tre skorstenar", "Avslutande zipline cirka 300 meter"], [("stora-skorsten", "Planerat moment: skorstenen")], "#1f6b46"),
+     ["Elva ziplines", "Tre hängbroar", "Två trappor", "Tre skorstenar", "Avslutande zipline cirka 300 meter"], [("stora-skorsten", "Planerat moment: skorstenen")], "#16261f"),
 ]
+COURSE_H = {"gul": "#806400", "lila": "#6c3f91", "orange": "#b94e16", "vit": "#59635e", "rod": "#9d2d33",
+            "gron-zipline": "#256b3d", "stora-zipline": "#16261f"}  # rubrikfärg per bana, enligt aventyrsskogen.se
+COURSE_INK = {"gul": "#16261f", "vit": "#16261f"}  # mörk siffra på de ljusa banfärgerna
+AS_CANON = {"": "/", "banor/": "/banor/", "grupper/": "/grupper/", "besok/": "/planera-besoket/"}
+
+
+def cvar(c):
+    return f'--c:{c[9]};--ch:{COURSE_H[c[0]]};--ct:{COURSE_INK.get(c[0], "#fff")}'
+
+
 AS_PAGES = [("Banguide", "banor/"), ("Grupper och priser", "grupper/"), ("Besöket", "besok/")]
 PRICES = [("Mini", "4–5 år", "195 kr", "Begränsad bantillgång"), ("Barn", "6–8 år", "315 kr", "Medföljande vuxen kan krävas"),
           ("Junior", "9–14 år", "395 kr", "Bantillgång enligt slutliga regler"), ("Vuxen", "15–64 år", "445 kr", "Preliminärt ordinarie pris"),
@@ -423,8 +453,16 @@ def as_foot(r):
     ], "<span>Parken är under uppbyggnad. Priser, regler, banbehörighet och tider är preliminära och kan ändras före öppningen.</span>")
 
 
+def as_ld():
+    return [{"@context": "https://schema.org", "@type": "TouristAttraction", "name": "Äventyrsskogen",
+             "description": "Höghöjdsbana med fem hinderbanor och två ziplinebanor på Sunnerstaåsen i Uppsala. Smygpremiär planeras 2027.",
+             "url": AS_ORIG + "/", "address": {"@type": "PostalAddress", "addressLocality": "Uppsala", "addressCountry": "SE"}},
+            faq_ld(AS_FAQ)]
+
+
 def as_doc(path, r, title, desc, body, cur):
-    write(f"aventyrsskogen/{path}".rstrip("/"), doc("sommar", r + "../", title, desc, body, as_head(r, cur), as_foot(r), "#1d3d30", "skogen", "" if path else AS_ORIG + "/"))
+    write(f"aventyrsskogen/{path}".rstrip("/"), doc("sommar", r + "../", title, desc, body, as_head(r, cur), as_foot(r), "#0a281f", "skogen",
+                                                   AS_ORIG + AS_CANON[path], None if path else as_ld(), "skog", "aventyrsskogen/img/hero.webp"))
 
 
 def price_table(full=True):
@@ -435,25 +473,17 @@ def price_table(full=True):
 
 def as_home():
     r, im = "", "img/"
-    cards = "".join(f'''<a class="card course-card" href="banor/#{c[0]}" style="--c:{c[9]}">
+    cards = "".join(f'''<a class="card course-card" href="banor/#{c[0]}" style="{cvar(c)}">
   <div class="card__img">{pic(f"{im}{c[8][0][0]}.webp", c[8][0][1], "(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw", w=600, h=600)}<span class="card__tag">{i + 1:02d}</span></div>
   <div class="card__meta"><span class="card__brand">{c[1]}</span><span class="card__price">{c[4]}</span><span class="card__name">{c[3]}</span></div></a>''' for i, c in enumerate(COURSES))
-    mos = "".join(f'<a class="tile tile--{k} reveal" href="banor/#{u}">{pic(f"{im}{n}.webp", a, s, w=600, h=600)}<span>{t}</span></a>' for k, n, a, t, u, s in [
-        ("a", "rod-stockar", "Stockgång med rep mellan höga tallar", "Röd: parkens högsta hinderbana", "rod", "(min-width: 900px) 50vw, 100vw"),
-        ("b", "orange-tunnor", "Tunnor att klättra igenom högt upp i träden", "Tunnorna på Orange", "orange", "(min-width: 900px) 25vw, 50vw"),
-        ("c", "vit-rektanglar", "Hängande rektanglar mellan träden", "Rektanglarna på Vit", "vit", "(min-width: 900px) 25vw, 50vw"),
-        ("d", "lila-sladen", "Släden, första momentet på den lila banan", "Släden på Lila", "lila", "(min-width: 900px) 25vw, 50vw"),
-        ("e", "gul-krypgang", "Krypgång nära marken på den gula banan", "Krypgången på Gul", "gul", "(min-width: 900px) 25vw, 50vw"),
-        ("f", "stora-skorsten", "Skorsten av nät högt upp mellan tallarna", "Skorstenarna på Stora Zipline", "stora-zipline", "(min-width: 900px) 50vw, 100vw")])
     body = f'''
 <section class="hero hero--full hero--video">
   {pic(f"{im}hero.webp", "Klättrare i sele på en hinderbana högt upp bland tallarna", w=1280, h=720, eager=True)}
-  <video autoplay muted loop playsinline preload="metadata" poster="{im}hero.webp" aria-hidden="true">
-    <source src="{r}../assets/media/aventyrsskogen-hero.mp4" type="video/mp4">
-  </video>
+  {hero_video(r + "../assets/media/aventyrsskogen-hero.mp4", im + "hero.webp")}
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala · 2027</p>
-    <h1 class="hero__title">Äventyrsskogen.</h1>
+    <h1 class="hero__title">Äventyrsskogen</h1>
+    <p class="hero__lede">Sju banor med hinder och zipline bland tallarna. Smygpremiär planeras 2027.</p>
     <a class="btn btn--cream" href="banor/">Se alla sju banor</a>
   </div>
 </section>
@@ -488,14 +518,14 @@ def as_home():
   <div class="wrap">
     <div class="sec-head"><h2 id="ban-h">Sju banor, lättast först</h2><a class="link" href="banor/">Till banguiden</a></div>
     {rail(cards, "Banor")}
-    <p class="note">Teknisk nivå visas på varje kort. Höjd och pirr anges separat i banguiden.</p>
+    <p class="note">Teknisk nivå visas på varje kort. Höjd och pirr anges separat i banguiden. Bilderna visar exempel på planerade moment, och det färdiga utförandet kan ändras under bygget. <a href="{AS_ORIG}/banor/" rel="noopener">Rösta på banornas namn</a></p>
   </div>
 </section>
 
 <section class="promo" aria-label="Grupper och säkerhet">
   <div class="wrap promo__grid">
     <div class="promo-tile promo-tile--img">
-      {pic(f"{im}rod-pyramider.webp", "Höga nätpyramider mellan träden på den röda banan", "(min-width: 900px) 60vw, 100vw", w=600, h=600)}
+      {pic(f"{im}rod-stockar.webp", "Stockgång med rep mellan höga tallar på den röda banan", "(min-width: 900px) 50vw, 100vw", w=600, h=600)}
       <div class="promo-tile__inner"><h2>Kopplad hela vägen</h2><p>Alla får en säkerhetsgenomgång före klättringen. Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan.</p>{btn("besok/", "Inför besöket")}</div>
     </div>
     <div class="promo-tile promo-tile--blue on-dark">
@@ -510,14 +540,6 @@ def as_home():
     <div><h2 id="pris-h">Preliminär prisbild 2027</h2><p class="split-note">Priserna kan ändras innan bokningen öppnar. Sele, hjälm och säkerhetsgenomgång planeras ingå. Den som inte klättrar går in gratis.</p>
       <div class="intro__cta">{btn("grupper/", "Gruppriser och rabatter", "line")}</div></div>
     <div class="body">{price_table(False)}</div>
-  </div>
-</section>
-
-<section class="mosaic" aria-labelledby="mos-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="mos-h">Planerade moment</h2><a class="link" href="{AS_ORIG}/banor/" rel="noopener">Rösta på banornas namn</a></div>
-    <div class="mosaic__grid">{mos}</div>
-    <p class="note">Bilderna visar exempel på moment som planeras. Det färdiga utförandet kan ändras under bygget.</p>
   </div>
 </section>
 
@@ -537,12 +559,12 @@ def page_top(kick, h1, lead, media, ctas=""):
 
 def as_banor():
     r, im = "../", "../img/"
-    ladder = "".join(f'<li><a href="#{c[0]}" style="--c:{c[9]}"><span class="ladder__no">{i + 1:02d}</span><b>{c[1]}</b><span>{c[4]} · {c[5]}</span></a></li>' for i, c in enumerate(COURSES))
+    ladder = "".join(f'<li><a href="#{c[0]}" style="{cvar(c)}"><span class="ladder__no">{i + 1:02d}</span><b>{c[1]}</b><span>{c[4]} · {c[5]}</span></a></li>' for i, c in enumerate(COURSES))
     secs = []
     for i, c in enumerate(COURSES):
         slug, name, kind, short, lvl, height, txt, moments, photos, color = c
         ph = "".join(f'<figure>{pic(f"{im}{f}.webp", cap, "(min-width: 900px) 25vw, 50vw", w=600, h=600)}<figcaption>{e(cap)}</figcaption></figure>' for f, cap in photos)
-        secs.append(f'''<section class="band band--loose course-sec" id="{slug}" style="--c:{color}" aria-labelledby="{slug}-h">
+        secs.append(f'''<section class="band band--loose course-sec" id="{slug}" style="{cvar(c)}" aria-labelledby="{slug}-h">
   <div class="wrap">
     <div class="course-sec__head"><span class="course-sec__no">{i + 1:02d}</span><div><p class="kicker">{kind}</p><h2 id="{slug}-h">{name}</h2></div></div>
     <div class="course-sec__grid">
@@ -693,6 +715,16 @@ SS_FAQ = [
 ]
 
 
+def ss_ld():
+    return [{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Sunnerstastugan",
+             "description": "Café, bastu och lokal vid Sunnerstaåsen i Uppsala.", "url": SS_ORIG + "/",
+             "telephone": TEL, "email": SS_MAIL,
+             "address": {"@type": "PostalAddress", "streetAddress": "Dag Hammarskjölds väg 270", "postalCode": "756 52",
+                         "addressLocality": "Uppsala", "addressCountry": "SE"},
+             "parentOrganization": {"@type": "Organization", "name": "Aktivt Uteliv Uppsala", "url": AU + "/"}},
+            faq_ld(SS_FAQ)]
+
+
 def sunnerstastugan():
     r = "../"
     nav = [(t, u, False) for t, u in SS_NAV]
@@ -702,7 +734,7 @@ def sunnerstastugan():
                   f'<span>Café, bastu och lokal</span><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{SS_MAIL}">{SS_MAIL}</a>')
     footer = foot([
         ("Sunnerstastugan", ['<span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span>', f'<a href="{SS_MAPS}" rel="noopener">Vägbeskrivning</a>']),
-        ("I stugan", ['<a href="#bastu">Bastu och omklädning</a>', '<a href="#cafe">Café och våffelbuffé</a>', '<a href="#lokal">Hyra stugan</a>', '<a href="#grupper">Grupper</a>']),
+        ("I stugan", ['<a href="#bastu">Bastu och omklädning</a>', '<a href="#cafe">Café och våffelbuffé</a>', '<a href="#lokal">Hyra stugan och grupper</a>', '<a href="#asen">Utanför dörren</a>']),
         ("Kontakt", [f'<a href="tel:{TEL}">{TEL_TXT}</a>', f'<a href="mailto:{SS_MAIL}">{SS_MAIL}</a>', f'<a href="{SS_ORIG}/kontakt/" rel="noopener">Skicka en fråga</a>']),
         ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv Uppsala</a>', '<a href="../sunnerstabacken/">Sunnerstabacken</a>', '<a href="../aventyrsskogen/">Äventyrsskogen</a>', '<a href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Aktivitetskalender</a>']),
     ], '<span>Sunnerstastugan drivs av Aktivt Uteliv Uppsala. Öppettider och priser enligt sunnerstastugan.se 6 december 2026.</span>')
@@ -713,25 +745,28 @@ def sunnerstastugan():
                   ("Helg, slut senast 15.00", "Lördag–söndag", "600 kr"),
                   ("Helgkväll, slut senast 22.00", "Lördag–söndag, passet fortsätter efter 15.00", "900 kr")]
     bastu_rows = "".join(f'<tr><th scope="row">{a}<small>{b}</small></th><td class="p">{c}<small>2 timmar</small></td></tr>' for a, b, c in bastu_pris)
-    events = [("12", "dec", "Lördag i Sunnersta", "Melodikrysset", "Sunnerstastugan · 09.30", "https://www.tickettailor.com/events/aktivtuteliv/2329948"),
-              ("02", "jan", "Skidskola", "Skidskola för barn 6–12 år", "Sunnerstabacken · 10.15", "https://www.tickettailor.com/events/aktivtuteliv/852867")]
-    ev = "".join(f'''<a class="event" href="{u}" rel="noopener"><span class="event__date"><b>{d}</b><span>{m}</span></span>
+    events = [("12", "dec", "Lördag i Sunnersta", "Melodikrysset", "Sunnerstastugan · 09.30", "https://www.tickettailor.com/events/aktivtuteliv/2329948", "2026-12-12"),
+              ("02", "jan", "Skidskola", "Skidskola för barn 6–12 år", "Sunnerstabacken · 10.15", "https://www.tickettailor.com/events/aktivtuteliv/852867", "2027-01-02")]
+    ev = "".join(f'''<a class="event" href="{u}" rel="noopener" data-until="{until}"><span class="event__date"><b>{d}</b><span>{m}</span></span>
   <span><span class="event__kicker">{k}</span><br><span class="event__title">{t}</span><br><span class="event__place">{pl}</span></span>
-  <span class="event__go">Boka</span></a>''' for d, m, k, t, pl, u in events)
-    mos = "".join(f'<a class="tile tile--{k} reveal" href="{u}"{x}>{au(r, n, w, a, s)}<span>{t}</span></a>' for k, n, w, a, t, u, x, s in [
-        ("a", "lopning", [480, 800], "Löpare på en skogsstig", "Elljusspåret 3,4 km och natur- och kulturstigen 3 km", f"{SS_ORIG}/sunnerstaasen/", ' rel="noopener"', "(min-width: 900px) 50vw, 100vw"),
-        ("b", "mtb", [640, 1024], "Mountainbikecyklist på en stig i skogen", "Markerad MTB-bana, cirka 3,5–4 km", f"{AU}/mtb/", "", "(min-width: 900px) 25vw, 50vw"),
-        ("c", "kajak", [640, 1024], "Kajak på blankt vatten", "Paddla på Fyrisån och Ekoln", f"{AU}/paddling/hyra/", "", "(min-width: 900px) 25vw, 50vw"),
-        ("d", "sunnerstagropen", [640, 1200], "Morgondimma över Sunnerstagropen", "Pulkabacken i Sunnerstagropen", f"{SS_ORIG}/sunnerstaasen/", ' rel="noopener"', "(min-width: 900px) 25vw, 50vw"),
-        ("e", "alpint-barn", [640, 1200], "Barn som åker skidor i en liten backe", "Sunnerstabacken", "../sunnerstabacken/", "", "(min-width: 900px) 25vw, 50vw"),
-        ("f", "langd-motion", [640, 1200], "Längdskidåkare i vinterlandskap", "Längdspår när snön tillåter", f"{AU}/langd/", "", "(min-width: 900px) 50vw, 100vw")])
+  <span class="event__go">Boka</span></a>''' for d, m, k, t, pl, u, until in events)
+    ext = ' rel="noopener"'
+    ute = linkrows([
+        ("Elljusspår och naturstig", "Elljusspåret är 3,4 km, natur- och kulturstigen 3 km.", f"{SS_ORIG}/sunnerstaasen/", ext),
+        ("MTB-bana", "Markerad bana, cirka 3,5–4 km.", f"{AU}/mtb/", ""),
+        ("Paddling", "På Fyrisån och Ekoln.", f"{AU}/paddling/hyra/", ""),
+        ("Pulkabacke", "I Sunnerstagropen.", f"{SS_ORIG}/sunnerstaasen/", ext),
+        ("Sunnerstabacken", "Tre backar och två liftar.", "../sunnerstabacken/", ""),
+        ("Längdspår", "När snön tillåter.", f"{AU}/langd/", ""),
+        ("Äventyrsskogen", "Höghöjdsbana och zipline. Smygpremiär planeras 2027.", "../aventyrsskogen/", "")])
 
     body = f'''
 <section class="hero hero--full hero--stuga" id="top">
   {au(r, "stugan-sommar", [480, 768, 1080], "Gäster vid borden framför Sunnerstastugan på sommaren", w=1080, h=1080, eager=True)}
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
-    <h1 class="hero__title">Sunnerstastugan.</h1>
+    <h1 class="hero__title">Sunnerstastugan</h1>
+    <p class="hero__lede">Café med våffelbuffé, två bastur och en lokal för cirka 60 gäster. Mitt i friluftsområdet.</p>
     <a class="btn btn--cream" href="#bastu">Boka bastu</a>
   </div>
 </section>
@@ -766,19 +801,14 @@ def sunnerstastugan():
         <thead><tr><th scope="col">Pass</th><th scope="col">Pris</th></tr></thead>
         <tbody>{bastu_rows}</tbody></table>
       <p class="note">I 900 kr ingår kvällstillägget på 300 kr. Kontrollera totalsumman i Booqable innan du betalar.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band band--soft" aria-labelledby="bastutid-h">
-  <div class="wrap split">
-    <h2 id="bastutid-h">Innan du väljer tid</h2>
-    <div class="body">{rows([
+      <details class="fold"><summary>Innan du väljer tid</summary>
+        {rows([
         ("Bokningsbara tider", "Måndag–torsdag 10.00–19.00. Fredag–söndag 10.00–22.00. Bokningssystemet kan visa andra tider, men bara dessa gäller."),
         ("Nyckel", "Ankomst och nyckelöverlämning senast 18.00 på vardagar och 17.00 på helger. Senare start ordnas med stugan i förväg."),
         ("Storlek", "Bekvämt för 4–6 personer, högst 8 per bastu."),
         ("Dusch och ombyte", "Ingår i de två timmarna. Bastuns tider gäller separat från caféets.")])}
-      <p class="note">Frågor om bokningen: <a href="tel:{TEL}">{TEL_TXT}</a> eller <a href="mailto:{SS_MAIL}">{SS_MAIL}</a>.</p></div>
+        <p class="note">Frågor om bokningen: <a href="tel:{TEL}">{TEL_TXT}</a> eller <a href="mailto:{SS_MAIL}">{SS_MAIL}</a>.</p></details>
+    </div>
   </div>
 </section>
 
@@ -790,7 +820,7 @@ def sunnerstastugan():
     </div>
     <div class="promo-tile promo-tile--blue on-dark">
       <div class="promo-tile__inner"><div><h2>Fullständiga rättigheter</h2><p style="margin-top:14px">Alkoholfritt, öl och vin till mat och arrangemang. Grupper kan förboka fika eller mat.</p></div>
-        <ul class="panel-links"><li><a href="{SS_ORIG}/kontakt/" rel="noopener">Fråga om dagens utbud</a></li><li><a href="#grupper">Förboka för en grupp</a></li><li><a href="#asen">Gör en utflykt av det</a></li></ul></div>
+        <ul class="panel-links"><li><a href="{SS_ORIG}/kontakt/" rel="noopener">Fråga om dagens utbud</a></li><li><a href="#lokal">Förboka för en grupp</a></li><li><a href="#asen">Gör en utflykt av det</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -799,6 +829,7 @@ def sunnerstastugan():
   <div class="wrap">
     <div class="sec-head"><h2 id="gang-h">På gång</h2><a class="link" href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Hela aktivitetskalendern</a></div>
     <div class="event-list">{ev}</div>
+    <p class="event-empty" hidden>Inget inplanerat just nu. Kommande kurser och turer finns i aktivitetskalendern.</p>
     <p class="note">Kurser, gemensamma turer och evenemang med Aktivt Uteliv. Öppna aktiviteten för lediga platser och villkor.</p>
   </div>
 </section>
@@ -806,34 +837,22 @@ def sunnerstastugan():
 <section class="band band--loose" id="lokal" aria-labelledby="lokal-h">
   <div class="wrap split">
     <div><h2 id="lokal-h">Hyr stugan</h2><p class="split-note">Födelsedag, jubileum, föreningsträff eller möte. Ni kan ordna allt själva eller låta stugan hjälpa till med hela festen. En förfrågan reserverar inte datumet. Bokningen gäller efter bekräftelse.</p>
-      <div class="intro__cta">{btn(f"{AU}/besok-oss/hyr-sunnerstastugan/", "Lokalhyra och villkor", "blue")}</div></div>
+      <div class="intro__cta">{btn(f"{AU}/besok-oss/hyr-sunnerstastugan/", "Lokalhyra och villkor", "blue")}{btn(f"{SS_ORIG}/kontakt/", "Skicka datum och antal", "line", True)}</div>
+      <figure class="split-fig">{au(r, "uteplats-tarp", [640, 1200], "Bord och bänkar under tarpen vid Sunnerstastugan", "(min-width: 960px) 30vw, 100vw", w=1200, h=900)}</figure></div>
     <div class="body">{rows([
         ("Plats", "Cirka 60 gäster sitter bekvämt inomhus. Upp till 80 sittande kan gå med tätare möblering."),
         ("Utrustning", "Kök, diskmaskin, kaffebryggare, tekokare och projektor. Städutrustning och förbrukningsartiklar till toaletterna ingår. Ljud, ljus och servis stäms av separat."),
         ("Ute", "Uteplats med tarp under säsong. Tillgång och tider bekräftas i bokningen."),
-        ("Mat och dryck", "Fråga om fika, mat och porslin. Egen servering eller alkohol behöver klaras ut i förväg.")])}</div>
+        ("Mat och dryck", "Fråga om fika, mat och porslin. Egen servering eller alkohol behöver klaras ut i förväg."),
+        ("Grupper", f'Kickoff, skolbesök, möhippa eller föreningsdag. Börja med en aktivitet, samlas i stugan och avsluta i bastun. Pris, kapacitet och bemanning bekräftas i offerten. <a href="{AU}/foretag-grupper/">Gruppaktiviteter hos Aktivt Uteliv</a>')])}</div>
   </div>
 </section>
 
-<section class="promo promo--rev" id="grupper" aria-label="Grupper och grillkvällar">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Hela gruppens dag</h2><p style="margin-top:14px">Kickoff, skolbesök, möhippa eller föreningsdag. Börja med en aktivitet, samlas i stugan och avsluta i bastun.</p></div>
-        <ul class="panel-links"><li><a href="{AU}/foretag-grupper/">Gropens Mästare, paddling, BIG SUP och MTB</a></li><li><a href="{SS_ORIG}/kontakt/" rel="noopener">Skicka datum och antal</a></li></ul>
-        <p class="small-note">Pris, kapacitet och bemanning bekräftas i offerten för just er grupp.</p></div>
-    </div>
-    <div class="promo-tile promo-tile--img">
-      {au(r, "uteplats-tarp", [640, 1200], "Bord och bänkar under tarpen vid Sunnerstastugan", "(min-width: 900px) 60vw, 100vw", w=1200, h=900)}
-      <div class="promo-tile__inner"><h2>Grillkvällar sommaren 2027</h2><p>Säsongen 2026 är slut. Nästa sommar satsar stugan större, med mat från grillen, vegetariskt och plats både inne och ute. Datum publiceras när de är klara.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="mosaic" id="asen" aria-labelledby="asen-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="asen-h">Utanför dörren</h2><a class="link" href="{SS_ORIG}/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
-    <div class="mosaic__grid">{mos}</div>
-    <p class="note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
+<section class="band band--soft" id="asen" aria-labelledby="asen-h">
+  <div class="wrap split">
+    <div><h2 id="asen-h">Utanför dörren</h2><p class="split-note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
+      <a class="link" href="{SS_ORIG}/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
+    <div class="body">{ute}</div>
   </div>
 </section>
 
@@ -854,7 +873,8 @@ def sunnerstastugan():
 '''
     write("sunnerstastugan", doc("sommar", r, "Sunnerstastugan | Café, bastu och lokal på Sunnerstaåsen i Uppsala",
                                  "Bastu i tvåtimmarspass, café med våffelbuffé på helger och lov, och en lokal för cirka 60 gäster vid Sunnerstaåsen i Uppsala.",
-                                 body, header, footer, "#1d3d30", "stugan", SS_ORIG + "/"))
+                                 body, header, footer, "#17372d", "stugan", SS_ORIG + "/", ss_ld(), "stuga",
+                                 "assets/img/stugan-sommar-1080.webp"))
 
 
 if __name__ == "__main__":

@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="sv" data-sasong="sommar" data-font="bricolage" data-site="skogen">
+<html lang="sv" data-sasong="sommar" data-font="skog" data-site="skogen">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Höghöjdsbana och zipline i Uppsala | Äventyrsskogen</title>
 <meta name="description" content="Sju banor med hinder och zipline på Sunnerstaåsen i Uppsala. Smygpremiär planeras 2027. Se banor, preliminära priser och gruppupplägg.">
-<meta name="theme-color" content="#1d3d30">
+<meta name="theme-color" content="#0a281f">
 <link rel="canonical" href="https://www.aventyrsskogen.se/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Äventyrsskogen">
+<meta property="og:title" content="Höghöjdsbana och zipline i Uppsala | Äventyrsskogen">
+<meta property="og:description" content="Sju banor med hinder och zipline på Sunnerstaåsen i Uppsala. Smygpremiär planeras 2027. Se banor, preliminära priser och gruppupplägg.">
+<meta property="og:url" content="https://www.aventyrsskogen.se/">
+<meta property="og:image" content="https://elevatestudio018.github.io/aktivt-uteliv/aventyrsskogen/img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristAttraction", "name": "Äventyrsskogen", "description": "Höghöjdsbana med fem hinderbanor och två ziplinebanor på Sunnerstaåsen i Uppsala. Smygpremiär planeras 2027.", "url": "https://www.aventyrsskogen.se/", "address": {"@type": "PostalAddress", "addressLocality": "Uppsala", "addressCountry": "SE"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "När öppnar Äventyrsskogen?", "acceptedAnswer": {"@type": "Answer", "text": "En smygpremiär planeras 2027. Datumet är ännu inte bestämt och meddelas när allt är klart."}}, {"@type": "Question", "name": "Är föranmälan en biljett?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Du visar bara att du vill få information och förtur när bokningen öppnar. Ingen plats reserveras och ingen betalning görs."}}, {"@type": "Question", "name": "Hur lång tid tar ett besök?", "acceptedAnswer": {"@type": "Answer", "text": "Entrén gäller tre timmars klättring enligt den preliminära prisbilden."}}, {"@type": "Question", "name": "Ingår utrustningen?", "acceptedAnswer": {"@type": "Answer", "text": "Enligt nuvarande plan ingår sele, hjälm och säkerhetsgenomgång i entrén."}}, {"@type": "Question", "name": "Måste alla i sällskapet klättra?", "acceptedAnswer": {"@type": "Answer", "text": "Nej. Besökare som inte klättrar går in gratis enligt den preliminära prisbilden."}}, {"@type": "Question", "name": "Hur säkert är det?", "acceptedAnswer": {"@type": "Answer", "text": "Alla deltagare får en säkerhetsgenomgång före klättringen. Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan."}}, {"@type": "Question", "name": "Vilken bana passar ett barn som klättrar första gången?", "acceptedAnswer": {"@type": "Answer", "text": "Gul ligger nära marken och har enkla balansmoment och en avslutande zipline. Ålders- och längdgränser per bana publiceras före öppningen."}}]}</script>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/sub.css">
 </head>
@@ -38,12 +47,11 @@
 
 <section class="hero hero--full hero--video">
   <img src="img/hero.webp" sizes="100vw" width="1280" height="720" alt="Klättrare i sele på en hinderbana högt upp bland tallarna" fetchpriority="high">
-  <video autoplay muted loop playsinline preload="metadata" poster="img/hero.webp" aria-hidden="true">
-    <source src="../assets/media/aventyrsskogen-hero.mp4" type="video/mp4">
-  </video>
+  <video muted loop playsinline preload="none" poster="img/hero.webp" data-src="../assets/media/aventyrsskogen-hero.mp4" data-src-mobil="../assets/media/aventyrsskogen-hero-mobil.mp4" aria-hidden="true"></video>
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala · 2027</p>
-    <h1 class="hero__title">Äventyrsskogen.</h1>
+    <h1 class="hero__title">Äventyrsskogen</h1>
+    <p class="hero__lede">Sju banor med hinder och zipline bland tallarna. Smygpremiär planeras 2027.</p>
     <a class="btn btn--cream" href="banor/">Se alla sju banor</a>
   </div>
 </section>
@@ -79,31 +87,31 @@
     <div class="sec-head"><h2 id="ban-h">Sju banor, lättast först</h2><a class="link" href="banor/">Till banguiden</a></div>
     <div class="rail-wrap">
       <button class="rail-btn rail-btn--prev" type="button" aria-label="Föregående"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="rail" tabindex="0" aria-label="Banor"><a class="card course-card" href="banor/#gul" style="--c:#f2c230">
+      <div class="rail" tabindex="0" aria-label="Banor"><a class="card course-card" href="banor/#gul" style="--c:#d9a900;--ch:#806400;--ct:#16261f">
   <div class="card__img"><img src="img/gul-krypgang.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: krypgången" loading="lazy" decoding="async"><span class="card__tag">01</span></div>
-  <div class="card__meta"><span class="card__brand">Gul</span><span class="card__price">Lätt</span><span class="card__name">En lätt och lekfull första bana nära marken.</span></div></a><a class="card course-card" href="banor/#lila" style="--c:#8a5bc4">
+  <div class="card__meta"><span class="card__brand">Gul</span><span class="card__price">Lätt</span><span class="card__name">En lätt och lekfull första bana nära marken.</span></div></a><a class="card course-card" href="banor/#lila" style="--c:#7c4ca5;--ch:#6c3f91;--ct:#fff">
   <div class="card__img"><img src="img/lila-sladen.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: släden" loading="lazy" decoding="async"><span class="card__tag">02</span></div>
-  <div class="card__meta"><span class="card__brand">Lila</span><span class="card__price">Lätt</span><span class="card__name">Lite mer höjd, fler balansmoment och två ziplines.</span></div></a><a class="card course-card" href="banor/#orange" style="--c:#ec7a26">
+  <div class="card__meta"><span class="card__brand">Lila</span><span class="card__price">Lätt</span><span class="card__name">Lite mer höjd, fler balansmoment och två ziplines.</span></div></a><a class="card course-card" href="banor/#orange" style="--c:#e66b25;--ch:#b94e16;--ct:#fff">
   <div class="card__img"><img src="img/orange-svampar.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: svamparna" loading="lazy" decoding="async"><span class="card__tag">03</span></div>
-  <div class="card__meta"><span class="card__brand">Orange</span><span class="card__price">Lätt till medel</span><span class="card__name">Mer variation och lite mer höjd, utan att vara en svår bana.</span></div></a><a class="card course-card" href="banor/#vit" style="--c:#d9d3c4">
+  <div class="card__meta"><span class="card__brand">Orange</span><span class="card__price">Lätt till medel</span><span class="card__name">Mer variation och lite mer höjd, utan att vara en svår bana.</span></div></a><a class="card course-card" href="banor/#vit" style="--c:#aab2ad;--ch:#59635e;--ct:#16261f">
   <div class="card__img"><img src="img/vit-vaggang.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: väggången" loading="lazy" decoding="async"><span class="card__tag">04</span></div>
-  <div class="card__meta"><span class="card__brand">Vit</span><span class="card__price">Medel</span><span class="card__name">En högre bana som kräver lite mer mod och teknik.</span></div></a><a class="card course-card" href="banor/#rod" style="--c:#d23c2f">
+  <div class="card__meta"><span class="card__brand">Vit</span><span class="card__price">Medel</span><span class="card__name">En högre bana som kräver lite mer mod och teknik.</span></div></a><a class="card course-card" href="banor/#rod" style="--c:#bd3837;--ch:#9d2d33;--ct:#fff">
   <div class="card__img"><img src="img/rod-pyramider.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: pyramiderna" loading="lazy" decoding="async"><span class="card__tag">05</span></div>
-  <div class="card__meta"><span class="card__brand">Röd</span><span class="card__price">Utmanande</span><span class="card__name">Parkens högsta och mest krävande hinderbana.</span></div></a><a class="card course-card" href="banor/#gron-zipline" style="--c:#4f9a4a">
+  <div class="card__meta"><span class="card__brand">Röd</span><span class="card__price">Utmanande</span><span class="card__name">Parkens högsta och mest krävande hinderbana.</span></div></a><a class="card course-card" href="banor/#gron-zipline" style="--c:#3c8b56;--ch:#256b3d;--ct:#fff">
   <div class="card__img"><img src="img/gron-zipline-foto.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Zipline mellan träden" loading="lazy" decoding="async"><span class="card__tag">06</span></div>
-  <div class="card__meta"><span class="card__brand">Grön Zipline</span><span class="card__price">Lätt</span><span class="card__name">Fem ziplines genom skogen, med en hängbro som enda hinder.</span></div></a><a class="card course-card" href="banor/#stora-zipline" style="--c:#1f6b46">
+  <div class="card__meta"><span class="card__brand">Grön Zipline</span><span class="card__price">Lätt</span><span class="card__name">Fem ziplines genom skogen, med en hängbro som enda hinder.</span></div></a><a class="card course-card" href="banor/#stora-zipline" style="--c:#16261f;--ch:#16261f;--ct:#fff">
   <div class="card__img"><img src="img/stora-skorsten.webp" sizes="(min-width: 1200px) 20vw, (min-width: 768px) 25vw, 50vw" width="600" height="600" alt="Planerat moment: skorstenen" loading="lazy" decoding="async"><span class="card__tag">07</span></div>
   <div class="card__meta"><span class="card__brand">Stora Zipline</span><span class="card__price">Lätt</span><span class="card__name">Elva ziplines genom området och över Sunnerstaåsen.</span></div></a></div>
       <button class="rail-btn rail-btn--next" type="button" aria-label="Fler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-    <p class="note">Teknisk nivå visas på varje kort. Höjd och pirr anges separat i banguiden.</p>
+    <p class="note">Teknisk nivå visas på varje kort. Höjd och pirr anges separat i banguiden. Bilderna visar exempel på planerade moment, och det färdiga utförandet kan ändras under bygget. <a href="https://www.aventyrsskogen.se/banor/" rel="noopener">Rösta på banornas namn</a></p>
   </div>
 </section>
 
 <section class="promo" aria-label="Grupper och säkerhet">
   <div class="wrap promo__grid">
     <div class="promo-tile promo-tile--img">
-      <img src="img/rod-pyramider.webp" sizes="(min-width: 900px) 60vw, 100vw" width="600" height="600" alt="Höga nätpyramider mellan träden på den röda banan" loading="lazy" decoding="async">
+      <img src="img/rod-stockar.webp" sizes="(min-width: 900px) 50vw, 100vw" width="600" height="600" alt="Stockgång med rep mellan höga tallar på den röda banan" loading="lazy" decoding="async">
       <div class="promo-tile__inner"><h2>Kopplad hela vägen</h2><p>Alla får en säkerhetsgenomgång före klättringen. Med Saferoller är du kontinuerligt kopplad till säkerhetsvajern genom hela banan.</p><a class="btn btn--cream" href="besok/">Inför besöket</a></div>
     </div>
     <div class="promo-tile promo-tile--blue on-dark">
@@ -118,14 +126,6 @@
     <div><h2 id="pris-h">Preliminär prisbild 2027</h2><p class="split-note">Priserna kan ändras innan bokningen öppnar. Sele, hjälm och säkerhetsgenomgång planeras ingå. Den som inte klättrar går in gratis.</p>
       <div class="intro__cta"><a class="btn btn--line" href="grupper/">Gruppriser och rabatter</a></div></div>
     <div class="body"><table class="price"><caption class="sr-only">Preliminära entrépriser 2027</caption><thead><tr><th scope="col">Biljett</th><th scope="col">Pris</th></tr></thead><tbody><tr><th scope="row">Mini<small>4–5 år</small></th><td class="p">195 kr<small>3 timmar</small></td></tr><tr><th scope="row">Barn<small>6–8 år</small></th><td class="p">315 kr<small>3 timmar</small></td></tr><tr><th scope="row">Junior<small>9–14 år</small></th><td class="p">395 kr<small>3 timmar</small></td></tr><tr><th scope="row">Vuxen<small>15–64 år</small></th><td class="p">445 kr<small>3 timmar</small></td></tr><tr><th scope="row">Senior<small>65+</small></th><td class="p">375 kr<small>3 timmar</small></td></tr></tbody></table></div>
-  </div>
-</section>
-
-<section class="mosaic" aria-labelledby="mos-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="mos-h">Planerade moment</h2><a class="link" href="https://www.aventyrsskogen.se/banor/" rel="noopener">Rösta på banornas namn</a></div>
-    <div class="mosaic__grid"><a class="tile tile--a reveal" href="banor/#rod"><img src="img/rod-stockar.webp" sizes="(min-width: 900px) 50vw, 100vw" width="600" height="600" alt="Stockgång med rep mellan höga tallar" loading="lazy" decoding="async"><span>Röd: parkens högsta hinderbana</span></a><a class="tile tile--b reveal" href="banor/#orange"><img src="img/orange-tunnor.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Tunnor att klättra igenom högt upp i träden" loading="lazy" decoding="async"><span>Tunnorna på Orange</span></a><a class="tile tile--c reveal" href="banor/#vit"><img src="img/vit-rektanglar.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Hängande rektanglar mellan träden" loading="lazy" decoding="async"><span>Rektanglarna på Vit</span></a><a class="tile tile--d reveal" href="banor/#lila"><img src="img/lila-sladen.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Släden, första momentet på den lila banan" loading="lazy" decoding="async"><span>Släden på Lila</span></a><a class="tile tile--e reveal" href="banor/#gul"><img src="img/gul-krypgang.webp" sizes="(min-width: 900px) 25vw, 50vw" width="600" height="600" alt="Krypgång nära marken på den gula banan" loading="lazy" decoding="async"><span>Krypgången på Gul</span></a><a class="tile tile--f reveal" href="banor/#stora-zipline"><img src="img/stora-skorsten.webp" sizes="(min-width: 900px) 50vw, 100vw" width="600" height="600" alt="Skorsten av nät högt upp mellan tallarna" loading="lazy" decoding="async"><span>Skorstenarna på Stora Zipline</span></a></div>
-    <p class="note">Bilderna visar exempel på moment som planeras. Det färdiga utförandet kan ändras under bygget.</p>
   </div>
 </section>
 
@@ -145,5 +145,6 @@
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/sub.js" defer></script>
 </body>
 </html>

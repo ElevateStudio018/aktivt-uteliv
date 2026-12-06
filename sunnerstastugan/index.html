@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="sv" data-sasong="sommar" data-font="bricolage" data-site="stugan">
+<html lang="sv" data-sasong="sommar" data-font="stuga" data-site="stugan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunnerstastugan | Café, bastu och lokal på Sunnerstaåsen i Uppsala</title>
 <meta name="description" content="Bastu i tvåtimmarspass, café med våffelbuffé på helger och lov, och en lokal för cirka 60 gäster vid Sunnerstaåsen i Uppsala.">
-<meta name="theme-color" content="#1d3d30">
+<meta name="theme-color" content="#17372d">
 <link rel="canonical" href="https://sunnerstastugan.se/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Sunnerstastugan">
+<meta property="og:title" content="Sunnerstastugan | Café, bastu och lokal på Sunnerstaåsen i Uppsala">
+<meta property="og:description" content="Bastu i tvåtimmarspass, café med våffelbuffé på helger och lov, och en lokal för cirka 60 gäster vid Sunnerstaåsen i Uppsala.">
+<meta property="og:url" content="https://sunnerstastugan.se/">
+<meta property="og:image" content="https://elevatestudio018.github.io/aktivt-uteliv/assets/img/stugan-sommar-1080.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Sunnerstastugan", "description": "Café, bastu och lokal vid Sunnerstaåsen i Uppsala.", "url": "https://sunnerstastugan.se/", "telephone": "+4618108804", "email": "uppsala@aktivtuteliv.se", "address": {"@type": "PostalAddress", "streetAddress": "Dag Hammarskjölds väg 270", "postalCode": "756 52", "addressLocality": "Uppsala", "addressCountry": "SE"}, "parentOrganization": {"@type": "Organization", "name": "Aktivt Uteliv Uppsala", "url": "https://uppsala.aktivtuteliv.se/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hur många ryms i bastun?", "acceptedAnswer": {"@type": "Answer", "text": "Bekvämt 4–6 personer och högst 8 personer per bastu. Det finns två bastur, båda med dusch och omklädning i anslutning."}}, {"@type": "Question", "name": "Ingår dusch och ombyte i bastutiden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Hela besöket, inklusive dusch och ombyte, ska rymmas inom de två bokade timmarna. Bokning över natten går inte."}}, {"@type": "Question", "name": "Hur avbokar jag bastun?", "acceptedAnswer": {"@type": "Answer", "text": "Avbokningsvillkoren visas i Booqable när du bokar. Kontrollera totalsumman där innan du betalar och hör av dig om den avviker från prisöversikten."}}, {"@type": "Question", "name": "När har ni våffelbuffé?", "acceptedAnswer": {"@type": "Answer", "text": "Alla helger och lov, under caféets öppettider. På vardagar är caféutbudet enklare."}}, {"@type": "Question", "name": "Har ni vegetariskt och allergianpassat?", "acceptedAnswer": {"@type": "Answer", "text": "Fråga inför besöket om dagens alternativ och ingredienser, så hjälper personalen dig att kontrollera vad som finns."}}, {"@type": "Question", "name": "Serverar ni öl och vin?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Sunnerstastugan har fullständiga rättigheter och serverar alkoholfria alternativ, öl och vin till mat och arrangemang."}}, {"@type": "Question", "name": "Kan en grupp förboka fika eller mat?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Skicka datum, ungefärligt antal och önskemål, så återkommer stugan med ett upplägg."}}, {"@type": "Question", "name": "När kommer grillkvällarna tillbaka?", "acceptedAnswer": {"@type": "Answer", "text": "Sommarsäsongen 2026 är avslutad. En större satsning planeras sommaren 2027 och datum, tider och meny publiceras när de är bekräftade."}}]}</script>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/sub.css">
 </head>
@@ -40,7 +49,8 @@
   <img src="../assets/img/stugan-sommar-1080.webp" srcset="../assets/img/stugan-sommar-480.webp 480w, ../assets/img/stugan-sommar-768.webp 768w, ../assets/img/stugan-sommar-1080.webp 1080w" sizes="100vw" width="1080" height="1080" alt="Gäster vid borden framför Sunnerstastugan på sommaren" fetchpriority="high">
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
-    <h1 class="hero__title">Sunnerstastugan.</h1>
+    <h1 class="hero__title">Sunnerstastugan</h1>
+    <p class="hero__lede">Café med våffelbuffé, två bastur och en lokal för cirka 60 gäster. Mitt i friluftsområdet.</p>
     <a class="btn btn--cream" href="#bastu">Boka bastu</a>
   </div>
 </section>
@@ -75,15 +85,10 @@
         <thead><tr><th scope="col">Pass</th><th scope="col">Pris</th></tr></thead>
         <tbody><tr><th scope="row">Vardag, slut senast 15.00<small>Måndag–fredag</small></th><td class="p">500 kr<small>2 timmar</small></td></tr><tr><th scope="row">Vardag, slut senast 19.00<small>Måndag–fredag, passet fortsätter efter 15.00</small></th><td class="p">600 kr<small>2 timmar</small></td></tr><tr><th scope="row">Fredagskväll, slut senast 22.00<small>Fredag, passet fortsätter efter 19.00</small></th><td class="p">900 kr<small>2 timmar</small></td></tr><tr><th scope="row">Helg, slut senast 15.00<small>Lördag–söndag</small></th><td class="p">600 kr<small>2 timmar</small></td></tr><tr><th scope="row">Helgkväll, slut senast 22.00<small>Lördag–söndag, passet fortsätter efter 15.00</small></th><td class="p">900 kr<small>2 timmar</small></td></tr></tbody></table>
       <p class="note">I 900 kr ingår kvällstillägget på 300 kr. Kontrollera totalsumman i Booqable innan du betalar.</p>
+      <details class="fold"><summary>Innan du väljer tid</summary>
+        <ul class="rows"><li><b>Bokningsbara tider</b><span>Måndag–torsdag 10.00–19.00. Fredag–söndag 10.00–22.00. Bokningssystemet kan visa andra tider, men bara dessa gäller.</span></li><li><b>Nyckel</b><span>Ankomst och nyckelöverlämning senast 18.00 på vardagar och 17.00 på helger. Senare start ordnas med stugan i förväg.</span></li><li><b>Storlek</b><span>Bekvämt för 4–6 personer, högst 8 per bastu.</span></li><li><b>Dusch och ombyte</b><span>Ingår i de två timmarna. Bastuns tider gäller separat från caféets.</span></li></ul>
+        <p class="note">Frågor om bokningen: <a href="tel:+4618108804">018-10 88 04</a> eller <a href="mailto:uppsala@aktivtuteliv.se">uppsala@aktivtuteliv.se</a>.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="band band--soft" aria-labelledby="bastutid-h">
-  <div class="wrap split">
-    <h2 id="bastutid-h">Innan du väljer tid</h2>
-    <div class="body"><ul class="rows"><li><b>Bokningsbara tider</b><span>Måndag–torsdag 10.00–19.00. Fredag–söndag 10.00–22.00. Bokningssystemet kan visa andra tider, men bara dessa gäller.</span></li><li><b>Nyckel</b><span>Ankomst och nyckelöverlämning senast 18.00 på vardagar och 17.00 på helger. Senare start ordnas med stugan i förväg.</span></li><li><b>Storlek</b><span>Bekvämt för 4–6 personer, högst 8 per bastu.</span></li><li><b>Dusch och ombyte</b><span>Ingår i de två timmarna. Bastuns tider gäller separat från caféets.</span></li></ul>
-      <p class="note">Frågor om bokningen: <a href="tel:+4618108804">018-10 88 04</a> eller <a href="mailto:uppsala@aktivtuteliv.se">uppsala@aktivtuteliv.se</a>.</p></div>
   </div>
 </section>
 
@@ -95,7 +100,7 @@
     </div>
     <div class="promo-tile promo-tile--blue on-dark">
       <div class="promo-tile__inner"><div><h2>Fullständiga rättigheter</h2><p style="margin-top:14px">Alkoholfritt, öl och vin till mat och arrangemang. Grupper kan förboka fika eller mat.</p></div>
-        <ul class="panel-links"><li><a href="https://sunnerstastugan.se/kontakt/" rel="noopener">Fråga om dagens utbud</a></li><li><a href="#grupper">Förboka för en grupp</a></li><li><a href="#asen">Gör en utflykt av det</a></li></ul></div>
+        <ul class="panel-links"><li><a href="https://sunnerstastugan.se/kontakt/" rel="noopener">Fråga om dagens utbud</a></li><li><a href="#lokal">Förboka för en grupp</a></li><li><a href="#asen">Gör en utflykt av det</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -103,11 +108,12 @@
 <section class="events" id="pa-gang" aria-labelledby="gang-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="gang-h">På gång</h2><a class="link" href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Hela aktivitetskalendern</a></div>
-    <div class="event-list"><a class="event" href="https://www.tickettailor.com/events/aktivtuteliv/2329948" rel="noopener"><span class="event__date"><b>12</b><span>dec</span></span>
+    <div class="event-list"><a class="event" href="https://www.tickettailor.com/events/aktivtuteliv/2329948" rel="noopener" data-until="2026-12-12"><span class="event__date"><b>12</b><span>dec</span></span>
   <span><span class="event__kicker">Lördag i Sunnersta</span><br><span class="event__title">Melodikrysset</span><br><span class="event__place">Sunnerstastugan · 09.30</span></span>
-  <span class="event__go">Boka</span></a><a class="event" href="https://www.tickettailor.com/events/aktivtuteliv/852867" rel="noopener"><span class="event__date"><b>02</b><span>jan</span></span>
+  <span class="event__go">Boka</span></a><a class="event" href="https://www.tickettailor.com/events/aktivtuteliv/852867" rel="noopener" data-until="2027-01-02"><span class="event__date"><b>02</b><span>jan</span></span>
   <span><span class="event__kicker">Skidskola</span><br><span class="event__title">Skidskola för barn 6–12 år</span><br><span class="event__place">Sunnerstabacken · 10.15</span></span>
   <span class="event__go">Boka</span></a></div>
+    <p class="event-empty" hidden>Inget inplanerat just nu. Kommande kurser och turer finns i aktivitetskalendern.</p>
     <p class="note">Kurser, gemensamma turer och evenemang med Aktivt Uteliv. Öppna aktiviteten för lediga platser och villkor.</p>
   </div>
 </section>
@@ -115,30 +121,17 @@
 <section class="band band--loose" id="lokal" aria-labelledby="lokal-h">
   <div class="wrap split">
     <div><h2 id="lokal-h">Hyr stugan</h2><p class="split-note">Födelsedag, jubileum, föreningsträff eller möte. Ni kan ordna allt själva eller låta stugan hjälpa till med hela festen. En förfrågan reserverar inte datumet. Bokningen gäller efter bekräftelse.</p>
-      <div class="intro__cta"><a class="btn btn--blue" href="https://uppsala.aktivtuteliv.se/besok-oss/hyr-sunnerstastugan/">Lokalhyra och villkor</a></div></div>
-    <div class="body"><ul class="rows"><li><b>Plats</b><span>Cirka 60 gäster sitter bekvämt inomhus. Upp till 80 sittande kan gå med tätare möblering.</span></li><li><b>Utrustning</b><span>Kök, diskmaskin, kaffebryggare, tekokare och projektor. Städutrustning och förbrukningsartiklar till toaletterna ingår. Ljud, ljus och servis stäms av separat.</span></li><li><b>Ute</b><span>Uteplats med tarp under säsong. Tillgång och tider bekräftas i bokningen.</span></li><li><b>Mat och dryck</b><span>Fråga om fika, mat och porslin. Egen servering eller alkohol behöver klaras ut i förväg.</span></li></ul></div>
+      <div class="intro__cta"><a class="btn btn--blue" href="https://uppsala.aktivtuteliv.se/besok-oss/hyr-sunnerstastugan/">Lokalhyra och villkor</a><a class="btn btn--line" href="https://sunnerstastugan.se/kontakt/" rel="noopener">Skicka datum och antal</a></div>
+      <figure class="split-fig"><img src="../assets/img/uteplats-tarp-1200.webp" srcset="../assets/img/uteplats-tarp-640.webp 640w, ../assets/img/uteplats-tarp-1200.webp 1200w" sizes="(min-width: 960px) 30vw, 100vw" width="1200" height="900" alt="Bord och bänkar under tarpen vid Sunnerstastugan" loading="lazy" decoding="async"></figure></div>
+    <div class="body"><ul class="rows"><li><b>Plats</b><span>Cirka 60 gäster sitter bekvämt inomhus. Upp till 80 sittande kan gå med tätare möblering.</span></li><li><b>Utrustning</b><span>Kök, diskmaskin, kaffebryggare, tekokare och projektor. Städutrustning och förbrukningsartiklar till toaletterna ingår. Ljud, ljus och servis stäms av separat.</span></li><li><b>Ute</b><span>Uteplats med tarp under säsong. Tillgång och tider bekräftas i bokningen.</span></li><li><b>Mat och dryck</b><span>Fråga om fika, mat och porslin. Egen servering eller alkohol behöver klaras ut i förväg.</span></li><li><b>Grupper</b><span>Kickoff, skolbesök, möhippa eller föreningsdag. Börja med en aktivitet, samlas i stugan och avsluta i bastun. Pris, kapacitet och bemanning bekräftas i offerten. <a href="https://uppsala.aktivtuteliv.se/foretag-grupper/">Gruppaktiviteter hos Aktivt Uteliv</a></span></li></ul></div>
   </div>
 </section>
 
-<section class="promo promo--rev" id="grupper" aria-label="Grupper och grillkvällar">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Hela gruppens dag</h2><p style="margin-top:14px">Kickoff, skolbesök, möhippa eller föreningsdag. Börja med en aktivitet, samlas i stugan och avsluta i bastun.</p></div>
-        <ul class="panel-links"><li><a href="https://uppsala.aktivtuteliv.se/foretag-grupper/">Gropens Mästare, paddling, BIG SUP och MTB</a></li><li><a href="https://sunnerstastugan.se/kontakt/" rel="noopener">Skicka datum och antal</a></li></ul>
-        <p class="small-note">Pris, kapacitet och bemanning bekräftas i offerten för just er grupp.</p></div>
-    </div>
-    <div class="promo-tile promo-tile--img">
-      <img src="../assets/img/uteplats-tarp-1200.webp" srcset="../assets/img/uteplats-tarp-640.webp 640w, ../assets/img/uteplats-tarp-1200.webp 1200w" sizes="(min-width: 900px) 60vw, 100vw" width="1200" height="900" alt="Bord och bänkar under tarpen vid Sunnerstastugan" loading="lazy" decoding="async">
-      <div class="promo-tile__inner"><h2>Grillkvällar sommaren 2027</h2><p>Säsongen 2026 är slut. Nästa sommar satsar stugan större, med mat från grillen, vegetariskt och plats både inne och ute. Datum publiceras när de är klara.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="mosaic" id="asen" aria-labelledby="asen-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="asen-h">Utanför dörren</h2><a class="link" href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
-    <div class="mosaic__grid"><a class="tile tile--a reveal" href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener"><img src="../assets/img/lopning-800.webp" srcset="../assets/img/lopning-480.webp 480w, ../assets/img/lopning-800.webp 800w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="800" alt="Löpare på en skogsstig" loading="lazy" decoding="async"><span>Elljusspåret 3,4 km och natur- och kulturstigen 3 km</span></a><a class="tile tile--b reveal" href="https://uppsala.aktivtuteliv.se/mtb/"><img src="../assets/img/mtb-1024.webp" srcset="../assets/img/mtb-640.webp 640w, ../assets/img/mtb-1024.webp 1024w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Mountainbikecyklist på en stig i skogen" loading="lazy" decoding="async"><span>Markerad MTB-bana, cirka 3,5–4 km</span></a><a class="tile tile--c reveal" href="https://uppsala.aktivtuteliv.se/paddling/hyra/"><img src="../assets/img/kajak-1024.webp" srcset="../assets/img/kajak-640.webp 640w, ../assets/img/kajak-1024.webp 1024w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Kajak på blankt vatten" loading="lazy" decoding="async"><span>Paddla på Fyrisån och Ekoln</span></a><a class="tile tile--d reveal" href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener"><img src="../assets/img/sunnerstagropen-1200.webp" srcset="../assets/img/sunnerstagropen-640.webp 640w, ../assets/img/sunnerstagropen-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Morgondimma över Sunnerstagropen" loading="lazy" decoding="async"><span>Pulkabacken i Sunnerstagropen</span></a><a class="tile tile--e reveal" href="../sunnerstabacken/"><img src="../assets/img/alpint-barn-1200.webp" srcset="../assets/img/alpint-barn-640.webp 640w, ../assets/img/alpint-barn-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Barn som åker skidor i en liten backe" loading="lazy" decoding="async"><span>Sunnerstabacken</span></a><a class="tile tile--f reveal" href="https://uppsala.aktivtuteliv.se/langd/"><img src="../assets/img/langd-motion-1200.webp" srcset="../assets/img/langd-motion-640.webp 640w, ../assets/img/langd-motion-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="800" alt="Längdskidåkare i vinterlandskap" loading="lazy" decoding="async"><span>Längdspår när snön tillåter</span></a></div>
-    <p class="note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
+<section class="band band--soft" id="asen" aria-labelledby="asen-h">
+  <div class="wrap split">
+    <div><h2 id="asen-h">Utanför dörren</h2><p class="split-note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
+      <a class="link" href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
+    <div class="body"><ul class="rows rows--links"><li><a href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener"><b>Elljusspår och naturstig</b><span>Elljusspåret är 3,4 km, natur- och kulturstigen 3 km.</span></a></li><li><a href="https://uppsala.aktivtuteliv.se/mtb/"><b>MTB-bana</b><span>Markerad bana, cirka 3,5–4 km.</span></a></li><li><a href="https://uppsala.aktivtuteliv.se/paddling/hyra/"><b>Paddling</b><span>På Fyrisån och Ekoln.</span></a></li><li><a href="https://sunnerstastugan.se/sunnerstaasen/" rel="noopener"><b>Pulkabacke</b><span>I Sunnerstagropen.</span></a></li><li><a href="../sunnerstabacken/"><b>Sunnerstabacken</b><span>Tre backar och två liftar.</span></a></li><li><a href="https://uppsala.aktivtuteliv.se/langd/"><b>Längdspår</b><span>När snön tillåter.</span></a></li><li><a href="../aventyrsskogen/"><b>Äventyrsskogen</b><span>Höghöjdsbana och zipline. Smygpremiär planeras 2027.</span></a></li></ul></div>
   </div>
 </section>
 
@@ -162,10 +155,11 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-grid"><div><h2>Sunnerstastugan</h2><ul><li><span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunnerstastugan%2C%20Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a></li></ul></div><div><h2>I stugan</h2><ul><li><a href="#bastu">Bastu och omklädning</a></li><li><a href="#cafe">Café och våffelbuffé</a></li><li><a href="#lokal">Hyra stugan</a></li><li><a href="#grupper">Grupper</a></li></ul></div><div><h2>Kontakt</h2><ul><li><a href="tel:+4618108804">018-10 88 04</a></li><li><a href="mailto:uppsala@aktivtuteliv.se">uppsala@aktivtuteliv.se</a></li><li><a href="https://sunnerstastugan.se/kontakt/" rel="noopener">Skicka en fråga</a></li></ul></div><div><h2>Mer i Sunnersta</h2><ul><li><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv Uppsala</a></li><li><a href="../sunnerstabacken/">Sunnerstabacken</a></li><li><a href="../aventyrsskogen/">Äventyrsskogen</a></li><li><a href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Aktivitetskalender</a></li></ul></div></div>
+    <div class="foot-grid"><div><h2>Sunnerstastugan</h2><ul><li><span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunnerstastugan%2C%20Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a></li></ul></div><div><h2>I stugan</h2><ul><li><a href="#bastu">Bastu och omklädning</a></li><li><a href="#cafe">Café och våffelbuffé</a></li><li><a href="#lokal">Hyra stugan och grupper</a></li><li><a href="#asen">Utanför dörren</a></li></ul></div><div><h2>Kontakt</h2><ul><li><a href="tel:+4618108804">018-10 88 04</a></li><li><a href="mailto:uppsala@aktivtuteliv.se">uppsala@aktivtuteliv.se</a></li><li><a href="https://sunnerstastugan.se/kontakt/" rel="noopener">Skicka en fråga</a></li></ul></div><div><h2>Mer i Sunnersta</h2><ul><li><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv Uppsala</a></li><li><a href="../sunnerstabacken/">Sunnerstabacken</a></li><li><a href="../aventyrsskogen/">Äventyrsskogen</a></li><li><a href="https://upplevelse.aktivtuteliv.se/" rel="noopener">Aktivitetskalender</a></li></ul></div></div>
     <div class="foot-bottom"><span>Sunnerstastugan drivs av Aktivt Uteliv Uppsala. Öppettider och priser enligt sunnerstastugan.se 6 december 2026.</span></div>
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/sub.js" defer></script>
 </body>
 </html>

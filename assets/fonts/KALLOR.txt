@@ -1,0 +1,3 @@
+Typsnitten i den här mappen (latin, woff2) kommer från Fontsource 5.3.1 via cdn.jsdelivr.net.
+Archivo, Bricolage Grotesque, Fraunces och Lilita One är licensierade under SIL Open Font License 1.1:
+https://openfontlicense.org

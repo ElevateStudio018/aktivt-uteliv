@@ -7,12 +7,19 @@
 <meta name="description" content="Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.">
 <meta name="theme-color" content="#1d2a30">
 <link rel="canonical" href="https://sunnerstabacken.se/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Sunnerstabacken">
+<meta property="og:title" content="Sunnerstabacken | Läget, liftkort och skidhyra i Uppsala">
+<meta property="og:description" content="Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.">
+<meta property="og:url" content="https://sunnerstabacken.se/">
+<meta property="og:image" content="https://elevatestudio018.github.io/aktivt-uteliv/assets/media/sunnerstabacken-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["SkiResort", "TouristAttraction"], "name": "Sunnerstabacken", "alternateName": "Uppsala Alpina Center", "description": "Skidbacke för alpin skidåkning och snowboard i Sunnersta, Uppsala.", "url": "https://sunnerstabacken.se/", "address": {"@type": "PostalAddress", "streetAddress": "Dag Hammarskjölds väg 270", "postalCode": "756 52", "addressLocality": "Uppsala", "addressCountry": "SE"}, "geo": {"@type": "GeoCoordinates", "latitude": 59.792725, "longitude": 17.660317}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "När öppnar backen?", "acceptedAnswer": {"@type": "Answer", "text": "Målet är att öppna runt 25 december, men det är ett mål och inget löfte. Det krävs tillräckligt med kyla för att producera den snö som behövs."}}, {"@type": "Question", "name": "När kan snökanonerna starta?", "acceptedAnswer": {"@type": "Answer", "text": "Det krävs ihållande kyla dag och natt, med dagstemperaturer runt −5 till −6 °C. Snöproduktionen är mest effektiv vid cirka −12 till −18 °C."}}, {"@type": "Question", "name": "Varför är backen stängd fast det ligger natursnö?", "acceptedAnswer": {"@type": "Answer", "text": "Natursnö räcker sällan för det slitage som backen får. Det behövs en preparerad grund av konstsnö."}}, {"@type": "Question", "name": "Öppnar Barnbacken först?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, när väder och snöproduktion tillåter prioriteras Barnbacken."}}, {"@type": "Question", "name": "Hur köper jag liftkort?", "acceptedAnswer": {"@type": "Answer", "text": "Säsongskort köps via förköpsformuläret. Dag-, halvdags- och kvällskort säljs på plats i värmestugan vid Åsliften. Det finns ingen onlineförsäljning av dem."}}, {"@type": "Question", "name": "Kan jag hyra skidor och snowboard?", "acceptedAnswer": {"@type": "Answer", "text": "Aktivt Uteliv hyr ut alpinpaket och snowboards från Sunnerstastugan. Boka utrustning. Uppsala Slalomklubb hyr ut alpinskidor vid Åsliften, men inte snowboards."}}, {"@type": "Question", "name": "Passar backen nybörjare?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Barnbacken har knapplift och en lätt nedfart. En lektion är ett tryggt sätt att lära sig bromsa, svänga och åka lift."}}, {"@type": "Question", "name": "Finns det dricksvatten och toalett?", "acceptedAnswer": {"@type": "Answer", "text": "Vattnet i backens värmestuga går inte att dricka. Toaletter finns. Dricksvatten finns i Sunnerstastugan, som du passerar på väg till backen."}}, {"@type": "Question", "name": "Var åker man pulka?", "acceptedAnswer": {"@type": "Answer", "text": "I Gropbacken på andra sidan åsen, inte i de preparerade skidbackarna."}}, {"@type": "Question", "name": "Vem driver den här sidan?", "acceptedAnswer": {"@type": "Answer", "text": "Aktivt Uteliv publicerar sidan som en oberoende besöksguide. Uppsala kommun äger anläggningen och Uppsala Slalomklubb publicerar driftinformation och säljer liftkort."}}]}</script>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/sub.css">
 </head>
@@ -40,9 +47,7 @@
 
 <section class="hero hero--full hero--video" id="top">
   <img src="../assets/media/sunnerstabacken-poster.webp" sizes="100vw" width="1280" height="720" alt="Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan" fetchpriority="high">
-  <video autoplay muted loop playsinline preload="metadata" poster="../assets/media/sunnerstabacken-poster.webp" aria-hidden="true">
-    <source src="../assets/media/sunnerstabacken-hero.mp4" type="video/mp4">
-  </video>
+  <video muted loop playsinline preload="none" poster="../assets/media/sunnerstabacken-poster.webp" data-src="../assets/media/sunnerstabacken-hero.mp4" data-src-mobil="../assets/media/sunnerstabacken-hero-mobil.mp4" aria-hidden="true"></video>
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
     <h1 class="hero__title">Sunnerstabacken</h1>
@@ -86,7 +91,8 @@
           <dl class="planner__prices">
             <div><dt>Dagkort</dt><dd>240 kr</dd></div>
             <div><dt>Kvällskort</dt><dd>160 kr</dd></div>
-            <div><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+            <div data-until="2026-12-15"><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+            <div data-from="2026-12-16" hidden><dt>Säsongskort</dt><dd>1 350 kr</dd></div>
           </dl>
           <p class="planner__note">Vuxenpriser. Dag- och kvällskort säljs i värmestugan vid Åsliften.</p>
           <div class="planner__cta"><a class="btn btn--cream" href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">Köp säsongskort</a><a class="link" href="#liftkort">Alla priser</a></div>
@@ -103,7 +109,7 @@
     <div class="body">
       <table class="price"><caption class="sr-only">Liftkort i Sunnerstabacken</caption>
         <thead><tr><th scope="col">Kort</th><th scope="col">Vuxen</th><th scope="col">Ungdom och 65+</th></tr></thead>
-        <tbody><tr><th scope="row">Dagkort<small>Hela öppetdagen</small></th><td class="p">240 kr</td><td class="p">100 kr</td></tr><tr><th scope="row">Halvdag<small>13.00–16.00 på helger</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Kvällskort<small>17.00–21.15</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Säsongskort<small>Hela säsongen</small></th><td class="p">1 350 kr</td><td class="p">900 kr</td></tr><tr><th scope="row">Säsongskort i förköp<small>Till 15 december 2026</small></th><td class="p">945 kr</td><td class="p">630 kr</td></tr></tbody></table>
+        <tbody><tr><th scope="row">Dagkort<small>Hela öppetdagen</small></th><td class="p">240 kr</td><td class="p">100 kr</td></tr><tr><th scope="row">Halvdag<small>13.00–16.00 på helger</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Kvällskort<small>17.00–21.15</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Säsongskort<small>Hela säsongen</small></th><td class="p">1 350 kr</td><td class="p">900 kr</td></tr><tr data-until=2026-12-15><th scope="row">Säsongskort i förköp<small>Till 15 december 2026</small></th><td class="p">945 kr</td><td class="p">630 kr</td></tr></tbody></table>
       <p class="note">Vuxen: född 1963–2009. Ungdom och 65+: född 2010–2020 eller 1962 och tidigare. Barn födda 2021 eller senare behöver inget säsongskort. Priser enligt prisbesked 24 november 2026.</p>
     </div>
   </div>
@@ -195,5 +201,6 @@
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/sub.js" defer></script>
 </body>
 </html>
