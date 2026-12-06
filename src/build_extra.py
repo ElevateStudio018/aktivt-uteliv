@@ -160,8 +160,8 @@ SB_FAQ = [
     ("Var åker man pulka?", "I Gropbacken på andra sidan åsen, inte i de preparerade skidbackarna."),
     ("Vem driver den här sidan?", "Aktivt Uteliv publicerar sidan som en oberoende besöksguide. Uppsala kommun äger anläggningen och Uppsala Slalomklubb publicerar driftinformation och säljer liftkort."),
 ]
-SB_NAV = [("Läget", "#laget"), ("Liftkort", "#liftkort"), ("Hyra", "#hyra"), ("Lär dig åka", "#lar-dig"),
-          ("Föreningar", "#foreningar"), ("Hitta hit", "#hitta-hit"), ("Frågor", "#fragor")]
+SB_NAV = [("Läget", "#laget"), ("Liftkort", "#liftkort"), ("Hyra", "#hyra"), ("Skidskola", "#lar-dig"),
+          ("Hitta hit", "#hitta-hit"), ("Frågor", "#fragor")]
 
 
 def sunnerstabacken():
@@ -174,79 +174,83 @@ def sunnerstabacken():
     footer = foot([
         ("Sunnerstabacken", ["<span class=\"muted\">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span>",
                              '<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a>']),
-        ("I backen", ['<a href="#laget">Läget i backen</a>', '<a href="#liftkort">Liftkort</a>', '<a href="#lar-dig">Skidskolor</a>', '<a href="#boka">Boka backen</a>']),
+        ("I backen", ['<a href="#laget">Läget i backen</a>', '<a href="#liftkort">Liftkort</a>', '<a href="#lar-dig">Skidskolor</a>', '<a href="#hitta-hit">Hitta hit</a>']),
         ("Kontakt", [f'<a href="tel:{TEL}">{TEL_TXT}</a>', '<a href="mailto:info@sunnerstabacken.se">info@sunnerstabacken.se</a>',
                      '<a href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Facebook: Sunnerstabacken UAC</a>',
                      '<a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Instagram: Uppsala Crew</a>']),
         ("Mer i Sunnersta", [f'<a href="{AU}/">Aktivt Uteliv</a>', '<a href="../sunnerstastugan/">Sunnerstastugan: café och bastu</a>', '<a href="../aventyrsskogen/">Äventyrsskogen</a>']),
     ], '<span>En oberoende guide av Aktivt Uteliv Uppsala. Uppsala kommun äger anläggningen och Uppsala Slalomklubb säljer liftkort.</span>')
 
-    slopes = [("1", "Barnbacken", "Knapplift · lätt nedfart", "Stängd, väntar på mer snö", "off"),
-              ("2", "Stora backen", "Ankarlift", "Stängd, väntar på mer snö", "off"),
-              ("3", "Backe 3", "Medelsvår", "Stängd, väntar på mer snö", "off"),
-              ("P", "Hopp och park", "Byggs av Uppsala Crew", "Inte klar", "off"),
-              ("S", "Snöteamet", "Kanoner och pistmaskin", "Redo", "ok")]
-    status = "".join(f'''<div class="event status-row"><span class="event__date"><b>{n}</b><span>{"Backe" if n.isdigit() else "Område"}</span></span>
-  <span><span class="event__kicker">{k}</span><br><span class="event__title">{t}</span></span>
-  <span class="pill-st pill-st--{c}">{s}</span></div>''' for n, t, k, s, c in slopes)
+    slopes = [("Barnbacken", "Knapplift · lätt nedfart", "Stängd", "off"),
+              ("Stora backen", "Ankarlift", "Stängd", "off"),
+              ("Backe 3", "Medelsvår", "Stängd", "off"),
+              ("Hopp och park", "Byggs av Uppsala Crew", "Inte klar", "off")]
+    slope_rows = "".join(f'<li><span><b>{t}</b><small>{k}</small></span><span class="pill-st pill-st--{c}">{s}</span></li>' for t, k, s, c in slopes)
     lift = [("Dagkort", "240 kr", "100 kr", "Hela öppetdagen"), ("Halvdag", "160 kr", "70 kr", "13.00–16.00 på helger"),
-            ("Kvällskort", "160 kr", "70 kr", "17.00–21.15"), ("Säsongskort", "1 350 kr", "900 kr", "Hela säsongen")]
+            ("Kvällskort", "160 kr", "70 kr", "17.00–21.15"), ("Säsongskort", "1 350 kr", "900 kr", "Hela säsongen"),
+            ("Säsongskort i förköp", "945 kr", "630 kr", "Till 15 december 2026")]
     lift_rows = "".join(f'<tr><th scope="row">{a}<small>{d}</small></th><td class="p">{b}</td><td class="p">{c}</td></tr>' for a, b, c, d in lift)
-    mos = "".join(f'<a class="tile tile--{k} reveal" href="{u}">{au(r, n, w, a, s)}<span>{t}</span></a>' for k, n, w, a, t, u, s in [
-        ("a", "stugan-vinter", [640, 1024, 1672], "Snötäckt Sunnerstastugan med människor framför", "Sunnerstastugan: café, skidhyra och verkstad på väg till backen", f"{AU}/besok-oss/", "(min-width: 900px) 50vw, 100vw"),
-        ("b", "langd-motion", [640, 1200], "Längdskidåkare i vinterlandskap", "Längdspår runt åsen", f"{AU}/langd/", "(min-width: 900px) 25vw, 50vw"),
-        ("c", "stugan-detalj", [640, 1200], "Snö på en tallgren framför Sunnerstastugan", "Fika och värme i stugan", f"{AU}/cafe-sunnerstastugan/", "(min-width: 900px) 25vw, 50vw"),
-        ("d", "skidutrustning", [640, 1200], "Alpinskidor, hjälmar och stavar uppställda i snön", "Skidverkstad på samma adress", f"{AU}/verkstad/", "(min-width: 900px) 25vw, 50vw"),
-        ("e", "alpint-puder", [640, 960], "Skidåkare i nysnö", "Hyr för fjällresan också", f"{AU}/alpint/hyra/", "(min-width: 900px) 25vw, 50vw"),
-        ("f", "sunnerstagropen", [640, 1200], "Morgondimma över Sunnerstagropen", "Äventyrsskogen öppnar på åsen 2027", "../aventyrsskogen/", "(min-width: 900px) 50vw, 100vw")])
+    SB_KORT = "https://forms.gle/ArYrp7pCe2SXSxgp7"
+    SB_FB = "https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/"
 
     body = f'''
-<section class="hero hero--full" id="top">
-  {au(r, "alpint-sol", [640, 1080], "Skidåkare i solsken på en snösluttning", eager=True, w=1080, h=720)}
+<section class="hero hero--full hero--plan" id="top">
+  {au(r, "sb-backen", [768, 1672], "Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan", eager=True, w=1672, h=941)}
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
-    <h1 class="hero__title">Sunnerstabacken.</h1>
-    <a class="btn btn--cream" href="#laget">Se läget i backen</a>
+    <h1 class="hero__title">Sunnerstabacken</h1>
   </div>
 </section>
 
-<section class="intro">
+<section class="planner" id="laget" aria-label="Planera dagen i backen">
   <div class="wrap">
-    <div class="intro__grid">
-      <div>
-        {kicker("Stadsbacken söder om Uppsala")}
-        <h2 class="intro-h">Tre backar, två liftar och <span class="hl">kvällsljus.</span></h2>
-        <p class="intro__text">Sunnerstabacken ligger åtta kilometer från centrum, på åsen ovanför Ekoln. Här lär sig barn åka lift, här tränar klubbarna och här tar många en snabb kvällstur efter jobbet. Den här guiden samlar läget, priserna och vägen till utrustning och skidskola.</p>
-        <div class="intro__cta">{btn("#liftkort", "Liftkort och priser", "blue")}{btn(f"{AU}/alpint/hyra/", "Boka skidutrustning", "line")}</div>
+    <div class="planner__box" data-planner>
+      <div class="planner__tabs" role="tablist" aria-label="Välj del" hidden>
+        <button type="button" role="tab" aria-selected="true" aria-controls="pl-backar" id="pt-backar">Backarna</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pl-fakta" id="pt-fakta">Fakta</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pl-kort" id="pt-kort">Liftkort</button>
       </div>
-      <figure class="intro__media">
-        {au(r, "alpint-barn", [640, 1200], "Barn som åker skidor i en liten backe", "(min-width: 960px) 40vw, 100vw")}
-        <div class="hours-card">
-          <span class="hours-card__kicker">Ordinarie tider 2026/2027</span>
-          <dl><dt>Måndag–torsdag</dt><dd>17.00–21.15</dd><dt>Fredag</dt><dd>17.00–20.00</dd><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></dl>
-          <a href="#laget">Säsongen har inte startat</a>
+      <div class="planner__cols">
+        <div class="planner__col" id="pl-backar" aria-labelledby="pl-backar-h">
+          <h2 id="pl-backar-h">Vart vill du åka?</h2>
+          <ul class="planner__slopes">{slope_rows}</ul>
+          <p class="planner__note">Läget 27 november 2026. Målet är att öppna runt 25 december, med Barnbacken först.</p>
+          <a class="link" href="{SB_FB}" rel="noopener">Dagsfärsk status på Facebook</a>
         </div>
-      </figure>
+        <div class="planner__col" id="pl-fakta" aria-labelledby="pl-fakta-h">
+          <h2 id="pl-fakta-h">Fakta</h2>
+          <dl class="planner__facts">
+            <div><dt>Backar</dt><dd>3</dd></div>
+            <div><dt>Liftar</dt><dd>2</dd></div>
+            <div><dt>Natursnö</dt><dd>cirka 6 cm</dd></div>
+            <div><dt>Från centrum</dt><dd>8 km</dd></div>
+          </dl>
+          <dl class="planner__hours">
+            <div><dt>Måndag–torsdag</dt><dd>17.00–21.15</dd></div>
+            <div><dt>Fredag</dt><dd>17.00–20.00</dd></div>
+            <div><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></div>
+          </dl>
+          <p class="planner__note">Ordinarie tider när backen är öppen.</p>
+        </div>
+        <div class="planner__col planner__col--buy" id="pl-kort" aria-labelledby="pl-kort-h">
+          <h2 id="pl-kort-h">Köp liftkort</h2>
+          <dl class="planner__prices">
+            <div><dt>Dagkort</dt><dd>240 kr</dd></div>
+            <div><dt>Kvällskort</dt><dd>160 kr</dd></div>
+            <div><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+          </dl>
+          <p class="planner__note">Vuxenpriser. Dag- och kvällskort säljs i värmestugan vid Åsliften.</p>
+          <div class="planner__cta">{btn(SB_KORT, "Köp säsongskort", "cream", True)}<a class="link" href="#liftkort">Alla priser</a></div>
+        </div>
+      </div>
     </div>
-    <ul class="usp-strip">
-      <li><span class="n">3</span><strong>backar</strong><span>Barnbacken, Stora backen och backe 3</span></li>
-      <li><span class="n">2</span><strong>liftar</strong><span>En knapplift och en ankarlift</span></li>
-      <li><span class="n">8</span><strong>km från centrum</strong><span>Stadsbuss 8 till hållplatsen Sunnerstabacken</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="events" id="laget" aria-labelledby="laget-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="laget-h">Läget i backen</h2><a class="link" href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Dagsfärsk status på Facebook</a></div>
-    <div class="event-list">{status}</div>
-    <p class="note">Uppdaterat 27 november 2026 kl. 08.35. Natursnö cirka 6 cm, snödjup i backarna cirka 0 cm. Målet är att öppna runt 25 december, med Barnbacken först.</p>
   </div>
 </section>
 
 <section class="band band--loose" id="liftkort" aria-labelledby="lift-h">
   <div class="wrap split">
-    <div><h2 id="lift-h">Liftkort 2026/2027</h2><p class="split-note">Dag-, halvdags- och kvällskort köps i Uppsala Slalomklubbs värmestuga vid Åsliften. Spara kortet under hela besöket.</p></div>
+    <div><h2 id="lift-h">Liftkort 2026/2027</h2><p class="split-note">Säsongskort köps i förköp via formuläret. Dag-, halvdags- och kvällskort köps i Uppsala Slalomklubbs värmestuga vid Åsliften.</p>
+      <div class="intro__cta">{btn(SB_KORT, "Köp säsongskort", "blue", True)}</div></div>
     <div class="body">
       <table class="price"><caption class="sr-only">Liftkort i Sunnerstabacken</caption>
         <thead><tr><th scope="col">Kort</th><th scope="col">Vuxen</th><th scope="col">Ungdom och 65+</th></tr></thead>
@@ -256,33 +260,22 @@ def sunnerstabacken():
   </div>
 </section>
 
-<section class="promo" id="hyra" aria-label="Skidhyra och säsongskort">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--img">
-      {au(r, "skidutrustning", [640, 1200], "Alpinskidor, hjälmar och stavar uppställda i snön", "(min-width: 900px) 60vw, 100vw")}
-      <div class="promo-tile__inner"><h2>Hyr på vägen upp</h2><p>Aktivt Uteliv hyr ut kompletta alpinpaket, hjälmar och snowboards i Sunnerstastugan, med personlig utprovning och skidverkstad på samma adress.</p>{btn(f"{AU}/alpint/hyra/", "Boka skidor och snowboard")}</div>
+<section class="band band--loose" id="hyra" aria-labelledby="hyra-h">
+  <div class="wrap media-split">
+    <figure class="media-split__img">{au(r, "sb-hyra", [480, 960], "Alpinskidor, hjälmar och stavar uppställda i snön", "(min-width: 900px) 50vw, 100vw", 960, 639)}</figure>
+    <div class="media-split__body">
+      <h2 id="hyra-h">Hyr på vägen upp</h2>
+      <p>Aktivt Uteliv hyr ut kompletta alpinpaket, hjälmar och snowboards i Sunnerstastugan, som du passerar på väg till liften. Utrustningen provas ut på plats och skidverkstaden ligger på samma adress.</p>
+      <div class="intro__cta">{btn(f"{AU}/alpint/hyra/", "Boka skidor och snowboard", "blue")}</div>
+      <ul class="plain-links"><li><a class="link" href="{AU}/alpint/hyra/sasongshyra/">Säsongshyra av utrustning</a></li><li><a class="link" href="{AU}/verkstad/">Skidverkstad</a></li></ul>
     </div>
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Säsongskort i förköp</h2><p class="promo-price">945 kr<small>vuxen</small></p><p class="promo-price">630 kr<small>ungdom och 65+</small></p><p style="margin-top:10px">Förköpspriset gäller till 15 december 2026.</p></div>
-        <ul class="panel-links"><li><a href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">Köp säsongskort</a></li><li><a href="{AU}/alpint/hyra/sasongshyra/">Säsongshyra av utrustning</a></li><li><a href="{AU}/verkstad/">Skidverkstad</a></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band--soft" aria-labelledby="forsta-h">
-  <div class="wrap split">
-    <h2 id="forsta-h">Första kvällen i backen</h2>
-    <div class="body">{steps([
-        ("Kolla läget", "Se att rätt backe och lift har öppet just den dagen."),
-        ("Hämta utrustningen", "Förboka storlekar och hämta i Sunnerstastugan, som du passerar på väg till liften."),
-        ("Köp liftkort", "Dag-, halvdags- och kvällskort säljs i värmestugan vid Åsliften."),
-        ("Börja i Barnbacken", "Knappliften och den lätta nedfarten är rätt start. Bär hjälm och ta pauser.")])}</div>
   </div>
 </section>
 
 <section class="band band--loose" id="lar-dig" aria-labelledby="skola-h">
   <div class="wrap split">
-    <div><h2 id="skola-h">Lär dig åka</h2><p class="split-note">Tre arrangörer har kurser i backen. Kontrollerat 27 november 2026.</p></div>
+    <div><h2 id="skola-h">Skidskola</h2><p class="split-note">Tre arrangörer har kurser i backen.</p>
+      <figure class="split-fig">{au(r, "sb-skidskola", [480, 850], "Barnskidskola i Sunnerstabacken", "(min-width: 960px) 30vw, 100vw", 850, 478)}</figure></div>
     <div class="body">
       <ul class="offer">
         <li><span class="offer__who">Aktivt Uteliv</span><b>Helgkurs för barn 6–12 år</b><span class="offer__price">1 249 kr</span>
@@ -290,57 +283,42 @@ def sunnerstabacken():
         <li><span class="offer__who">Uppsala Slalomklubb</span><b>Slalomskola för barn upp till 12 år</b><span class="offer__price">700 kr</span>
           <p>För barn som kan åka lift och ta sig ner själva. Onsdagar 18.00–19.00 från januari 2027. Medlemskap 400 kr per person eller 600 kr per familj tillkommer. Hjälm och ryggskydd krävs.</p><a class="link" href="https://www.uslk.se/start/?ID=612066" rel="noopener">Till USLK</a></li>
         <li><span class="offer__who">Friluftsfrämjandet Uppsala</span><b>Skid- och snowboardskola</b><span class="offer__price">Medlemskap krävs</span>
-          <p>Undervisning i nivågrupper. Datum och priser för 2027 var inte publicerade vid kontrollen.</p><a class="link" href="https://www.friluftsframjandet.se/regioner/malardalen/lokalavdelningar/uppsala/var-verksamhet/alpin-med-skidskolor/" rel="noopener">Till Friluftsfrämjandet</a></li>
+          <p>Undervisning i nivågrupper. Datum och priser för 2027 var inte publicerade 27 november 2026.</p><a class="link" href="https://www.friluftsframjandet.se/regioner/malardalen/lokalavdelningar/uppsala/var-verksamhet/alpin-med-skidskolor/" rel="noopener">Till Friluftsfrämjandet</a></li>
       </ul>
       <p class="note">Snowboard och kurser för äldre barn och vuxna finns hos <a href="{AU}/alpint/kurser/">Aktivt Uteliv</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="promo promo--rev" id="foreningar" aria-label="Föreningar och historia">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Klubbarna i backen</h2><p style="margin-top:14px">Två föreningar håller liv i backen hela vintern.</p></div>
-        <ul class="panel-links"><li><a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Uppsala Crew IF: snowboard, freeski och park</a></li><li><a href="https://www.uslk.se/" rel="noopener">Uppsala Slalomklubb: alpin träning och tävling</a></li></ul>
-        <p class="small-note">Idéer om hopp och rails: Patrik, <a href="mailto:bostrom.patrik@gmail.com">bostrom.patrik@gmail.com</a>, <a href="tel:+46709597149">070-959 71 49</a>.</p></div>
-    </div>
-    <div class="promo-tile promo-tile--paper">
-      <div class="promo-tile__inner"><h2>Sedan 1950-talet</h2>
-        <ol class="timeline"><li><span class="when">1952</span><b>Skidkurser för barn</b>Friluftsfrämjandets kurser i Sunnersta finns dokumenterade.</li>
-          <li><span class="when">1957</span><b>Ljuset tänds</b>Belysning gör kvällsåkning möjlig.</li>
-          <li><span class="when">I dag</span><b>Kanoner och pistmaskin</b>Men öppningen kräver fortfarande kalla perioder.</li></ol></div>
-    </div>
-  </div>
-</section>
-
-<section class="mosaic" aria-labelledby="mos-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="mos-h">Runt backen</h2></div>
-    <div class="mosaic__grid">{mos}</div>
-  </div>
-</section>
-
-<section class="band band--loose" id="hitta-hit" aria-labelledby="hitta-h">
+<section class="band band--loose band--soft" id="hitta-hit" aria-labelledby="hitta-h">
   <div class="wrap split">
     <div><h2 id="hitta-h">Hitta hit</h2><p class="split-note">Dag Hammarskjölds väg 270, 756 52 Uppsala. Från Sunnerstastugan följer du gångvägen österut till liftområdet.</p>
       <div class="intro__cta">{btn("https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala", "Vägbeskrivning", "blue", True)}</div></div>
     <div class="body">{rows([
         ("Bil", "Stor parkering vid infarten från Dag Hammarskjölds väg och en mindre närmare Sunnerstastugan. Följ den skyltade tidsgränsen."),
         ("Buss", "Stadsbuss 8 stannar vid hållplatsen Sunnerstabacken nära infarten. Se aktuella avgångar hos UL."),
-        ("Tillgänglighet", "Parkering för rörelsehindrade enligt Destination Uppsala."),
-        ("Värmestuga", "Värmestuga och toaletter vid Åsliften. Vattnet där går inte att dricka.")])}</div>
+        ("Värmestuga", "Värmestuga och toaletter vid Åsliften. Vattnet där går inte att dricka, dricksvatten finns i Sunnerstastugan."),
+        ("Boka hela backen", 'Uppsala kommuns bokningsservice: <a href="mailto:bokning@uppsala.se">bokning@uppsala.se</a> eller <a href="tel:+46187271390">018-727 13 90</a>, måndag–fredag 09.00–12.00.')])}</div>
   </div>
 </section>
 
-<section class="band band--soft" id="boka" aria-labelledby="boka-h">
-  <div class="wrap split">
-    <div><h2 id="boka-h">Boka hela backen</h2><p class="split-note">Bokning av liften eller anläggningen sköts av Uppsala kommuns bokningsservice, skilt från liftkort och skidhyra.</p></div>
-    <div class="body contact-big"><a href="mailto:bokning@uppsala.se">bokning@uppsala.se</a><a href="tel:+46187271390">018-727 13 90</a><span class="note">Telefon måndag–fredag 09.00–12.00. Skriv helst först.</span></div>
-  </div>
-</section>
-
-{faq(SB_FAQ, "Snabba svar före besöket.", "Tider, dricksvatten och snöproduktion enligt försäsongsmötet 23 november 2026.", f'<a class="link" href="tel:{TEL}">Frågor om hyra och skidskola: {TEL_TXT}</a>')}
+{faq(SB_FAQ, "Frågor och svar", "Tider, dricksvatten och snöproduktion enligt försäsongsmötet 23 november 2026.", f'<a class="link" href="tel:{TEL}">Frågor om hyra och skidskola: {TEL_TXT}</a>')}
 {cta_band("Snart åker vi.", "Boka utrustningen i förväg, så står den klar när backen öppnar.", btn(f"{AU}/alpint/hyra/", "Boka skidutrustning", "white") + btn(f"{AU}/alpint/kurser/", "Se skidkurser", "cream"))}
+<script>
+(function () {{
+  var box = document.querySelector("[data-planner]"); if (!box) return;
+  var tabs = box.querySelectorAll("[role=tab]"), bar = box.querySelector(".planner__tabs");
+  bar.hidden = false; box.classList.add("is-tabbed");
+  function pick(t) {{
+    tabs.forEach(function (x) {{
+      var on = x === t; x.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(x.getAttribute("aria-controls")).classList.toggle("is-on", on);
+    }});
+  }}
+  tabs.forEach(function (t) {{ t.addEventListener("click", function () {{ pick(t); }}); }});
+  pick(tabs[0]);
+}})();
+</script>
 '''
     write("sunnerstabacken", doc("vinter", r, "Sunnerstabacken | Läget, liftkort och skidhyra i Uppsala",
                                  "Läget i backen, öppettider, liftkort, skidhyra och skidskolor i Sunnerstabacken, åtta kilometer söder om Uppsala centrum.",
@@ -736,11 +714,6 @@ def sunnerstastugan():
         </div>
       </figure>
     </div>
-    <ul class="usp-strip">
-      <li><span class="n">2</span><strong>bastur</strong><span>Med dusch och omklädning i anslutning</span></li>
-      <li><span class="n">60</span><strong>gäster</strong><span>Sitter bekvämt i lokalen, upp till 80 med tätare möblering</span></li>
-      <li><span class="n">3,4</span><strong>km elljusspår</strong><span>Börjar utanför dörren</span></li>
-    </ul>
   </div>
 </section>
 
@@ -821,17 +794,6 @@ def sunnerstastugan():
     <div class="sec-head"><h2 id="asen-h">Utanför dörren</h2><a class="link" href="{SS_ORIG}/sunnerstaasen/" rel="noopener">Leder och mål på åsen</a></div>
     <div class="mosaic__grid">{mos}</div>
     <p class="note">Mulleriket, motorikstationer och öppna ytor för barnen. Längre bort: Lunsentorpet, cirka fyra kilometer från Sunnersta, och Upplandsleden. Kontrollera alltid aktuellt läge och underlag.</p>
-  </div>
-</section>
-
-<section class="band band--soft" aria-labelledby="ar-h">
-  <div class="wrap split">
-    <h2 id="ar-h">Året runt</h2>
-    <div class="body"><ol class="timeline">
-      <li><span class="when">Vår</span><b>Längs Fyrisån</b>Promenader, löpning och fågelliv. Vänta med MTB tills underlaget är redo.</li>
-      <li><span class="when">Sommar</span><b>Vatten och grill</b>Paddling, bad, MTB, vandring och kvällar vid stugan.</li>
-      <li><span class="when">Höst</span><b>Skog och bastu</b>Färger, skogspromenader och en varm avslutning.</li>
-      <li><span class="when">Vinter</span><b>Backe och spår</b>Sunnerstabacken, längdspår och pulka när snön tillåter.</li></ol></div>
   </div>
 </section>
 

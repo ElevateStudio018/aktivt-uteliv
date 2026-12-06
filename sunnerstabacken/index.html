@@ -23,106 +23,100 @@
     <a class="wordmark" href="#top">Sunnerstabacken</a>
     <div class="hdr-right"><a class="icon-btn" href="tel:+4618108804" aria-label="Ring 018-10 88 04"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span class="lbl">Skidhyra 018-10 88 04</span></a></div>
   </div>
-  <nav class="nav-cats" aria-label="Sidans delar"><a href="#laget">Läget</a><a href="#liftkort">Liftkort</a><a href="#hyra">Hyra</a><a href="#lar-dig">Lär dig åka</a><a href="#foreningar">Föreningar</a><a href="#hitta-hit">Hitta hit</a><a href="#fragor">Frågor</a></nav>
+  <nav class="nav-cats" aria-label="Sidans delar"><a href="#laget">Läget</a><a href="#liftkort">Liftkort</a><a href="#hyra">Hyra</a><a href="#lar-dig">Skidskola</a><a href="#hitta-hit">Hitta hit</a><a href="#fragor">Frågor</a></nav>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__scrim" data-close-menu></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Meny">
     <div class="drawer__top"><span class="wordmark wordmark--sm">Sunnerstabacken</span><button class="icon-btn" type="button" aria-label="Stäng menyn" data-close-menu><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-    <nav aria-label="Huvudmeny"><div class="cats"><a href="#laget">Läget</a><a href="#liftkort">Liftkort</a><a href="#hyra">Hyra</a><a href="#lar-dig">Lär dig åka</a><a href="#foreningar">Föreningar</a><a href="#hitta-hit">Hitta hit</a><a href="#fragor">Frågor</a></div></nav>
+    <nav aria-label="Huvudmeny"><div class="cats"><a href="#laget">Läget</a><a href="#liftkort">Liftkort</a><a href="#hyra">Hyra</a><a href="#lar-dig">Skidskola</a><a href="#hitta-hit">Hitta hit</a><a href="#fragor">Frågor</a></div></nav>
     <div class="drawer__contact"><span>Skidhyra och skidskola</span><a href="tel:+4618108804">018-10 88 04</a><a href="mailto:info@sunnerstabacken.se">info@sunnerstabacken.se</a></div>
   </div>
 </div>
 <main id="main">
 
-<section class="hero hero--full" id="top">
-  <img src="../assets/img/alpint-sol-1080.webp" srcset="../assets/img/alpint-sol-640.webp 640w, ../assets/img/alpint-sol-1080.webp 1080w" sizes="100vw" width="1080" height="720" alt="Skidåkare i solsken på en snösluttning" fetchpriority="high">
+<section class="hero hero--full hero--plan" id="top">
+  <img src="../assets/img/sb-backen-1672.webp" srcset="../assets/img/sb-backen-768.webp 768w, ../assets/img/sb-backen-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="Sunnerstabacken en solig vinterdag, med nedfarten, liften och värmestugan" fetchpriority="high">
   <div class="wrap hero__inner">
     <p class="kicker">Sunnerstaåsen · Uppsala</p>
-    <h1 class="hero__title">Sunnerstabacken.</h1>
-    <a class="btn btn--cream" href="#laget">Se läget i backen</a>
+    <h1 class="hero__title">Sunnerstabacken</h1>
   </div>
 </section>
 
-<section class="intro">
+<section class="planner" id="laget" aria-label="Planera dagen i backen">
   <div class="wrap">
-    <div class="intro__grid">
-      <div>
-        <p class="kicker">Stadsbacken söder om Uppsala</p>
-        <h2 class="intro-h">Tre backar, två liftar och <span class="hl">kvällsljus.</span></h2>
-        <p class="intro__text">Sunnerstabacken ligger åtta kilometer från centrum, på åsen ovanför Ekoln. Här lär sig barn åka lift, här tränar klubbarna och här tar många en snabb kvällstur efter jobbet. Den här guiden samlar läget, priserna och vägen till utrustning och skidskola.</p>
-        <div class="intro__cta"><a class="btn btn--blue" href="#liftkort">Liftkort och priser</a><a class="btn btn--line" href="https://uppsala.aktivtuteliv.se/alpint/hyra/">Boka skidutrustning</a></div>
+    <div class="planner__box" data-planner>
+      <div class="planner__tabs" role="tablist" aria-label="Välj del" hidden>
+        <button type="button" role="tab" aria-selected="true" aria-controls="pl-backar" id="pt-backar">Backarna</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pl-fakta" id="pt-fakta">Fakta</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pl-kort" id="pt-kort">Liftkort</button>
       </div>
-      <figure class="intro__media">
-        <img src="../assets/img/alpint-barn-1200.webp" srcset="../assets/img/alpint-barn-640.webp 640w, ../assets/img/alpint-barn-1200.webp 1200w" sizes="(min-width: 960px) 40vw, 100vw" width="1200" height="800" alt="Barn som åker skidor i en liten backe" loading="lazy" decoding="async">
-        <div class="hours-card">
-          <span class="hours-card__kicker">Ordinarie tider 2026/2027</span>
-          <dl><dt>Måndag–torsdag</dt><dd>17.00–21.15</dd><dt>Fredag</dt><dd>17.00–20.00</dd><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></dl>
-          <a href="#laget">Säsongen har inte startat</a>
+      <div class="planner__cols">
+        <div class="planner__col" id="pl-backar" aria-labelledby="pl-backar-h">
+          <h2 id="pl-backar-h">Vart vill du åka?</h2>
+          <ul class="planner__slopes"><li><span><b>Barnbacken</b><small>Knapplift · lätt nedfart</small></span><span class="pill-st pill-st--off">Stängd</span></li><li><span><b>Stora backen</b><small>Ankarlift</small></span><span class="pill-st pill-st--off">Stängd</span></li><li><span><b>Backe 3</b><small>Medelsvår</small></span><span class="pill-st pill-st--off">Stängd</span></li><li><span><b>Hopp och park</b><small>Byggs av Uppsala Crew</small></span><span class="pill-st pill-st--off">Inte klar</span></li></ul>
+          <p class="planner__note">Läget 27 november 2026. Målet är att öppna runt 25 december, med Barnbacken först.</p>
+          <a class="link" href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Dagsfärsk status på Facebook</a>
         </div>
-      </figure>
+        <div class="planner__col" id="pl-fakta" aria-labelledby="pl-fakta-h">
+          <h2 id="pl-fakta-h">Fakta</h2>
+          <dl class="planner__facts">
+            <div><dt>Backar</dt><dd>3</dd></div>
+            <div><dt>Liftar</dt><dd>2</dd></div>
+            <div><dt>Natursnö</dt><dd>cirka 6 cm</dd></div>
+            <div><dt>Från centrum</dt><dd>8 km</dd></div>
+          </dl>
+          <dl class="planner__hours">
+            <div><dt>Måndag–torsdag</dt><dd>17.00–21.15</dd></div>
+            <div><dt>Fredag</dt><dd>17.00–20.00</dd></div>
+            <div><dt>Lördag–söndag</dt><dd>10.00–16.00</dd></div>
+          </dl>
+          <p class="planner__note">Ordinarie tider när backen är öppen.</p>
+        </div>
+        <div class="planner__col planner__col--buy" id="pl-kort" aria-labelledby="pl-kort-h">
+          <h2 id="pl-kort-h">Köp liftkort</h2>
+          <dl class="planner__prices">
+            <div><dt>Dagkort</dt><dd>240 kr</dd></div>
+            <div><dt>Kvällskort</dt><dd>160 kr</dd></div>
+            <div><dt>Säsongskort i förköp<small>till 15 december</small></dt><dd>945 kr</dd></div>
+          </dl>
+          <p class="planner__note">Vuxenpriser. Dag- och kvällskort säljs i värmestugan vid Åsliften.</p>
+          <div class="planner__cta"><a class="btn btn--cream" href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">Köp säsongskort</a><a class="link" href="#liftkort">Alla priser</a></div>
+        </div>
+      </div>
     </div>
-    <ul class="usp-strip">
-      <li><span class="n">3</span><strong>backar</strong><span>Barnbacken, Stora backen och backe 3</span></li>
-      <li><span class="n">2</span><strong>liftar</strong><span>En knapplift och en ankarlift</span></li>
-      <li><span class="n">8</span><strong>km från centrum</strong><span>Stadsbuss 8 till hållplatsen Sunnerstabacken</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="events" id="laget" aria-labelledby="laget-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="laget-h">Läget i backen</h2><a class="link" href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Dagsfärsk status på Facebook</a></div>
-    <div class="event-list"><div class="event status-row"><span class="event__date"><b>1</b><span>Backe</span></span>
-  <span><span class="event__kicker">Knapplift · lätt nedfart</span><br><span class="event__title">Barnbacken</span></span>
-  <span class="pill-st pill-st--off">Stängd, väntar på mer snö</span></div><div class="event status-row"><span class="event__date"><b>2</b><span>Backe</span></span>
-  <span><span class="event__kicker">Ankarlift</span><br><span class="event__title">Stora backen</span></span>
-  <span class="pill-st pill-st--off">Stängd, väntar på mer snö</span></div><div class="event status-row"><span class="event__date"><b>3</b><span>Backe</span></span>
-  <span><span class="event__kicker">Medelsvår</span><br><span class="event__title">Backe 3</span></span>
-  <span class="pill-st pill-st--off">Stängd, väntar på mer snö</span></div><div class="event status-row"><span class="event__date"><b>P</b><span>Område</span></span>
-  <span><span class="event__kicker">Byggs av Uppsala Crew</span><br><span class="event__title">Hopp och park</span></span>
-  <span class="pill-st pill-st--off">Inte klar</span></div><div class="event status-row"><span class="event__date"><b>S</b><span>Område</span></span>
-  <span><span class="event__kicker">Kanoner och pistmaskin</span><br><span class="event__title">Snöteamet</span></span>
-  <span class="pill-st pill-st--ok">Redo</span></div></div>
-    <p class="note">Uppdaterat 27 november 2026 kl. 08.35. Natursnö cirka 6 cm, snödjup i backarna cirka 0 cm. Målet är att öppna runt 25 december, med Barnbacken först.</p>
   </div>
 </section>
 
 <section class="band band--loose" id="liftkort" aria-labelledby="lift-h">
   <div class="wrap split">
-    <div><h2 id="lift-h">Liftkort 2026/2027</h2><p class="split-note">Dag-, halvdags- och kvällskort köps i Uppsala Slalomklubbs värmestuga vid Åsliften. Spara kortet under hela besöket.</p></div>
+    <div><h2 id="lift-h">Liftkort 2026/2027</h2><p class="split-note">Säsongskort köps i förköp via formuläret. Dag-, halvdags- och kvällskort köps i Uppsala Slalomklubbs värmestuga vid Åsliften.</p>
+      <div class="intro__cta"><a class="btn btn--blue" href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">Köp säsongskort</a></div></div>
     <div class="body">
       <table class="price"><caption class="sr-only">Liftkort i Sunnerstabacken</caption>
         <thead><tr><th scope="col">Kort</th><th scope="col">Vuxen</th><th scope="col">Ungdom och 65+</th></tr></thead>
-        <tbody><tr><th scope="row">Dagkort<small>Hela öppetdagen</small></th><td class="p">240 kr</td><td class="p">100 kr</td></tr><tr><th scope="row">Halvdag<small>13.00–16.00 på helger</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Kvällskort<small>17.00–21.15</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Säsongskort<small>Hela säsongen</small></th><td class="p">1 350 kr</td><td class="p">900 kr</td></tr></tbody></table>
+        <tbody><tr><th scope="row">Dagkort<small>Hela öppetdagen</small></th><td class="p">240 kr</td><td class="p">100 kr</td></tr><tr><th scope="row">Halvdag<small>13.00–16.00 på helger</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Kvällskort<small>17.00–21.15</small></th><td class="p">160 kr</td><td class="p">70 kr</td></tr><tr><th scope="row">Säsongskort<small>Hela säsongen</small></th><td class="p">1 350 kr</td><td class="p">900 kr</td></tr><tr><th scope="row">Säsongskort i förköp<small>Till 15 december 2026</small></th><td class="p">945 kr</td><td class="p">630 kr</td></tr></tbody></table>
       <p class="note">Vuxen: född 1963–2009. Ungdom och 65+: född 2010–2020 eller 1962 och tidigare. Barn födda 2021 eller senare behöver inget säsongskort. Priser enligt prisbesked 24 november 2026.</p>
     </div>
   </div>
 </section>
 
-<section class="promo" id="hyra" aria-label="Skidhyra och säsongskort">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--img">
-      <img src="../assets/img/skidutrustning-1200.webp" srcset="../assets/img/skidutrustning-640.webp 640w, ../assets/img/skidutrustning-1200.webp 1200w" sizes="(min-width: 900px) 60vw, 100vw" width="1200" height="800" alt="Alpinskidor, hjälmar och stavar uppställda i snön" loading="lazy" decoding="async">
-      <div class="promo-tile__inner"><h2>Hyr på vägen upp</h2><p>Aktivt Uteliv hyr ut kompletta alpinpaket, hjälmar och snowboards i Sunnerstastugan, med personlig utprovning och skidverkstad på samma adress.</p><a class="btn btn--cream" href="https://uppsala.aktivtuteliv.se/alpint/hyra/">Boka skidor och snowboard</a></div>
+<section class="band band--loose" id="hyra" aria-labelledby="hyra-h">
+  <div class="wrap media-split">
+    <figure class="media-split__img"><img src="../assets/img/sb-hyra-960.webp" srcset="../assets/img/sb-hyra-480.webp 480w, ../assets/img/sb-hyra-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw" width="960" height="639" alt="Alpinskidor, hjälmar och stavar uppställda i snön" loading="lazy" decoding="async"></figure>
+    <div class="media-split__body">
+      <h2 id="hyra-h">Hyr på vägen upp</h2>
+      <p>Aktivt Uteliv hyr ut kompletta alpinpaket, hjälmar och snowboards i Sunnerstastugan, som du passerar på väg till liften. Utrustningen provas ut på plats och skidverkstaden ligger på samma adress.</p>
+      <div class="intro__cta"><a class="btn btn--blue" href="https://uppsala.aktivtuteliv.se/alpint/hyra/">Boka skidor och snowboard</a></div>
+      <ul class="plain-links"><li><a class="link" href="https://uppsala.aktivtuteliv.se/alpint/hyra/sasongshyra/">Säsongshyra av utrustning</a></li><li><a class="link" href="https://uppsala.aktivtuteliv.se/verkstad/">Skidverkstad</a></li></ul>
     </div>
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Säsongskort i förköp</h2><p class="promo-price">945 kr<small>vuxen</small></p><p class="promo-price">630 kr<small>ungdom och 65+</small></p><p style="margin-top:10px">Förköpspriset gäller till 15 december 2026.</p></div>
-        <ul class="panel-links"><li><a href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">Köp säsongskort</a></li><li><a href="https://uppsala.aktivtuteliv.se/alpint/hyra/sasongshyra/">Säsongshyra av utrustning</a></li><li><a href="https://uppsala.aktivtuteliv.se/verkstad/">Skidverkstad</a></li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band--soft" aria-labelledby="forsta-h">
-  <div class="wrap split">
-    <h2 id="forsta-h">Första kvällen i backen</h2>
-    <div class="body"><ol class="steps"><li><div><b>Kolla läget</b>Se att rätt backe och lift har öppet just den dagen.</div></li><li><div><b>Hämta utrustningen</b>Förboka storlekar och hämta i Sunnerstastugan, som du passerar på väg till liften.</div></li><li><div><b>Köp liftkort</b>Dag-, halvdags- och kvällskort säljs i värmestugan vid Åsliften.</div></li><li><div><b>Börja i Barnbacken</b>Knappliften och den lätta nedfarten är rätt start. Bär hjälm och ta pauser.</div></li></ol></div>
   </div>
 </section>
 
 <section class="band band--loose" id="lar-dig" aria-labelledby="skola-h">
   <div class="wrap split">
-    <div><h2 id="skola-h">Lär dig åka</h2><p class="split-note">Tre arrangörer har kurser i backen. Kontrollerat 27 november 2026.</p></div>
+    <div><h2 id="skola-h">Skidskola</h2><p class="split-note">Tre arrangörer har kurser i backen.</p>
+      <figure class="split-fig"><img src="../assets/img/sb-skidskola-850.webp" srcset="../assets/img/sb-skidskola-480.webp 480w, ../assets/img/sb-skidskola-850.webp 850w" sizes="(min-width: 960px) 30vw, 100vw" width="850" height="478" alt="Barnskidskola i Sunnerstabacken" loading="lazy" decoding="async"></figure></div>
     <div class="body">
       <ul class="offer">
         <li><span class="offer__who">Aktivt Uteliv</span><b>Helgkurs för barn 6–12 år</b><span class="offer__price">1 249 kr</span>
@@ -130,63 +124,48 @@
         <li><span class="offer__who">Uppsala Slalomklubb</span><b>Slalomskola för barn upp till 12 år</b><span class="offer__price">700 kr</span>
           <p>För barn som kan åka lift och ta sig ner själva. Onsdagar 18.00–19.00 från januari 2027. Medlemskap 400 kr per person eller 600 kr per familj tillkommer. Hjälm och ryggskydd krävs.</p><a class="link" href="https://www.uslk.se/start/?ID=612066" rel="noopener">Till USLK</a></li>
         <li><span class="offer__who">Friluftsfrämjandet Uppsala</span><b>Skid- och snowboardskola</b><span class="offer__price">Medlemskap krävs</span>
-          <p>Undervisning i nivågrupper. Datum och priser för 2027 var inte publicerade vid kontrollen.</p><a class="link" href="https://www.friluftsframjandet.se/regioner/malardalen/lokalavdelningar/uppsala/var-verksamhet/alpin-med-skidskolor/" rel="noopener">Till Friluftsfrämjandet</a></li>
+          <p>Undervisning i nivågrupper. Datum och priser för 2027 var inte publicerade 27 november 2026.</p><a class="link" href="https://www.friluftsframjandet.se/regioner/malardalen/lokalavdelningar/uppsala/var-verksamhet/alpin-med-skidskolor/" rel="noopener">Till Friluftsfrämjandet</a></li>
       </ul>
       <p class="note">Snowboard och kurser för äldre barn och vuxna finns hos <a href="https://uppsala.aktivtuteliv.se/alpint/kurser/">Aktivt Uteliv</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="promo promo--rev" id="foreningar" aria-label="Föreningar och historia">
-  <div class="wrap promo__grid">
-    <div class="promo-tile promo-tile--blue on-dark">
-      <div class="promo-tile__inner"><div><h2>Klubbarna i backen</h2><p style="margin-top:14px">Två föreningar håller liv i backen hela vintern.</p></div>
-        <ul class="panel-links"><li><a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Uppsala Crew IF: snowboard, freeski och park</a></li><li><a href="https://www.uslk.se/" rel="noopener">Uppsala Slalomklubb: alpin träning och tävling</a></li></ul>
-        <p class="small-note">Idéer om hopp och rails: Patrik, <a href="mailto:bostrom.patrik@gmail.com">bostrom.patrik@gmail.com</a>, <a href="tel:+46709597149">070-959 71 49</a>.</p></div>
-    </div>
-    <div class="promo-tile promo-tile--paper">
-      <div class="promo-tile__inner"><h2>Sedan 1950-talet</h2>
-        <ol class="timeline"><li><span class="when">1952</span><b>Skidkurser för barn</b>Friluftsfrämjandets kurser i Sunnersta finns dokumenterade.</li>
-          <li><span class="when">1957</span><b>Ljuset tänds</b>Belysning gör kvällsåkning möjlig.</li>
-          <li><span class="when">I dag</span><b>Kanoner och pistmaskin</b>Men öppningen kräver fortfarande kalla perioder.</li></ol></div>
-    </div>
-  </div>
-</section>
-
-<section class="mosaic" aria-labelledby="mos-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="mos-h">Runt backen</h2></div>
-    <div class="mosaic__grid"><a class="tile tile--a reveal" href="https://uppsala.aktivtuteliv.se/besok-oss/"><img src="../assets/img/stugan-vinter-1672.webp" srcset="../assets/img/stugan-vinter-640.webp 640w, ../assets/img/stugan-vinter-1024.webp 1024w, ../assets/img/stugan-vinter-1672.webp 1672w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="800" alt="Snötäckt Sunnerstastugan med människor framför" loading="lazy" decoding="async"><span>Sunnerstastugan: café, skidhyra och verkstad på väg till backen</span></a><a class="tile tile--b reveal" href="https://uppsala.aktivtuteliv.se/langd/"><img src="../assets/img/langd-motion-1200.webp" srcset="../assets/img/langd-motion-640.webp 640w, ../assets/img/langd-motion-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Längdskidåkare i vinterlandskap" loading="lazy" decoding="async"><span>Längdspår runt åsen</span></a><a class="tile tile--c reveal" href="https://uppsala.aktivtuteliv.se/cafe-sunnerstastugan/"><img src="../assets/img/stugan-detalj-1200.webp" srcset="../assets/img/stugan-detalj-640.webp 640w, ../assets/img/stugan-detalj-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Snö på en tallgren framför Sunnerstastugan" loading="lazy" decoding="async"><span>Fika och värme i stugan</span></a><a class="tile tile--d reveal" href="https://uppsala.aktivtuteliv.se/verkstad/"><img src="../assets/img/skidutrustning-1200.webp" srcset="../assets/img/skidutrustning-640.webp 640w, ../assets/img/skidutrustning-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Alpinskidor, hjälmar och stavar uppställda i snön" loading="lazy" decoding="async"><span>Skidverkstad på samma adress</span></a><a class="tile tile--e reveal" href="https://uppsala.aktivtuteliv.se/alpint/hyra/"><img src="../assets/img/alpint-puder-960.webp" srcset="../assets/img/alpint-puder-640.webp 640w, ../assets/img/alpint-puder-960.webp 960w" sizes="(min-width: 900px) 25vw, 50vw" width="1200" height="800" alt="Skidåkare i nysnö" loading="lazy" decoding="async"><span>Hyr för fjällresan också</span></a><a class="tile tile--f reveal" href="../aventyrsskogen/"><img src="../assets/img/sunnerstagropen-1200.webp" srcset="../assets/img/sunnerstagropen-640.webp 640w, ../assets/img/sunnerstagropen-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="800" alt="Morgondimma över Sunnerstagropen" loading="lazy" decoding="async"><span>Äventyrsskogen öppnar på åsen 2027</span></a></div>
-  </div>
-</section>
-
-<section class="band band--loose" id="hitta-hit" aria-labelledby="hitta-h">
+<section class="band band--loose band--soft" id="hitta-hit" aria-labelledby="hitta-h">
   <div class="wrap split">
     <div><h2 id="hitta-h">Hitta hit</h2><p class="split-note">Dag Hammarskjölds väg 270, 756 52 Uppsala. Från Sunnerstastugan följer du gångvägen österut till liftområdet.</p>
       <div class="intro__cta"><a class="btn btn--blue" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a></div></div>
-    <div class="body"><ul class="rows"><li><b>Bil</b><span>Stor parkering vid infarten från Dag Hammarskjölds väg och en mindre närmare Sunnerstastugan. Följ den skyltade tidsgränsen.</span></li><li><b>Buss</b><span>Stadsbuss 8 stannar vid hållplatsen Sunnerstabacken nära infarten. Se aktuella avgångar hos UL.</span></li><li><b>Tillgänglighet</b><span>Parkering för rörelsehindrade enligt Destination Uppsala.</span></li><li><b>Värmestuga</b><span>Värmestuga och toaletter vid Åsliften. Vattnet där går inte att dricka.</span></li></ul></div>
-  </div>
-</section>
-
-<section class="band band--soft" id="boka" aria-labelledby="boka-h">
-  <div class="wrap split">
-    <div><h2 id="boka-h">Boka hela backen</h2><p class="split-note">Bokning av liften eller anläggningen sköts av Uppsala kommuns bokningsservice, skilt från liftkort och skidhyra.</p></div>
-    <div class="body contact-big"><a href="mailto:bokning@uppsala.se">bokning@uppsala.se</a><a href="tel:+46187271390">018-727 13 90</a><span class="note">Telefon måndag–fredag 09.00–12.00. Skriv helst först.</span></div>
+    <div class="body"><ul class="rows"><li><b>Bil</b><span>Stor parkering vid infarten från Dag Hammarskjölds väg och en mindre närmare Sunnerstastugan. Följ den skyltade tidsgränsen.</span></li><li><b>Buss</b><span>Stadsbuss 8 stannar vid hållplatsen Sunnerstabacken nära infarten. Se aktuella avgångar hos UL.</span></li><li><b>Värmestuga</b><span>Värmestuga och toaletter vid Åsliften. Vattnet där går inte att dricka, dricksvatten finns i Sunnerstastugan.</span></li><li><b>Boka hela backen</b><span>Uppsala kommuns bokningsservice: <a href="mailto:bokning@uppsala.se">bokning@uppsala.se</a> eller <a href="tel:+46187271390">018-727 13 90</a>, måndag–fredag 09.00–12.00.</span></li></ul></div>
   </div>
 </section>
 
 <section class="faq" id="fragor" aria-labelledby="faq-h">
   <div class="wrap faq__grid">
-    <div class="faq__aside"><h2 id="faq-h">Snabba svar före besöket.</h2><p>Tider, dricksvatten och snöproduktion enligt försäsongsmötet 23 november 2026.</p><a class="link" href="tel:+4618108804">Frågor om hyra och skidskola: 018-10 88 04</a></div>
+    <div class="faq__aside"><h2 id="faq-h">Frågor och svar</h2><p>Tider, dricksvatten och snöproduktion enligt försäsongsmötet 23 november 2026.</p><a class="link" href="tel:+4618108804">Frågor om hyra och skidskola: 018-10 88 04</a></div>
     <div class="qa"><details open><summary>När öppnar backen?</summary><div class="ans"><p>Målet är att öppna runt 25 december, men det är ett mål och inget löfte. Det krävs tillräckligt med kyla för att producera den snö som behövs.</p></div></details><details><summary>När kan snökanonerna starta?</summary><div class="ans"><p>Det krävs ihållande kyla dag och natt, med dagstemperaturer runt −5 till −6 °C. Snöproduktionen är mest effektiv vid cirka −12 till −18 °C.</p></div></details><details><summary>Varför är backen stängd fast det ligger natursnö?</summary><div class="ans"><p>Natursnö räcker sällan för det slitage som backen får. Det behövs en preparerad grund av konstsnö.</p></div></details><details><summary>Öppnar Barnbacken först?</summary><div class="ans"><p>Ja, när väder och snöproduktion tillåter prioriteras Barnbacken.</p></div></details><details><summary>Hur köper jag liftkort?</summary><div class="ans"><p>Säsongskort köps via <a href="https://forms.gle/ArYrp7pCe2SXSxgp7" rel="noopener">förköpsformuläret</a>. Dag-, halvdags- och kvällskort säljs på plats i värmestugan vid Åsliften. Det finns ingen onlineförsäljning av dem.</p></div></details><details><summary>Kan jag hyra skidor och snowboard?</summary><div class="ans"><p>Aktivt Uteliv hyr ut alpinpaket och snowboards från Sunnerstastugan. <a href="https://uppsala.aktivtuteliv.se/alpint/hyra/">Boka utrustning</a>. Uppsala Slalomklubb hyr ut alpinskidor vid Åsliften, men inte snowboards.</p></div></details><details><summary>Passar backen nybörjare?</summary><div class="ans"><p>Ja. Barnbacken har knapplift och en lätt nedfart. En lektion är ett tryggt sätt att lära sig bromsa, svänga och åka lift.</p></div></details><details><summary>Finns det dricksvatten och toalett?</summary><div class="ans"><p>Vattnet i backens värmestuga går inte att dricka. Toaletter finns. Dricksvatten finns i Sunnerstastugan, som du passerar på väg till backen.</p></div></details><details><summary>Var åker man pulka?</summary><div class="ans"><p>I Gropbacken på andra sidan åsen, inte i de preparerade skidbackarna.</p></div></details><details><summary>Vem driver den här sidan?</summary><div class="ans"><p>Aktivt Uteliv publicerar sidan som en oberoende besöksguide. Uppsala kommun äger anläggningen och Uppsala Slalomklubb publicerar driftinformation och säljer liftkort.</p></div></details></div>
   </div>
 </section>
 <section class="cta-band on-dark"><div class="wrap"><div><h2>Snart åker vi.</h2><p>Boka utrustningen i förväg, så står den klar när backen öppnar.</p></div><div class="btns"><a class="btn btn--white" href="https://uppsala.aktivtuteliv.se/alpint/hyra/">Boka skidutrustning</a><a class="btn btn--cream" href="https://uppsala.aktivtuteliv.se/alpint/kurser/">Se skidkurser</a></div></div></section>
+<script>
+(function () {
+  var box = document.querySelector("[data-planner]"); if (!box) return;
+  var tabs = box.querySelectorAll("[role=tab]"), bar = box.querySelector(".planner__tabs");
+  bar.hidden = false; box.classList.add("is-tabbed");
+  function pick(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(x.getAttribute("aria-controls")).classList.toggle("is-on", on);
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { pick(t); }); });
+  pick(tabs[0]);
+})();
+</script>
 
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-grid"><div><h2>Sunnerstabacken</h2><ul><li><span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a></li></ul></div><div><h2>I backen</h2><ul><li><a href="#laget">Läget i backen</a></li><li><a href="#liftkort">Liftkort</a></li><li><a href="#lar-dig">Skidskolor</a></li><li><a href="#boka">Boka backen</a></li></ul></div><div><h2>Kontakt</h2><ul><li><a href="tel:+4618108804">018-10 88 04</a></li><li><a href="mailto:info@sunnerstabacken.se">info@sunnerstabacken.se</a></li><li><a href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Facebook: Sunnerstabacken UAC</a></li><li><a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Instagram: Uppsala Crew</a></li></ul></div><div><h2>Mer i Sunnersta</h2><ul><li><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv</a></li><li><a href="../sunnerstastugan/">Sunnerstastugan: café och bastu</a></li><li><a href="../aventyrsskogen/">Äventyrsskogen</a></li></ul></div></div>
+    <div class="foot-grid"><div><h2>Sunnerstabacken</h2><ul><li><span class="muted">Dag Hammarskjölds väg 270<br>756 52 Uppsala</span></li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dag%20Hammarskj%C3%B6lds%20v%C3%A4g%20270%2C%20756%2052%20Uppsala" rel="noopener">Vägbeskrivning</a></li></ul></div><div><h2>I backen</h2><ul><li><a href="#laget">Läget i backen</a></li><li><a href="#liftkort">Liftkort</a></li><li><a href="#lar-dig">Skidskolor</a></li><li><a href="#hitta-hit">Hitta hit</a></li></ul></div><div><h2>Kontakt</h2><ul><li><a href="tel:+4618108804">018-10 88 04</a></li><li><a href="mailto:info@sunnerstabacken.se">info@sunnerstabacken.se</a></li><li><a href="https://www.facebook.com/p/Sunnerstabacken-UAC-100063478006418/" rel="noopener">Facebook: Sunnerstabacken UAC</a></li><li><a href="https://www.instagram.com/uppsalacrew/" rel="noopener">Instagram: Uppsala Crew</a></li></ul></div><div><h2>Mer i Sunnersta</h2><ul><li><a href="https://uppsala.aktivtuteliv.se/">Aktivt Uteliv</a></li><li><a href="../sunnerstastugan/">Sunnerstastugan: café och bastu</a></li><li><a href="../aventyrsskogen/">Äventyrsskogen</a></li></ul></div></div>
     <div class="foot-bottom"><span>En oberoende guide av Aktivt Uteliv Uppsala. Uppsala kommun äger anläggningen och Uppsala Slalomklubb säljer liftkort.</span></div>
   </div>
 </footer>

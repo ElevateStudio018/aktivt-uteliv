@@ -6,3 +6,4 @@ kat-tur        https://www.pexels.com/photo/3647134/
 kat-sasong     https://www.pexels.com/photo/7165175/
 turfjall       https://www.pexels.com/photo/869258/
 Övriga bilder kommer från uppsala.aktivtuteliv.se.
+sb-backen, sb-hyra, sb-skidskola  sunnerstabacken.se (kundens egna bilder)
