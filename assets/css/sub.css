@@ -104,7 +104,7 @@
 @media (prefers-reduced-motion: reduce) { .hero--video video { display: none; } }
 
 /* Sunnerstabacken: foto i toppen och planeringsruta */
-.hero--plan .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.03em; line-height: 1; }
+.hero--plan .hero__title { font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -.012em; line-height: 1; }
 .hero--plan img { object-position: 78% 50%; }
 .hero--plan.hero--full { min-height: 58svh; }
 .hero--plan .hero__inner { padding-bottom: 64px; gap: var(--sp-2); }
