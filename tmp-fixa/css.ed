@@ -1,9 +1,0 @@
-113,117c
-[data-site="backen"] { --font-head: "Outfit", Arial, sans-serif; --fs-h3: clamp(1.2rem, 1.1rem + .5vw, 1.4rem); }
-[data-site="backen"] :is(h1, h2, h3, .hero__title, .promo-tile h2, .cta-band h2, .intro-h, .wordmark, .offer b, .rows li b, .event__title, .contact-big a, .event__date b, .planner__facts dd, .planner__col--buy dd, .promo-price) { font-weight: 600; letter-spacing: -.02em; font-stretch: 100%; }
-html[data-site="backen"] :is(h1, h2, .hero__title, .promo-tile h2, .cta-band h2, .intro-h, .wordmark) { text-transform: none; line-height: 1.05; letter-spacing: -.02em; font-weight: 500; }
-html[data-site="backen"] .hero--video .hero__title { font-size: min(11.5vw, clamp(2.5rem, 6.2vw, 5.6rem)); letter-spacing: -.02em; line-height: 1; }
-.
-5c
-@font-face { font-family: "Outfit"; src: url("../fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-.

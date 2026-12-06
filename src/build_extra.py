@@ -14,7 +14,7 @@ AS_ORIG = "https://www.aventyrsskogen.se"
 AU = "https://uppsala.aktivtuteliv.se"
 DEMO = "https://elevatestudio018.github.io/aktivt-uteliv/"  # där bilderna ligger i dag; byts vid lansering
 SITE_NAME = {"backen": "Sunnerstabacken", "stugan": "Sunnerstastugan", "skogen": "Äventyrsskogen"}
-HEAD_FONT = {"backe": "barlow-condensed", "stuga": "josefin-sans", "skog": "lilita-one"}
+HEAD_FONT = {"backe": "outfit", "stuga": "josefin-sans", "skog": "lilita-one"}
 TEL, TEL_TXT = "+4618108804", "018-10 88 04"
 
 ICON = {
